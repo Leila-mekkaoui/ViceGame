@@ -3,31 +3,36 @@
 #include <windows.h>
 #else
 #include <unistd.h>
-#endif // WIN32
+#endif
 #include "winTxt.h"
 #include "Jeu.h"
 
 void txtAff(WinTXT &win, const Jeu &jeu)
 {
-    const Terrain &ter = jeu.getConstTerrain();
-    const Player &player = jeu.getConstPlayer();
+    const Map &map = jeu.getConstMap();
+    int playerX = jeu.getPlayerX();
+    int playerY = jeu.getPlayerY();
 
     win.clear();
 
-    // Affichage des murs et des pastilles
-    for (int x = 0; x < ter.getDimX(); ++x)
-        for (int y = 0; y < ter.getDimY(); ++y)
-            win.print(x, y, ter.getXYasChar(x, y));
+    // Affichage de la carte
+    for (int x = 0; x < map.getDimX(); ++x)
+    {
+        for (int y = 0; y < map.getDimY(); ++y)
+        {
+            win.print(x, y, map.getXY(x, y));  // Affiche chaque case de la carte
+        }
+    }
 
     // Affichage du joueur
-    win.print(player.getX(), player.getY(), 'P');
+    win.print(playerX, playerY, 'P');  // Affiche le joueur à sa position
 
     win.draw();
 }
 
 void txtBoucle(Jeu &jeu)
 {
-    WinTXT win(jeu.getConstTerrain().getDimX(), jeu.getConstTerrain().getDimY());
+    WinTXT win(jeu.getConstMap().getDimX(), jeu.getConstMap().getDimY());
 
     bool ok = true;
     int c;
@@ -40,21 +45,23 @@ void txtBoucle(Jeu &jeu)
         Sleep(100);
 #else
         usleep(100000);
-#endif // WIN32
+#endif
 
-        c = win.getCh();
+        jeu.actionsAutomatiques();
+
+        c = win.getCh();  // Lire un caractère
         switch (c)
         {
-        case 'k':
+        case 'g':
             jeu.actionClavier('g');
             break;
-        case 'm':
+        case 'd':
             jeu.actionClavier('d');
             break;
-        case 'l':
+        case 'h':
             jeu.actionClavier('h');
             break;
-        case 'o':
+        case 'b':
             jeu.actionClavier('b');
             break;
         case 'q':
@@ -64,3 +71,5 @@ void txtBoucle(Jeu &jeu)
 
     } while (ok);
 }
+
+

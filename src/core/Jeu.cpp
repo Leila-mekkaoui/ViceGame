@@ -1,26 +1,38 @@
 #include "Jeu.h"
 
-Jeu::Jeu() : ter(), player() {}
+Jeu::Jeu() : map(), playerX(0), playerY(0) {}
 
-// Action clavier qui déplace le joueur
 bool Jeu::actionClavier(const char touche)
 {
     switch (touche)
     {
-    case 'g': // gauche
-        player.moveLeft(ter);
+    case 'g':  // Déplacer à gauche
+        if (map.getXY(playerX - 1, playerY) != '#') playerX--;
         break;
-    case 'd': // droite
-        player.moveRight(ter);
+    case 'd':  // Déplacer à droite
+        if (map.getXY(playerX + 1, playerY) != '#') playerX++;
         break;
-    case 'h': // haut
-        player.moveUp(ter);
+    case 'h':  // Déplacer en haut
+        if (map.getXY(playerX, playerY - 1) != '#') playerY--;
         break;
-    case 'b': // bas
-        player.moveDown(ter);
+    case 'b':  // Déplacer en bas
+        if (map.getXY(playerX, playerY + 1) != '#') playerY++;
         break;
     }
-    return false;
+    return true;
 }
+
+void Jeu::actionsAutomatiques()
+{
+    // Aucune action automatique pour l'instant, laisse vide ou implémente selon besoin
+}
+
+const Map &Jeu::getConstMap() const { return map; }
+
+int Jeu::getPlayerX() const { return playerX; }
+
+int Jeu::getPlayerY() const { return playerY; }
+
+
 
 

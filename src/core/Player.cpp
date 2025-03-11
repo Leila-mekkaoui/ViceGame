@@ -1,35 +1,19 @@
 #include "Player.h"
+#include <iostream>
 
-Player::Player()
-{
-    position.x = 1;  // Initial position on X
-    position.y = 1;  // Initial position on Y
-    position.w = 1;  // Size of the player (assuming it's 1x1 for simplicity)
-    position.h = 1;
+Player::Player() : x(0), y(0) {}
+
+void Player::move(char direction) {
+    // Déplacer le joueur en fonction de la direction
+    if (direction == 'w') y--;
+    if (direction == 's') y++;
+    if (direction == 'a') x--;
+    if (direction == 'd') x++;
 }
 
-void Player::moveLeft(const Terrain &ter)
-{
-    if (ter.getXYasChar(position.x - 1, position.y) != '#')
-        position.x -= 1;
+void Player::render() const {
+    std::cout << "Player at position (" << x << ", " << y << ")\n";
 }
 
-void Player::moveRight(const Terrain &ter)
-{
-    if (ter.getXYasChar(position.x + 1, position.y) != '#')
-        position.x += 1;
-}
-
-void Player::moveUp(const Terrain &ter)
-{
-    if (ter.getXYasChar(position.x, position.y - 1) != '#')
-        position.y -= 1;
-}
-
-void Player::moveDown(const Terrain &ter)
-{
-    if (ter.getXYasChar(position.x, position.y + 1) != '#')
-        position.y += 1;
-}
 
 

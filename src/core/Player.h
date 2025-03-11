@@ -1,24 +1,16 @@
-#ifndef _PLAYER_H
-#define _PLAYER_H
+#ifndef PLAYER_H
+#define PLAYER_H
 
-#include <SDL2/SDL.h>
-
-class Player
-{
-private:
-    SDL_Rect position;
-
+class Player {
 public:
     Player();
+    void move(char direction);
+    void render() const;
 
-    int getX() const { return position.x; }
-    int getY() const { return position.y; }
-
-    void moveLeft(const Terrain &ter);
-    void moveRight(const Terrain &ter);
-    void moveUp(const Terrain &ter);
-    void moveDown(const Terrain &ter);
+private:
+    int x, y;
 };
 
 #endif
+
 
