@@ -1,35 +1,34 @@
 #include "Player.h"
-#include <iostream>
 
-Player::Player() : x(1), y(1) {}  // Initialisation de la position
-
-int Player::getX() const { return x; }
-int Player::getY() const { return y; }
-
-void Player::moveLeft(Map& map) {
-    if (map.isWalkable(x - 1, y)) {
-        x -= 1;
-    }
+Player::Player()
+{
+    position.x = 1;  // Initial position on X
+    position.y = 1;  // Initial position on Y
+    position.w = 1;  // Size of the player (assuming it's 1x1 for simplicity)
+    position.h = 1;
 }
 
-void Player::moveRight(Map& map) {
-    if (map.isWalkable(x + 1, y)) {
-        x += 1;
-    }
+void Player::moveLeft(const Terrain &ter)
+{
+    if (ter.getXYasChar(position.x - 1, position.y) != '#')
+        position.x -= 1;
 }
 
-void Player::moveUp(Map& map) {
-    if (map.isWalkable(x, y - 1)) {
-        y -= 1;
-    }
+void Player::moveRight(const Terrain &ter)
+{
+    if (ter.getXYasChar(position.x + 1, position.y) != '#')
+        position.x += 1;
 }
 
-void Player::moveDown(Map& map) {
-    if (map.isWalkable(x, y + 1)) {
-        y += 1;
-    }
+void Player::moveUp(const Terrain &ter)
+{
+    if (ter.getXYasChar(position.x, position.y - 1) != '#')
+        position.y -= 1;
 }
 
-void Player::printPosition() const {
-    std::cout << "Player position: (" << x << ", " << y << ")" << std::endl;
+void Player::moveDown(const Terrain &ter)
+{
+    if (ter.getXYasChar(position.x, position.y + 1) != '#')
+        position.y += 1;
 }
+

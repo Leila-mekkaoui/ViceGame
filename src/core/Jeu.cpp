@@ -1,36 +1,26 @@
 #include "Jeu.h"
 
-Jeu::Jeu() : map(), player()
-{
-    // Initialisation de la carte et du joueur
-}
+Jeu::Jeu() : ter(), player() {}
 
-bool Jeu::isRunning() const {
-    return true;  // Pour l'instant, nous faisons tourner le jeu en boucle
-}
-
-void Jeu::handleKeyboardAction(const char touche)
+// Action clavier qui déplace le joueur
+bool Jeu::actionClavier(const char touche)
 {
     switch (touche)
     {
-    case 'g':  // Gauche
-        player.moveLeft(map);
+    case 'g': // gauche
+        player.moveLeft(ter);
         break;
-    case 'd':  // Droite
-        player.moveRight(map);
+    case 'd': // droite
+        player.moveRight(ter);
         break;
-    case 'h':  // Haut
-        player.moveUp(map);
+    case 'h': // haut
+        player.moveUp(ter);
         break;
-    case 'b':  // Bas
-        player.moveDown(map);
-        break;
-    default:
+    case 'b': // bas
+        player.moveDown(ter);
         break;
     }
+    return false;
 }
 
-void Jeu::update()
-{
-    // Peut être étendu plus tard pour ajouter des ennemis ou autres actions
-}
+

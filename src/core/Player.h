@@ -1,24 +1,24 @@
 #ifndef _PLAYER_H
 #define _PLAYER_H
 
-#include "Map.h"
+#include <SDL2/SDL.h>
 
 class Player
 {
 private:
-    int x, y;  // Position du joueur
+    SDL_Rect position;
 
 public:
-    Player();  // Constructeur
+    Player();
 
-    int getX() const;  // Accesseur pour la position X
-    int getY() const;  // Accesseur pour la position Y
+    int getX() const { return position.x; }
+    int getY() const { return position.y; }
 
-    void moveLeft(Map& map);
-    void moveRight(Map& map);
-    void moveUp(Map& map);
-    void moveDown(Map& map);
-    void printPosition() const;  // Affiche la position du joueur
+    void moveLeft(const Terrain &ter);
+    void moveRight(const Terrain &ter);
+    void moveUp(const Terrain &ter);
+    void moveDown(const Terrain &ter);
 };
 
 #endif
+
