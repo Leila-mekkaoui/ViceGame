@@ -32,3 +32,4 @@ void Player::moveDown(const Terrain &ter)
         position.y += 1;
 }
 
+
