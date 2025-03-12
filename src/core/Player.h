@@ -13,6 +13,8 @@ public:
 
     int getX() const;
     int getY() const;
+    
+    void teleportToOppositeDoor(const Map &m); 
 /*
     void move(char direction);
     void render() const;*/

@@ -12,15 +12,17 @@ private:
     {
         SPACE = ' ',
         WALL = '#',
-        DOT = '.'
+        DOT = '.',
+        DOOR = '?'
     };
 
     int m_dimx;
     int m_dimy;
-    TypeCase m_map[100][100];
+    std::vector<std::vector<TypeCase>> m_map;
 
 public:
     Map();
+    Map(int num);
 
     bool estPositionPersoValide(const int x, const int y) const;
 
@@ -29,6 +31,8 @@ public:
     //void load(const std::string &mapName);  // Charger une carte depuis un fichier
     int getDimX() const; /*{  return grid.empty() ? 0 : grid[0].size(); }*/  // Largeur de la carte
     int getDimY() const; /*{return grid.size();} */ // Hauteur de la carte
+
+    bool isOnDoor(const int x, const int y, const Map &m) const;
 };
 
 inline int Map::getDimX() const {return m_dimx;}
@@ -47,6 +51,7 @@ inline unsigned char Map::getXYasChar(const int x, const int y) const
     assert(y >= 0 && y < m_dimy);
     return static_cast<unsigned char>(getXY(x, y));
 }
+
 
 #endif
 

@@ -6,7 +6,7 @@ const char m_map1[15][21] = {
     "###################",
     "#                 #",
     "#                 #",
-    "#                 #",
+    "?                 #",
     "#                 #",
     "#.................#",
     "###  .###.###.#####",
@@ -15,13 +15,31 @@ const char m_map1[15][21] = {
     "#..  .............#",
     "#                 #",
     "#                 #",
+    "#                 ?",
+    "#.................#",
+    "###################"
+};
+
+const char m_map2[15][21] = {
+    "###################",
     "#                 #",
+    "#  #######        #",
+    "#  #     #        ?",
+    "#  #     #        #",
+    "#      ..#        #",
+    "###  .###.###.#####",
+    "###  .###.###.#####",
+    "###  .###.###.#####",
+    "#..  .............#",
+    "#        #        #",
+    "#        #        #",
+    "?        ####     #",
     "#.................#",
     "###################"
 };
 
 Map::Map() {
-	m_dimx = 20;
+	m_dimx = 21;
 	m_dimy = 15;
 	for (int x = 0; x < m_dimx; ++x)
 		for (int y = 0; y < m_dimy; ++y)
@@ -41,6 +59,33 @@ Map::Map() {
 			// m_ter[x][y] = m_terrain1[m_dimy-1-y][x];
 		}
 }
+
+Map::Map(int num) {
+    m_dimx = 21;
+    m_dimy = 15;
+    m_map.resize(m_dimx);  // Redimensionner le vecteur m_map pour qu'il ait la bonne taille
+    for (int i = 0; i < m_dimx; ++i) {
+        m_map[i].resize(m_dimy);  // Redimensionner chaque ligne du vecteur m_map
+    }
+
+    const char (*selected_map)[21] = (num == 1) ? m_map1 : m_map2;
+
+    for (int x = 0; x < m_dimx; ++x)
+        for (int y = 0; y < m_dimy; ++y)
+        {
+            switch (selected_map[y][x])
+            {
+                case '#': m_map[x][y] = WALL; break;
+                case '.': m_map[x][y] = DOT; break;
+                case ' ': m_map[x][y] = SPACE; break;
+                case '?': m_map[x][y] = DOOR; break;
+            }
+        }
+}
+
+
+
+
 
 
 /*void Map::load(const std::string &mapName)
@@ -69,7 +114,10 @@ Map::Map() {
 }*/
 
 bool Map::estPositionPersoValide(const int x, const int y) const {
-    return ((x >= 0) && (x < m_dimx) && (y >= 0) && (y < m_dimy) && (m_map[x][y] != '#'));
+    return ((x >= 0) && (x < m_dimx) && (y >= 0) && (y < m_dimy) && (m_map[x][y] != WALL));
 }
 
-
+bool Map::isOnDoor(const int x, const int y, const Map &m) const
+{
+    return m_map[x][y] == DOOR;
+}

@@ -7,8 +7,10 @@
 class Jeu
 {
 private:
-    Map map;      // La carte
+    Map map1;      // La première carte
+    Map map2;      // La deuxième carte
     Player ply;
+    bool mapActive;
 
 public:
     Jeu();
@@ -16,12 +18,17 @@ public:
     void actionsAutomatiques();        // Gérer les actions automatiques (si nécessaire)
     bool actionClavier(const char touche);  // Action au clavier
 
-    const Map &getConstMap() const;  // Accesseur pour la carte
+    const Map &getConstMap1() const;  // Accesseur pour la première carte
+    const Map &getConstMap2() const;  // Accesseur pour la deuxième carte
     const Player &getConstPly() const;
+
+    void switchMap();  
+    const Map &getActive() const;
+    Player &getPly();
 };
 
-inline const Map &Jeu::getConstMap() const {return map;}
-
+inline const Map &Jeu::getConstMap1() const {return map1;}
+inline const Map &Jeu::getConstMap2() const {return map2;}
 inline const Player &Jeu::getConstPly() const {return ply;}
 
 #endif
