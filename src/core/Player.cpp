@@ -40,7 +40,7 @@ void Player::haut(const Map &m)
 }
 
 void Player::teleportToOppositeDoor(const Map &m) {   
-    std::cout << "DEBUG: Entrée dans teleportToOppositeDoor()" << std::endl;
+    //std::cout << "DEBUG: Entrée dans teleportToOppositeDoor()" << std::endl;
 //si la carte utilisais tout l'espace du tableau (elle fais que 19 de large, on aurait pris dimX et dimY pour chercher la porte)
     int X = getX();
     int Y = getY();
