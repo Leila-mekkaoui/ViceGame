@@ -27,13 +27,13 @@ void Player::droite(const Map &m)
 		x++;
 }
 
-void Player::haut(const Map &m)
+void Player::bas(const Map &m) //c'est un tableau, c'est pour ça que augmenter fais descendre et diminuer fais monter
 {
 	if (m.estPositionPersoValide(x, y + 1))
 		y++;
 }
 
-void Player::bas(const Map &m)
+void Player::haut(const Map &m)
 {
 	if (m.estPositionPersoValide(x, y - 1))
 		y--;

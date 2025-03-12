@@ -3,7 +3,7 @@
 #include <iostream>
 
 const char m_map1[15][21] = {
-    "####################",
+    "###################",
     "#                 #",
     "#                 #",
     "#                 #",
@@ -17,7 +17,7 @@ const char m_map1[15][21] = {
     "#                 #",
     "#                 #",
     "#.................#",
-    "####################"
+    "###################"
 };
 
 Map::Map() {
@@ -69,7 +69,7 @@ Map::Map() {
 }*/
 
 bool Map::estPositionPersoValide(const int x, const int y) const {
-    return ((x >= 0) && (x < m_dimx) && (y >= 0) && (y < m_dimy) && (m_map[x][y] != 'H'));
+    return ((x >= 0) && (x < m_dimx) && (y >= 0) && (y < m_dimy) && (m_map[x][y] != '#'));
 }
 
 

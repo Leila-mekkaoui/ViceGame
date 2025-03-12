@@ -48,17 +48,17 @@ void txtBoucle(Jeu &jeu)
         c = win.getCh();  // Lire un caractère
         switch (c)
         {
-        case 'z':
-            jeu.actionClavier('z');
-            break;
         case 'q':
             jeu.actionClavier('q');
             break;
-        case 's':
-            jeu.actionClavier('s');
-            break;
         case 'd':
             jeu.actionClavier('d');
+            break;
+        case 'z':
+            jeu.actionClavier('z');
+            break;
+        case 's':
+            jeu.actionClavier('s');
             break;
         case 'x':
             ok = false;
