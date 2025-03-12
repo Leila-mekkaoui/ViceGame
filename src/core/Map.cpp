@@ -22,7 +22,7 @@ void Map::load(const std::string &mapName)
 
 char Map::getXY(int x, int y) const
 {
-    if (y >= 0 && y < grid.size() && x >= 0 && x < grid[y].size())
+    if (y >= 0 && y < static_cast<int>(grid.size())  && x >= 0 && x < static_cast<int>(grid[y].size()))
     {
         return grid[y][x];
     }

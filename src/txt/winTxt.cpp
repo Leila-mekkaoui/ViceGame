@@ -1,4 +1,4 @@
-#include "WinTxt.h"
+#include "winTxt.h"
 #include <iostream>
 
 WinTXT::WinTXT(int dx, int dy) : dimx(dx), dimy(dy) {

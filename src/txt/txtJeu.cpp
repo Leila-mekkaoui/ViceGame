@@ -5,7 +5,7 @@
 #include <unistd.h>
 #endif
 #include "winTxt.h"
-#include "Jeu.h"
+#include "../core/Jeu.h"
 
 void txtAff(WinTXT &win, const Jeu &jeu)
 {

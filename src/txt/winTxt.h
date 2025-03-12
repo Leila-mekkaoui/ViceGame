@@ -1,6 +1,6 @@
 #ifndef WINTXT_H
 #define WINTXT_H
-#include "src/core/Jeu.h"
+#include "../core/Jeu.h"
 
 class WinTXT {
 public:

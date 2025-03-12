@@ -1,13 +1,12 @@
 #include "winTxt.h"
 #include "txtJeu.h"
-
+#include <cstdlib> 
 
 int main(int argc, char **argv)
 {
-    termClear();
+    system("clear");
     Jeu jeu;
-    txtBoucle(jeu);  // Commence la boucle de jeu
-    termClear();
+    txtBoucle(jeu); 
+    system("clear"); 
     return 0;
 }
-
