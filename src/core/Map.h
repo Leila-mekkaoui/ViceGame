@@ -3,20 +3,50 @@
 
 #include <vector>
 #include <string>
+#include <cassert>
 
 class Map
 {
 private:
-    std::vector<std::string> grid;  // La carte sous forme de tableau 2D de caractères
+    enum TypeCase
+    {
+        SPACE = ' ',
+        WALL = '#',
+        DOT = '.'
+    };
+
+    int m_dimx;
+    int m_dimy;
+    TypeCase m_map[100][100];
 
 public:
     Map();
 
-    char getXY(int x, int y) const;  // Retourner l'élément à la position (x, y)
-    void load(const std::string &mapName);  // Charger une carte depuis un fichier
-    int getDimX() const { return grid.empty() ? 0 : grid[0].size(); }  // Largeur de la carte
-    int getDimY() const { return grid.size(); }  // Hauteur de la carte
+    bool estPositionPersoValide(const int x, const int y) const;
+
+    TypeCase getXY(const int x, const int y) const;  // Retourner l'élément à la position (x, y)
+    unsigned char getXYasChar(const int x, const int y) const;
+    //void load(const std::string &mapName);  // Charger une carte depuis un fichier
+    int getDimX() const; /*{  return grid.empty() ? 0 : grid[0].size(); }*/  // Largeur de la carte
+    int getDimY() const; /*{return grid.size();} */ // Hauteur de la carte
 };
+
+inline int Map::getDimX() const {return m_dimx;}
+inline int Map::getDimY() const {return m_dimy;}
+
+inline Map::TypeCase Map::getXY(const int x, const int y) const
+{
+    assert(x >= 0 && x < m_dimx);
+    assert(y >= 0 && y < m_dimy);
+    return m_map[x][y];
+}
+
+inline unsigned char Map::getXYasChar(const int x, const int y) const
+{
+    assert(x >= 0 && x < m_dimx);
+    assert(y >= 0 && y < m_dimy);
+    return static_cast<unsigned char>(getXY(x, y));
+}
 
 #endif
 

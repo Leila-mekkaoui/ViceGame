@@ -2,25 +2,27 @@
 #define _JEU_H
 
 #include "Map.h"  // On garde la dépendance à Map pour la gestion de la carte.
+#include "Player.h"
 
 class Jeu
 {
 private:
     Map map;      // La carte
-    int playerX;  // Position du joueur
-    int playerY;  // Position du joueur
+    Player ply;
 
 public:
     Jeu();
 
-    void movePlayer(char direction);   // Déplacer le joueur
     void actionsAutomatiques();        // Gérer les actions automatiques (si nécessaire)
     bool actionClavier(const char touche);  // Action au clavier
 
     const Map &getConstMap() const;  // Accesseur pour la carte
-    int getPlayerX() const;          // Position X du joueur
-    int getPlayerY() const;          // Position Y du joueur
+    const Player &getConstPly() const;
 };
+
+inline const Map &Jeu::getConstMap() const {return map;}
+
+inline const Player &Jeu::getConstPly() const {return ply;}
 
 #endif
 

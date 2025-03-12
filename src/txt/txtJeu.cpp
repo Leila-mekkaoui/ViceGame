@@ -4,28 +4,24 @@
 #else
 #include <unistd.h>
 #endif
+
 #include "winTxt.h"
 #include "../core/Jeu.h"
 
 void txtAff(WinTXT &win, const Jeu &jeu)
 {
     const Map &map = jeu.getConstMap();
-    int playerX = jeu.getPlayerX();
-    int playerY = jeu.getPlayerY();
+    const Player &ply = jeu.getConstPly();
 
     win.clear();
 
     // Affichage de la carte
     for (int x = 0; x < map.getDimX(); ++x)
-    {
-        for (int y = 0; y < map.getDimY(); ++y)
-        {
-            win.print(x, y, map.getXY(x, y));  // Affiche chaque case de la carte
-        }
-    }
+		for (int y = 0; y < map.getDimY(); ++y)
+			win.print(x, y, map.getXYasChar(x, y));
 
     // Affichage du joueur
-    win.print(playerX, playerY, 'P');  // Affiche le joueur à sa position
+    win.print(ply.getX(),ply.getY(), 'P'); 
 
     win.draw();
 }
@@ -52,19 +48,19 @@ void txtBoucle(Jeu &jeu)
         c = win.getCh();  // Lire un caractère
         switch (c)
         {
-        case 'g':
-            jeu.actionClavier('g');
+        case 'z':
+            jeu.actionClavier('z');
+            break;
+        case 'q':
+            jeu.actionClavier('q');
+            break;
+        case 's':
+            jeu.actionClavier('s');
             break;
         case 'd':
             jeu.actionClavier('d');
             break;
-        case 'h':
-            jeu.actionClavier('h');
-            break;
-        case 'b':
-            jeu.actionClavier('b');
-            break;
-        case 'q':
+        case 'x':
             ok = false;
             break;
         }

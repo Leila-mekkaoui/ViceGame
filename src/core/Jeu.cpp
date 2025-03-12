@@ -1,22 +1,22 @@
 #include "Jeu.h"
 
-Jeu::Jeu() : map(), playerX(0), playerY(0) {}
+Jeu::Jeu() : map(), ply() {}
 
 bool Jeu::actionClavier(const char touche)
 {
     switch (touche)
     {
-    case 'g':  // Déplacer à gauche
-        if (map.getXY(playerX - 1, playerY) != '#') playerX--;
+    case 'q':  // Déplacer à gauche
+        ply.gauche(map);
         break;
     case 'd':  // Déplacer à droite
-        if (map.getXY(playerX + 1, playerY) != '#') playerX++;
+        ply.droite(map);
         break;
-    case 'h':  // Déplacer en haut
-        if (map.getXY(playerX, playerY - 1) != '#') playerY--;
+    case 'z':  // Déplacer en haut
+        ply.haut(map);
         break;
-    case 'b':  // Déplacer en bas
-        if (map.getXY(playerX, playerY + 1) != '#') playerY++;
+    case 's':  // Déplacer en bas
+        ply.bas(map);
         break;
     }
     return true;
@@ -26,12 +26,6 @@ void Jeu::actionsAutomatiques()
 {
     // Aucune action automatique pour l'instant, laisse vide ou implémente selon besoin
 }
-
-const Map &Jeu::getConstMap() const { return map; }
-
-int Jeu::getPlayerX() const { return playerX; }
-
-int Jeu::getPlayerY() const { return playerY; }
 
 
 

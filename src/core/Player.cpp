@@ -1,9 +1,9 @@
 #include "Player.h"
 #include <iostream>
 
-Player::Player() : x(0), y(0) {}
+Player::Player() { x=1; y=1;}
 
-void Player::move(char direction) {
+/*void Player::move(char direction) {
     // Déplacer le joueur en fonction de la direction
     if (direction == 'w') y--;
     if (direction == 's') y++;
@@ -14,6 +14,31 @@ void Player::move(char direction) {
 void Player::render() const {
     std::cout << "Player at position (" << x << ", " << y << ")\n";
 }
+*/
+void Player::gauche(const Map &m)
+{
+	if (m.estPositionPersoValide(x - 1, y))
+		x--;
+}
+
+void Player::droite(const Map &m)
+{
+	if (m.estPositionPersoValide(x + 1, y))
+		x++;
+}
+
+void Player::haut(const Map &m)
+{
+	if (m.estPositionPersoValide(x, y + 1))
+		y++;
+}
+
+void Player::bas(const Map &m)
+{
+	if (m.estPositionPersoValide(x, y - 1))
+		y--;
+}
+
 
 
 
