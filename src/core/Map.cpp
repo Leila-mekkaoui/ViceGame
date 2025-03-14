@@ -63,9 +63,9 @@ Map::Map() {
 Map::Map(int num) {
     m_dimx = 21;
     m_dimy = 15;
-    m_map.resize(m_dimx);  // Redimensionner le vecteur m_map pour qu'il ait la bonne taille
+    m_map.resize(m_dimx); 
     for (int i = 0; i < m_dimx; ++i) {
-        m_map[i].resize(m_dimy);  // Redimensionner chaque ligne du vecteur m_map
+        m_map[i].resize(m_dimy); 
     }
 
     const char (*selected_map)[21] = (num == 1) ? m_map1 : m_map2;
@@ -110,7 +110,7 @@ Map::Map(int num) {
     {
         return grid[y][x];
     }
-    return '#';  // Si on sort des limites de la carte, considérer un mur
+    return '#'; 
 }*/
 
 bool Map::estPositionPersoValide(const int x, const int y) const {

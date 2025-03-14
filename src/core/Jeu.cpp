@@ -4,23 +4,23 @@ Jeu::Jeu() : map1(1), map2(2), ply(), mapActive(false) {}
 
 bool Jeu::actionClavier(const char touche)
 {
-    Map& activeMap = mapActive ? map2 : map1;  // Sélectionne la carte active
+    Map& activeMap = mapActive ? map2 : map1;  // pour selectionner la carte active
 
-    switch (touche)
+    switch (touche) // zqsd pour se déplacer
     {
-    case 'q':  // Déplacer à gauche
+    case 'q': 
         ply.gauche(activeMap);
         break;
-    case 'd':  // Déplacer à droite
+    case 'd':
         ply.droite(activeMap);
         break;
-    case 'z':  // Déplacer en haut
+    case 'z':
         ply.haut(activeMap);
         break;
-    case 's':  // Déplacer en bas
+    case 's':
         ply.bas(activeMap);
         break;
-    case 'm':  // Basculer entre les cartes (par exemple avec la touche 'm')
+    case 'm':  // changer de carte mais ça marche pas je crois
         switchMap();
         break;
     }
@@ -35,14 +35,14 @@ void Jeu::actionsAutomatiques()
 
 void Jeu::switchMap()
 {
-    mapActive = !mapActive;  // Bascule entre les deux cartes
+    mapActive = !mapActive; 
 }
 
 Player &Jeu::getPly() {
-    return ply;  // Renvoie une référence non-const à l'objet Player
+    return ply; 
 }
 
 const Map &Jeu::getActive() const
 {
-    return mapActive ? map2 : map1;  // Retourne map2 si mapActive est true, sinon map1
+    return mapActive ? map2 : map1;
 }

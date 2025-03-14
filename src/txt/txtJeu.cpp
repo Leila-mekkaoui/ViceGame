@@ -14,12 +14,13 @@ void txtAff(WinTXT &win, const Jeu &jeu, const Map &map)
 
     win.clear();
 
-    // Affichage de la carte
+    //affiche la carte 
+
     for (int x = 0; x < map.getDimX(); ++x)
         for (int y = 0; y < map.getDimY(); ++y)
             win.print(x, y, map.getXYasChar(x, y));
 
-    // Affichage du joueur
+    // affiche le joueur
     win.print(ply.getX(), ply.getY(), 'P'); 
 
     win.draw();
@@ -35,11 +36,11 @@ void txtBoucle(Jeu &jeu)
 
     do
     {
-        // Obtenir la carte active
+        // récupère la carte active
         const Map &map = jeu.getActive();
         
-        // Afficher la carte active
-        txtAff(win, jeu, map);  // Afficher la carte active (mapChoice)
+        // et on l'affiche
+        txtAff(win, jeu, map);
 
 #ifdef _WIN32
         Sleep(100);
@@ -47,38 +48,35 @@ void txtBoucle(Jeu &jeu)
         usleep(100000);
 #endif
 
-        jeu.actionsAutomatiques();  // Gérer les actions automatiques si nécessaire
+        jeu.actionsAutomatiques();  // y'en a pas pour l'instant mais je le laisse au cas où
 
-        c = win.getCh();  // Lire un caractère depuis l'entrée utilisateur
+        c = win.getCh();
         switch (c)
         {
         case 'q':
             jeu.actionClavier('q');
             break;
         case 'd':
-            jeu.actionClavier('d');  // Déplacer à droite
+            jeu.actionClavier('d');
             break;
         case 'z':
-            jeu.actionClavier('z');  // Déplacer en haut
+            jeu.actionClavier('z');
             break;
         case 's':
-            jeu.actionClavier('s');  // Déplacer en bas
+            jeu.actionClavier('s');
             break;
         case 'x':
-            ok = false;  // Quitter le jeu si 'x' est pressé
+            ok = false;  // arrête le jeu à x
             break;
         }
 
-        // Vérifier si le joueur a traversé une porte et changer de carte si nécessaire
+        // regarde si le joueur a pris une porte 
         if (jeu.getConstMap1().isOnDoor(ply.getX(), ply.getY(), jeu.getActive()) || 
-            jeu.getConstMap2().isOnDoor(ply.getX(), ply.getY(), jeu.getActive()))  // Vérifier sur les deux cartes
+            jeu.getConstMap2().isOnDoor(ply.getX(), ply.getY(), jeu.getActive()))
         {
-            jeu.getPly().teleportToOppositeDoor(jeu.getActive());  // Téléportation vers l'autre carte
-            jeu.switchMap();  // Changer de carte
+            jeu.getPly().teleportToOppositeDoor(jeu.getActive());  // tp aux bonnes coordonnées
+            jeu.switchMap();  // change la carte
         }
-
-        // Affichage de la carte après le changement, si nécessaire
-        txtAff(win, jeu, jeu.getActive());  // Redessiner avec la nouvelle carte active
 
     } while (ok); 
 }
