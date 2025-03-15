@@ -1,34 +1,66 @@
-# Définir le compilateur
+# définir le compilateur
 CC = g++
 
-# Définir les options de compilation : utilisation du standard C++11
-CFLAGS = -std=c++11 -Wall -Iinclude -Isrc/txt
+# options de compilation
+CFLAGStxt = -std=c++11 -Wall -Iinclude -Isrc/txt
+CFLAGSsdl = -Wall -I/usr/include/SDL2 -D_REENTRANT
+LDFLAGSsdl = -lSDL2 -lSDL2_image
 
-# Fichiers sources
-SRC = $(wildcard src/core/*.cpp) $(wildcard src/txt/*.cpp)
+# fichiers sources
+SRCtxt = $(wildcard src/core/*.cpp) $(wildcard src/txt/*.cpp)
+SRCsdl = $(wildcard src/sdl/*.cpp) $(wildcard src/sdl2/*.cpp)
 
-# Fichiers objets
-OBJ = $(SRC:.cpp=.o)
+# fichiers objets
+OBJtxt = $(SRCtxt:.cpp=.o)
+OBJsdl = $(SRCsdl:.cpp=.o)
 
-# Nom du fichier exécutable
-BIN = bin/game
+# noms des exécutables
+BINtxt = bin/txt
+BINsdl = bin/sdl
 
-# Règle de création de l'exécutable
-$(BIN): $(OBJ)
-	$(CC) $(OBJ) -o $(BIN)
+# création des dossiers bin si inexistants
+bin:
+	mkdir -p bin
 
-# Règle pour compiler les fichiers .cpp en fichiers .o
+# compilation des exécutables
+$(BINtxt): $(OBJtxt) | bin
+	$(CC) $(OBJtxt) -o $(BINtxt)
+
+$(BINsdl): $(OBJsdl) | bin
+	$(CC) -o $(BINsdl) $(OBJsdl) $(LDFLAGSsdl)
+
+# compilation des fichiers cpp en fichiers objets
 %.o: %.cpp
-	$(CC) $(CFLAGS) -c $< -o $@
+	$(CC) $(CFLAGStxt) -c $< -o $@
 
-# Règle pour nettoyer les fichiers objets et l'exécutable
+sdl/%.o: sdl/%.cpp
+	$(CC) $(CFLAGSsdl) -c $< -o $@
+
+sdl2/%.o: sdl2/%.cpp
+	$(CC) $(CFLAGSsdl) -c $< -o $@
+
+# nettoyage
 clean:
-	rm -f $(OBJ) $(BIN)
+	rm -f $(OBJtxt) $(OBJsdl) $(BINtxt) $(BINsdl)
 
-# Règle pour lancer le programme
-run:
-	./$(BIN)
+# exécution
+run-txt: $(BINtxt)
+	./$(BINtxt)
 
+run-sdl: $(BINsdl)
+	./$(BINsdl)
+
+# règle principale
+all: $(BINtxt) $(BINsdl)
+
+
+
+
+
+
+	
+
+	
 
 
 
