@@ -13,7 +13,7 @@ private:
         SPACE = ' ',
         WALL = '#',
         DOT = '.',
-        DOOR = '?'
+        DOOR = '|'
     };
 
     int m_dimx;
