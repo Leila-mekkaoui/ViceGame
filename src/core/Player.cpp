@@ -46,7 +46,7 @@ void Player::teleportToOppositeDoor(const Map &m) {
 
     //std::cout << "DEBUG: Avant calcul - tX=" << tX << " tY=" << tY << " DX=" << DX << " DY=" << DY << std::endl;
 
-    if(m.identifiant == 1 || m.identifiant ==2){
+    if(m.identifiant == 1 || m.identifiant ==2){ // faut d'abord regarder l'identifiant de la map dans laquelle on est puis on teste toutes les portes de chaque map
         if(X == 0){
             x = 32;
             y = Y;
