@@ -46,15 +46,26 @@ void Player::teleportToOppositeDoor(const Map &m) {
 
     //std::cout << "DEBUG: Avant calcul - tX=" << tX << " tY=" << tY << " DX=" << DX << " DY=" << DY << std::endl;
 
-    if (X == 0) {
-        x = 17; y = Y;
-    } else if (X == 18) {
-        x = 1; y = Y;
-    } else if (Y == 0) {
-        x = X; y = 13;
-    } else {
-        x = X; y = 1;
+    if(m.identifiant == 1 || m.identifiant ==2){
+        if(X == 0){
+            x = 32;
+            y = Y;
+        }
+        else {
+            x = 1;
+            y = Y;
+        }
     }
+
+    // if (X == 0) {
+    //     x = 17; y = Y;
+    // } else if (X == 18) {
+    //     x = 1; y = Y;
+    // } else if (Y == 0) {
+    //     x = X; y = 13;
+    // } else {
+    //     x = X; y = 1;
+    // }
 
     //std::cout << "DEBUG: Après calcul - x=" << x << " y=" << y << std::endl;
 }

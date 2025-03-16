@@ -15,15 +15,15 @@ private:
         DOT = '.',
         DOOR = '|'
     };
-
     int m_dimx;
     int m_dimy;
+    
     std::vector<std::vector<TypeCase>> m_map;
 
 public:
     Map();
     Map(int num);
-
+    int identifiant = 0;
     bool estPositionPersoValide(const int x, const int y) const;
 
     TypeCase getXY(const int x, const int y) const;  // Retourner l'élément à la position (x, y)
