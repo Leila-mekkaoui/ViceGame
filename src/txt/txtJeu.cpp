@@ -29,7 +29,7 @@ void txtAff(WinTXT &win, const Jeu &jeu, const Map &map)
 void txtBoucle(Jeu &jeu)
 {
     const Player &ply = jeu.getConstPly();
-    WinTXT win(jeu.getConstMap1().getDimX(), jeu.getConstMap1().getDimY()); // Utilise la première carte pour les dimensions
+    WinTXT win(jeu.getActive().getDimX(), jeu.getActive().getDimY()); // Utilise la première carte pour les dimensions
 
     bool ok = true;
     int c;
@@ -71,8 +71,7 @@ void txtBoucle(Jeu &jeu)
         }
 
         // regarde si le joueur a pris une porte 
-        if (jeu.getConstMap1().isOnDoor(ply.getX(), ply.getY(), jeu.getActive()) || 
-            jeu.getConstMap2().isOnDoor(ply.getX(), ply.getY(), jeu.getActive()))
+        if (jeu.getActive().isOnDoor(ply.getX(), ply.getY(), jeu.getActive()))
         {
             jeu.getPly().teleportToOppositeDoor(jeu.getActive());  // tp aux bonnes coordonnées
             jeu.switchMap();  // change la carte

@@ -45,7 +45,7 @@ void Jeu::switchMap()
 
 
 Player& Jeu::getPly() {
-    return ply; 
+    return ply;
 }
 
 const Map& Jeu::getActive() const
