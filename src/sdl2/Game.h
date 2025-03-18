@@ -25,7 +25,7 @@ private:
     SDL_Texture* mapTexture;
     SDL_Texture* playerTexture;
     SDL_Rect playerPos;
-    SDL_Rect mapBounds; // 🔹 Ajoute ça ici
+    SDL_Rect mapBounds; 
     std::string currentMap;
     bool running;
 };

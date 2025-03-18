@@ -89,6 +89,9 @@ void Game::update() {
         if (currentMap == "map1") {
             loadMap("map2");
             playerPos.x = 5;  // Réapparition tout à gauche de la map 2
+        } else if (currentMap == "map2") {
+            loadMap("map3");
+            playerPos.x = 5;  // Réapparition tout à gauche de la map 3
         }
         return;
     }
@@ -98,12 +101,16 @@ void Game::update() {
         if (currentMap == "map2") {
             loadMap("map1");
             playerPos.x = 640 - playerPos.w - 5;  // Réapparition tout à droite de la map 1
+        } else if (currentMap == "map3") {
+            loadMap("map2");
+            playerPos.x = 640 - playerPos.w - 5;  // Réapparition tout à droite de la map 2
         }
         return;
     }
 
     playerPos = newPos;
 }
+
 
 void Game::render() {
     SDL_RenderClear(renderer);
