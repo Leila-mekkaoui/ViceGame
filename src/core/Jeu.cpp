@@ -1,10 +1,14 @@
 #include "Jeu.h"
 
-Jeu::Jeu() : map1(1), map2(2), ply(), mapActive(false) {}
+Jeu::Jeu() : ply(), mapIndex(0) {
+    for (int i = 1; i <= 5; ++i) { //stocker comme un tableau, 0 est map(1)
+        maps.emplace_back(i);
+    }
+}
 
 bool Jeu::actionClavier(const char touche)
 {
-    Map& activeMap = mapActive ? map2 : map1;  // pour selectionner la carte active
+    Map& activeMap = maps[mapIndex];  // Récupérer la carte active
 
     switch (touche) // zqsd pour se déplacer
     {
@@ -20,29 +24,31 @@ bool Jeu::actionClavier(const char touche)
     case 's':
         ply.bas(activeMap);
         break;
-    case 'm':  // changer de carte mais ça marche pas je crois
+    case 'm':  // Changer de carte
         switchMap();
         break;
     }
     return true;
 }
 
-
 void Jeu::actionsAutomatiques()
 {
-    // Aucune action automatique pour l'instant, laisse vide ou implémente selon besoin
+    // Aucune action automatique pour l'instant
 }
 
 void Jeu::switchMap()
 {
-    mapActive = !mapActive; 
+    if (mapIndex < static_cast<int>(maps.size()) - 1) {  
+        mapIndex++;
+    }
 }
 
-Player &Jeu::getPly() {
+
+Player& Jeu::getPly() {
     return ply; 
 }
 
-const Map &Jeu::getActive() const
+const Map& Jeu::getActive() const
 {
-    return mapActive ? map2 : map1;
+    return maps[mapIndex];
 }
