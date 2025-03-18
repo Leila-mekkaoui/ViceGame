@@ -13,7 +13,10 @@ private:
         SPACE = ' ',
         WALL = '#',
         DOT = '.',
-        DOOR = '|'
+        DOOR = '|',
+        TRAP1 = '-',
+        TRAP2 = '!',
+        TRAP3 = 'X',
     };
     int m_dimx;
     int m_dimy;
