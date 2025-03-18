@@ -78,34 +78,7 @@ char m_maps[3][20][31] = {
 
 
 Map::Map() {
-	m_dimx = 31;
-	m_dimy = 20;
-	for (int x = 0; x < m_dimx; ++x)
-		for (int y = 0; y < m_dimy; ++y)
-		{
-			switch (m_maps[0][m_dimy - 1 - y][x])
-			{
-			case '#':
-				m_map[x][y] = WALL;
-				break;
-			case '.':
-				m_map[x][y] = DOT;
-				break;
-			case ' ':
-				m_map[x][y] = SPACE;
-				break;
-            case '|':
-                m_map[x][y] = DOOR;
-                break;
-            case '!':
-                m_map[x][y] = TRAP1;
-                break;
-            case 'X':
-                m_map[x][y] = TRAP2;
-                break;
-			}
-		}
-    m_map[7][16] = TRAP2;
+	Map(1);
 }
 
 Map::Map(int num) {
@@ -133,7 +106,8 @@ Map::Map(int num) {
                 case 'X':m_map[x][y] = TRAP2; break;
             }
         }
-        m_map[7][16] = TRAP2;
+    
+    m_map[7][16] = TRAP2;
 }
 
 
