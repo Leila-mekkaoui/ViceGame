@@ -1,7 +1,7 @@
 #include "Player.h"
 #include <iostream>
 
-Player::Player() { x=1; y=1;}
+Player::Player() { x=1; y=9;}
 
 /*void Player::move(char direction) {
     if (direction == 'z') y--;

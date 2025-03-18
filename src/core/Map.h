@@ -14,9 +14,8 @@ private:
         WALL = '#',
         DOT = '.',
         DOOR = '|',
-        TRAP1 = '-',
-        TRAP2 = '!',
-        TRAP3 = 'X',
+        TRAP1 = '!',
+        TRAP2 = 'X',
     };
     int m_dimx;
     int m_dimy;
@@ -36,6 +35,7 @@ public:
     int getDimY() const; /*{return grid.size();} */ // Hauteur de la carte
 
     bool isOnDoor(const int x, const int y, const Map &m) const;
+    bool isOnTrap(const int x, const int y, const Map &m) const;
 };
 
 inline int Map::getDimX() const {return m_dimx;}
