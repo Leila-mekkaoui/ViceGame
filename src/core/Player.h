@@ -21,6 +21,7 @@ public:
 
 private:
     int x, y;
+    bool isDead = false;
 };
 
 inline int Player::getX() const {

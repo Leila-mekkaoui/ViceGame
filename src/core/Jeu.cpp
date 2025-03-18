@@ -12,11 +12,13 @@ bool Jeu::actionClavier(const char touche)
 
     switch (touche) // zqsd pour se déplacer
     {
-    case 'q': 
+    case 'q':
         ply.gauche(activeMap);
+        
         break;
     case 'd':
         ply.droite(activeMap);
+        
         break;
     case 'z':
         ply.haut(activeMap);
@@ -24,16 +26,23 @@ bool Jeu::actionClavier(const char touche)
     case 's':
         ply.bas(activeMap);
         break;
-    case 'm':  // Changer de carte
-        switchMap();
-        break;
+    case 'x':
+        quit = true;
     }
     return true;
 }
 
 void Jeu::actionsAutomatiques()
 {
-    // Aucune action automatique pour l'instant
+    if (getActive().isOnDoor(ply.getX(), ply.getY(), getActive()))
+        {
+            getPly().teleportToOppositeDoor(getActive());  // tp aux bonnes coordonnées
+            switchMap();  // change la carte
+        }
+    if (getActive().isOnTrap(ply.getX(), ply.getY(), getActive()))
+    {
+        quit = true;
+    }
 }
 
 void Jeu::switchMap()

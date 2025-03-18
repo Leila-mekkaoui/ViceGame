@@ -12,10 +12,12 @@ private:
     Player ply;
     std::vector<Map> maps;  // Liste des maps
     int mapIndex;           // Index de la map active
+    
 
 
 public:
     Jeu();
+    bool quit = false;
 
     void actionsAutomatiques();        // Gérer les actions automatiques (si nécessaire)
     bool actionClavier(const char touche);  // Action au clavier
