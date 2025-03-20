@@ -149,8 +149,8 @@ void Map::setTrap(const int x, const int y){
     m_map[x][y] = TRAP;
 }
 
-void Map::testRegressionMap()
-{
+void Map::testRegressionMap(){
+    cout << "Début des tests de régression pour Map..." << endl;
     Map mapTest(1);
 
     //test des dimensions
@@ -194,5 +194,6 @@ void Map::testRegressionMap()
     mapTest.setTrap(3, 3);
     assert(mapTest.isOnTrap(3, 3));
 
+    cout << "Test de régression de Map terminé." << endl;
 
 }

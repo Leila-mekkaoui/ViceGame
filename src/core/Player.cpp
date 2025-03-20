@@ -44,9 +44,7 @@ void Player::teleportToOppositeDoor(const Map &m) {
             x = 1;
             y = Y;
         }
-
-}
-
+        cout << "Début des tests de régression pour Player..." << endl;
 
 void Player::testRegressionPlayer() {
     cout << "Début des tests de régression pour Player..." << endl;
