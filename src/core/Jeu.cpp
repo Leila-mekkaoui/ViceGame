@@ -1,4 +1,5 @@
 #include "Jeu.h"
+using namespace std;
 
 Jeu::Jeu() : ply(), mapIndex(0) {
     for (int i = 1; i <= 5; ++i) { //stocker comme un tableau, 0 est map(1)
@@ -64,7 +65,7 @@ const Map& Jeu::getActive() const
 }
 
 void Jeu::testRegressionJeu() {
-
+    cout << "Début des tests de régression pour Jeu..." << endl;
     Jeu jeu;
 
     assert(jeu.mapIndex == 0);
@@ -88,4 +89,5 @@ void Jeu::testRegressionJeu() {
     assert(jeu.quit == true);
 
     jeu.actionsAutomatiques();
+    cout << "Fin des tests de régression pour Jeu..." << endl;
 }
