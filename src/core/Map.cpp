@@ -128,4 +128,3 @@ bool Map::isOnTrap(const int x, const int y, const Map &m) const
     return m_map[x][y] == TRAP2;
 }
 
-void Map ::
