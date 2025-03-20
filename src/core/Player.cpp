@@ -57,13 +57,13 @@ void Player::testRegressionPlayer() {
     // Test du constructeur
     assert(p.getX() == 1 && p.getY() == 9);
 
-    // Test déplacement gauche
-    p.gauche(m);
-    assert(p.getX() == 1 && p.getY() == 9); // Impossible d'aller plus à gauche si déjà en bordure
-
     // Test déplacement droite
     p.droite(m);
     assert(p.getX() == 2 && p.getY() == 9);
+
+    // Test déplacement gauche
+    p.gauche(m);
+    assert(p.getX() == 1 && p.getY() == 9); // Impossible d'aller plus à gauche si déjà en bordure
 
     // Test déplacement bas
     p.bas(m);
