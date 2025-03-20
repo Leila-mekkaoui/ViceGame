@@ -2,6 +2,7 @@
 #include <iostream>
 #include <cassert>
 using namespace std;
+#include <iostream>
 
 Player::Player() { x=1; y=9;}
 
@@ -44,7 +45,7 @@ void Player::teleportToOppositeDoor(const Map &m) {
             x = 1;
             y = Y;
         }
-        cout << "Début des tests de régression pour Player..." << endl;
+}
 
 void Player::testRegressionPlayer() {
     cout << "Début des tests de régression pour Player..." << endl;

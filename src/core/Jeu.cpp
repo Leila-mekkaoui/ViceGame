@@ -1,4 +1,5 @@
 #include "Jeu.h"
+#include <iostream>
 using namespace std;
 
 Jeu::Jeu() : ply(), mapIndex(0) {
