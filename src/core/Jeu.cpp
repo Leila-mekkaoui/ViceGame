@@ -67,18 +67,14 @@ void Jeu::testRegression() {
 
     Jeu jeu;
 
-    // Test initial map index
     assert(jeu.mapIndex == 0);
 
-    // Test initial player position
     assert(jeu.getPly().getX() == 0);
     assert(jeu.getPly().getY() == 0);
 
-    // Test switching maps
     jeu.switchMap();
     assert(jeu.mapIndex == 1);
 
-    // Test player movement
     jeu.actionClavier('d');
     assert(jeu.getPly().getX() == 1);
     jeu.actionClavier('q');
@@ -88,11 +84,8 @@ void Jeu::testRegression() {
     jeu.actionClavier('s');
     assert(jeu.getPly().getY() == 0);
 
-    // Test quitting the game
     jeu.actionClavier('x');
     assert(jeu.quit == true);
 
-    // Test automatic actions
     jeu.actionsAutomatiques();
-    // Add specific assertions based on the expected behavior of actionsAutomatiques
 }
