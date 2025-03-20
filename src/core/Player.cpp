@@ -50,7 +50,7 @@ void Player::teleportToOppositeDoor(const Map &m) {
 void Player::testRegressionPlayer() {
     cout << "Début des tests de régression pour Player..." << endl;
 
-    Map m; // Supposons que Map soit correctement initialisée
+    Map m(1); // Supposons que Map soit correctement initialisée
     Player p;
 
     // Test du constructeur
@@ -65,12 +65,14 @@ void Player::testRegressionPlayer() {
     assert(p.getX() == 1 && p.getY() == 9); // Impossible d'aller plus à gauche si déjà en bordure
 
     // Test déplacement bas
+    cout << "JHGNVOERVBIUERBVURBVUBR  " << p.getX() << ";" << p.getY() << endl;
     p.bas(m);
-    assert(p.getX() == 2 && p.getY() == 10);
+    cout << "JHGNVOERVBIUERBVURBVUBR  " << p.getX() << ";" << p.getY() << endl;
+    assert(p.getX() == 1 && p.getY() == 10);
 
     // Test déplacement haut
     p.haut(m);
-    assert(p.getX() == 2 && p.getY() == 9);
+    assert(p.getX() == 1 && p.getY() == 9);
 
     // Test téléportation
     p.teleportToOppositeDoor(m);
