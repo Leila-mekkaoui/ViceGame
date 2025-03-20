@@ -7,6 +7,8 @@ using namespace std;
 
 int main(void){
     Player::testRegressionPlayer();
+    Map::testRegressionMap();
+    Jeu::testRegressionJeu();
 
     return 0;
 }

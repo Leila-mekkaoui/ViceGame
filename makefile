@@ -9,17 +9,18 @@ LDFLAGSsdl = -lSDL2 -lSDL2_image
 # fichiers sources
 SRCtxt = $(wildcard src/core/*.cpp) $(wildcard src/txt/*.cpp)
 SRCsdl = $(wildcard src/sdl/*.cpp) $(wildcard src/sdl2/*.cpp)
-SRCtest = src/core/mainCore.cpp
+
 
 # fichiers objets
 OBJtxt = $(SRCtxt:.cpp=.o)
 OBJsdl = $(SRCsdl:.cpp=.o)
-OBJtest = $(SRCtest:.cpp=.o)
+
 
 # noms des exécutables
+
 BINtxt = bin/txt
 BINsdl = bin/sdl
-BINtest = bin/test_regression
+
 
 # création des dossiers bin si inexistants
 bin:
@@ -32,8 +33,6 @@ $(BINtxt): $(OBJtxt) | bin
 $(BINsdl): $(OBJsdl) | bin
 	$(CC) -o $(BINsdl) $(OBJsdl) $(LDFLAGSsdl)
 
-$(BINtest): $(OBJtest) $(OBJtxt) | bin
-	$(CC) $(OBJtest) $(OBJtxt) -o $(BINtest)
 
 # compilation des fichiers cpp en fichiers objets
 %.o: %.cpp
@@ -45,13 +44,10 @@ sdl/%.o: sdl/%.cpp
 sdl2/%.o: sdl2/%.cpp
 	$(CC) $(CFLAGSsdl) -c $< -o $@
 
-# compilation des tests de régression
-$(BINtest): $(OBJtest) | bin
-	$(CC) $(OBJtest) -o $(BINtest)
 
 # nettoyage
 clean:
-	rm -f $(OBJtxt) $(OBJsdl) $(OBJtest) $(BINtxt) $(BINsdl) $(BINtest)
+	rm -f $(OBJtxt) $(OBJsdl) $(BINtxt) $(BINsdl)
 
 # exécution
 run-txt: $(BINtxt)
@@ -62,20 +58,15 @@ run-sdl: $(BINsdl)
 
 
 # règle principale
-all: $(BINtxt) $(BINsdl) $(BINtest)
+all: $(BINtxt) $(BINsdl)
 
 
 
+# règle pour src/core/mainCore.cpp
 
 
+src/core/mainCore.o: src/core/mainCore.cpp
+	$(CC) $(CFLAGStxt) -c src/core/mainCore.cpp -o src/core/mainCore.o
 
-
-	
-
-	
-
-
-
-
-
-
+test: src/core/Player.o src/core/Map.o src/core/Jeu.o src/core/mainCore.o
+	$(CC) src/core/Player.o src/core/Map.o src/core/Jeu.o src/core/mainCore.o -o bin/test

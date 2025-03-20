@@ -47,7 +47,7 @@ public:
 
     void trapPattern(const Map &m) ;
 
-    void testRegressionMap();
+    void static testRegressionMap();
 
 };
 
