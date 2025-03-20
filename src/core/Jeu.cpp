@@ -62,3 +62,30 @@ const Map& Jeu::getActive() const
 {
     return maps[mapIndex];
 }
+
+void Jeu::testRegression() {
+
+    Jeu jeu;
+
+    assert(jeu.mapIndex == 0);
+
+    assert(jeu.getPly().getX() == 0);
+    assert(jeu.getPly().getY() == 0);
+
+    jeu.switchMap();
+    assert(jeu.mapIndex == 1);
+
+    jeu.actionClavier('d');
+    assert(jeu.getPly().getX() == 1);
+    jeu.actionClavier('q');
+    assert(jeu.getPly().getX() == 0);
+    jeu.actionClavier('z');
+    assert(jeu.getPly().getY() == 1);
+    jeu.actionClavier('s');
+    assert(jeu.getPly().getY() == 0);
+
+    jeu.actionClavier('x');
+    assert(jeu.quit == true);
+
+    jeu.actionsAutomatiques();
+}
