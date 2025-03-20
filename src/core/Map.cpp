@@ -149,7 +149,7 @@ void Map::setTrap(const int x, const int y){
     m_map[x][y] = TRAP;
 }
 
-void testRegressionMap()
+void Map::testRegressionMap()
 {
     Map mapTest(1);
 
