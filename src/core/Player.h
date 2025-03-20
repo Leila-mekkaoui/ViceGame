@@ -15,7 +15,7 @@ public:
     int getY() const;
     
     void teleportToOppositeDoor(const Map &m); 
-
+    void static testRegressionPlayer();
 
 private:
     int x, y;
@@ -28,5 +28,3 @@ inline int Player::getY() const {return y;}
 
 
 #endif
-
-

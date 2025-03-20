@@ -1,5 +1,7 @@
 #include "Player.h"
 #include <iostream>
+#include <cassert>
+using namespace std;
 
 Player::Player() { x=1; y=9;}
 
@@ -43,4 +45,37 @@ void Player::teleportToOppositeDoor(const Map &m) {
             y = Y;
         }
 
+}
+
+
+void Player::testRegressionPlayer() {
+    cout << "Début des tests de régression pour Player..." << endl;
+
+    Map m; // Supposons que Map soit correctement initialisée
+    Player p;
+
+    // Test du constructeur
+    assert(p.getX() == 1 && p.getY() == 9);
+
+    // Test déplacement gauche
+    p.gauche(m);
+    assert(p.getX() == 1 && p.getY() == 9); // Impossible d'aller plus à gauche si déjà en bordure
+
+    // Test déplacement droite
+    p.droite(m);
+    assert(p.getX() == 2 && p.getY() == 9);
+
+    // Test déplacement bas
+    p.bas(m);
+    assert(p.getX() == 2 && p.getY() == 10);
+
+    // Test déplacement haut
+    p.haut(m);
+    assert(p.getX() == 2 && p.getY() == 9);
+
+    // Test téléportation
+    p.teleportToOppositeDoor(m);
+    assert((p.getX() == 28 || p.getX() == 1) && p.getY() == 9);
+
+    cout << "Test de régression de Player terminé." << endl;
 }
