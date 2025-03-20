@@ -1,7 +1,7 @@
 #ifndef _JEU_H
 #define _JEU_H
 
-#include "Map.h"  // On garde la dépendance à Map pour la gestion de la carte.
+#include "Map.h"
 #include "Player.h"
 #include <vector>
 
@@ -18,11 +18,9 @@ public:
     Jeu();
     bool quit = false;
 
-    void actionsAutomatiques();        // Gérer les actions automatiques (si nécessaire)
-    bool actionClavier(const char touche);  // Action au clavier
+    void actionsAutomatiques();
+    bool actionClavier(const char touche);
 
-    //const Map &getConstMap1() const;  // Accesseur pour la première carte
-    //const Map &getConstMap2() const;  // Accesseur pour la deuxième carte
     const Player &getConstPly() const;
 
     void switchMap();  
@@ -32,8 +30,6 @@ public:
     void static testRegression ();
 };
 
-//inline const Map &Jeu::getConstMap1() const {return map1;}
-//inline const Map &Jeu::getConstMap2() const {return map2;}
 inline const Player &Jeu::getConstPly() const {return ply;}
 
 #endif

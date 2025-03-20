@@ -4,6 +4,7 @@
 #include <vector>
 #include <string>
 #include <cassert>
+#include <time.h>
 
 class Map
 {
@@ -30,12 +31,13 @@ public:
 
     TypeCase getXY(const int x, const int y) const;  // Retourner l'élément à la position (x, y)
     unsigned char getXYasChar(const int x, const int y) const;
-    //void load(const std::string &mapName);  // Charger une carte depuis un fichier
-    int getDimX() const; /*{  return grid.empty() ? 0 : grid[0].size(); }*/  // Largeur de la carte
-    int getDimY() const; /*{return grid.size();} */ // Hauteur de la carte
+    int getDimX() const; // Largeur de la carte
+    int getDimY() const; // Hauteur de la carte
 
     bool isOnDoor(const int x, const int y, const Map &m) const;
     bool isOnTrap(const int x, const int y, const Map &m) const;
+
+    void trapPattern(const Map &m) ;
 };
 
 inline int Map::getDimX() const {return m_dimx;}

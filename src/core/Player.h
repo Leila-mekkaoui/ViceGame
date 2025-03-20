@@ -15,22 +15,17 @@ public:
     int getY() const;
     
     void teleportToOppositeDoor(const Map &m); 
-/*
-    void move(char direction);
-    void render() const;*/
+
 
 private:
     int x, y;
     bool isDead = false;
 };
 
-inline int Player::getX() const {
-    return x;
-}
+inline int Player::getX() const {return x;}
 
-inline int Player::getY() const {
-    return y;
-}
+inline int Player::getY() const {return y;}
+
 
 #endif
 
