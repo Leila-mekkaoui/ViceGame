@@ -5,6 +5,7 @@
 #include <string>
 #include <cassert>
 #include <time.h>
+using namespace std;
 
 class Map
 {
@@ -15,8 +16,8 @@ private:
         WALL = '#',
         DOT = '.',
         DOOR = '|',
-        TRAP1 = '!',
-        TRAP2 = 'X',
+        WARNING = '!',
+        TRAP = 'X',
     };
     int m_dimx;
     int m_dimy;
@@ -34,10 +35,20 @@ public:
     int getDimX() const; // Largeur de la carte
     int getDimY() const; // Hauteur de la carte
 
-    bool isOnDoor(const int x, const int y, const Map &m) const;
-    bool isOnTrap(const int x, const int y, const Map &m) const;
+    bool isOnDoor(const int x, const int y) const;
+    bool isOnTrap(const int x, const int y) const;
+    bool isOnSpace(const int x, const int y) const;
+    bool isOnWall(const int x, const int y) const;
+    bool isOnDot(const int x, const int y) const;
+    bool isOnWarning(const int x, const int y) const;
+
+    void setWarning(const int x, const int y);
+    void setTrap(const int x, const int y);
 
     void trapPattern(const Map &m) ;
+
+    void testRegressionMap();
+
 };
 
 inline int Map::getDimX() const {return m_dimx;}
@@ -59,7 +70,6 @@ inline unsigned char Map::getXYasChar(const int x, const int y) const
 
 
 #endif
-
 
 
 
