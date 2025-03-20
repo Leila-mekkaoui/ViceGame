@@ -27,7 +27,7 @@ public:
     const Map &getActive() const;
     Player &getPly();
     
-    void static testRegression ();
+    void static testRegressionJeu ();
 };
 
 inline const Player &Jeu::getConstPly() const {return ply;}

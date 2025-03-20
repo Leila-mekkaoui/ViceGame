@@ -112,7 +112,7 @@ Map::Map(int num) {
 
 
 bool Map::estPositionPersoValide(const int x, const int y) const { // teste si les coordonnées en parametre sont valides
-    return ((x >= 0) && (x < m_dimx) && (y >= 0) && (y < m_dimy) && (m_map[x][y] != WALL)); //retourne false si c'est un mur
+    return ((x >= 0) && (x < m_dimx) && (y >= 0) && (y < m_dimy) && (not isOnWall(x, y))); //retourne false si c'est un mur
 }
 
 bool Map::isOnDoor(const int x, const int y) const{ // teste si les coordonnées en parametre represente une porte

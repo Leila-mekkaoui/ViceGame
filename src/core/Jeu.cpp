@@ -34,12 +34,12 @@ bool Jeu::actionClavier(const char touche)
 
 void Jeu::actionsAutomatiques()
 {
-    if (getActive().isOnDoor(ply.getX(), ply.getY(), getActive()))
+    if (getActive().isOnDoor(ply.getX(), ply.getY()))
         {
             getPly().teleportToOppositeDoor(getActive());  // tp aux bonnes coordonnées
             switchMap();  // change la carte
         }
-    if (getActive().isOnTrap(ply.getX(), ply.getY(), getActive()))
+    if (getActive().isOnTrap(ply.getX(), ply.getY()))
     {
         quit = true; //temporaire
     }
@@ -63,7 +63,7 @@ const Map& Jeu::getActive() const
     return maps[mapIndex];
 }
 
-void Jeu::testRegression() {
+void Jeu::testRegressionJeu() {
 
     Jeu jeu;
 
