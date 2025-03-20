@@ -12,7 +12,6 @@ private:
     Player ply;
     std::vector<Map> maps;  // Liste des maps
     int mapIndex;           // Index de la map active
-    
 
 
 public:
@@ -29,6 +28,8 @@ public:
     void switchMap();  
     const Map &getActive() const;
     Player &getPly();
+    
+    void static testRegression ();
 };
 
 //inline const Map &Jeu::getConstMap1() const {return map1;}
