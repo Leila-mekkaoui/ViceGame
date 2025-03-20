@@ -78,12 +78,14 @@ char m_maps[3][20][31] = {
 
 
 Map::Map() {
-	Map(1);
+    m_map.resize(m_dimx); //définit les dimensions du tableau de veccteurs
+    for (int i = 0; i < m_dimx; ++i) {
+        m_map[i].resize(m_dimy);
+    }
 }
 
 Map::Map(int num) {
-    m_dimx = 31;
-    m_dimy = 20;
+
     identifiant = num;
 
     m_map.resize(m_dimx); //définit les dimensions du tableau de veccteurs
@@ -118,6 +120,8 @@ bool Map::estPositionPersoValide(const int x, const int y) const { // teste si l
     return ((x >= 0) && (x < m_dimx) && (y >= 0) && (y < m_dimy) && (not isOnWall(x, y))); //retourne false si c'est un mur
 }
 
+//test sur la valeur de la case
+
 bool Map::isOnDoor(const int x, const int y) const{ // teste si les coordonnées en parametre represente une porte
     return m_map[x][y] == DOOR;
 }
@@ -141,6 +145,9 @@ bool Map::isOnSpace(const int x, const int y) const{
     return m_map[x][y] == SPACE;
 }
 
+
+//definition des cases
+
 void Map::setWarning(const int x, const int y){
     m_map[x][y] = WARNING;
 }
@@ -149,13 +156,31 @@ void Map::setTrap(const int x, const int y){
     m_map[x][y] = TRAP;
 }
 
+void Map::setSpace(const int x, const int y){
+    m_map[x][y] = SPACE;
+}
+
+void Map::setDot(const int x, const int y){
+    m_map[x][y] = DOT;
+}
+
+void Map::setDoor(const int x, const int y){
+    m_map[x][y] = DOOR;
+}
+
+void Map::setWall(const int x, const int y){
+    m_map[x][y] = WALL;
+}
+
 void Map::testRegressionMap(){
     cout << "Début des tests de régression pour Map..." << endl;
-    Map mapTest(1);
+    Map mapTest;
 
     //test des dimensions
     assert(mapTest.getDimX() == 31);
     assert(mapTest.getDimY() == 20);
+
+    
 
     //test des positions valides
     for (int x = 0; x < mapTest.getDimX(); ++x)
@@ -184,15 +209,30 @@ void Map::testRegressionMap(){
                 assert(mapTest.isOnDot(x, y));
             if (mapTest.isOnWarning(x, y))
                 assert(mapTest.isOnWarning(x, y));
+            if (mapTest.isOnWall(x,y))
+                assert(mapTest.isOnWall(x, y));
         }
     }
 
-    //test des setWarning et setTrap
+    //test des set
     mapTest.setWarning(2, 2);
     assert(mapTest.isOnWarning(2, 2));
     
     mapTest.setTrap(3, 3);
     assert(mapTest.isOnTrap(3, 3));
+
+    mapTest.setWall(4, 4);
+    assert(mapTest.isOnWall(4, 4));
+
+    mapTest.setSpace(5, 5);
+    assert(mapTest.isOnSpace(5, 5));
+    
+    mapTest.setDot(6, 6);
+    assert(mapTest.isOnDot(6, 6));
+
+    mapTest.setDoor(7, 7);
+    assert(mapTest.isOnDoor(7, 7));
+
 
     cout << "Test de régression de Map terminé." << endl;
 

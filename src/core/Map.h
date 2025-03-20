@@ -19,8 +19,8 @@ private:
         WARNING = '!',
         TRAP = 'X',
     };
-    int m_dimx;
-    int m_dimy;
+    int m_dimx = 31;
+    int m_dimy = 20;
     
     std::vector<std::vector<TypeCase>> m_map;
 
@@ -44,6 +44,10 @@ public:
 
     void setWarning(const int x, const int y);
     void setTrap(const int x, const int y);
+    void setWall(const int x, const int y);
+    void setSpace(const int x, const int y);
+    void setDoor(const int x, const int y);
+    void setDot(const int x, const int y);
 
     void trapPattern(const Map &m) ;
 

@@ -50,7 +50,7 @@ void Player::teleportToOppositeDoor(const Map &m) {
 void Player::testRegressionPlayer() {
     cout << "Début des tests de régression pour Player..." << endl;
 
-    Map m(1); // Supposons que Map soit correctement initialisée
+    Map m; // Supposons que Map soit correctement initialisée
     Player p;
 
     // Test du constructeur

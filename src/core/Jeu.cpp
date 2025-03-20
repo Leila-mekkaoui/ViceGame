@@ -71,20 +71,20 @@ void Jeu::testRegressionJeu() {
 
     assert(jeu.mapIndex == 0);
 
-    assert(jeu.getPly().getX() == 0);
-    assert(jeu.getPly().getY() == 0);
+    assert(jeu.getPly().getX() == 1);
+    assert(jeu.getPly().getY() == 9);
 
     jeu.switchMap();
     assert(jeu.mapIndex == 1);
 
     jeu.actionClavier('d');
-    assert(jeu.getPly().getX() == 1);
+    assert(jeu.getPly().getX() == 2);
     jeu.actionClavier('q');
-    assert(jeu.getPly().getX() == 0);
+    assert(jeu.getPly().getX() == 1);
     jeu.actionClavier('z');
-    assert(jeu.getPly().getY() == 1);
+    assert(jeu.getPly().getY() == 8);
     jeu.actionClavier('s');
-    assert(jeu.getPly().getY() == 0);
+    assert(jeu.getPly().getY() == 9 );
 
     jeu.actionClavier('x');
     assert(jeu.quit == true);
