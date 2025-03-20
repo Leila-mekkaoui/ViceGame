@@ -86,17 +86,17 @@ Map::Map(int num) {
     m_dimy = 20;
     identifiant = num;
 
-    m_map.resize(m_dimx); 
+    m_map.resize(m_dimx); //définit les dimensions du tableau de veccteurs
     for (int i = 0; i < m_dimx; ++i) {
-        m_map[i].resize(m_dimy); 
+        m_map[i].resize(m_dimy);
     }
 
-    const char (*selected_map)[31] = m_maps[num - 1];
+    const char (*selected_map)[31] = m_maps[num - 1]; // crée un tableau de caractères selon la map selectionnée
  
     for (int x = 0; x < m_dimx; ++x)
         for (int y = 0; y < m_dimy; ++y)
         {
-            switch (selected_map[y][x])
+            switch (selected_map[y][x]) // remplit le tableau de vecteurs en fonction du caractere 
             {
                 case '#': m_map[x][y] = WALL; break;
                 case '.': m_map[x][y] = DOT; break;
@@ -107,18 +107,18 @@ Map::Map(int num) {
             }
         }
     
-    m_map[7][16] = TRAP2;
+    m_map[7][16] = TRAP2; // temporaire
 }
 
 
 
 
 
-bool Map::estPositionPersoValide(const int x, const int y) const {
-    return ((x >= 0) && (x < m_dimx) && (y >= 0) && (y < m_dimy) && (m_map[x][y] != WALL));
+bool Map::estPositionPersoValide(const int x, const int y) const { // teste si les coordonnées en parametre sont valides
+    return ((x >= 0) && (x < m_dimx) && (y >= 0) && (y < m_dimy) && (m_map[x][y] != WALL)); //retourne false si c'est un mur
 }
 
-bool Map::isOnDoor(const int x, const int y, const Map &m) const
+bool Map::isOnDoor(const int x, const int y, const Map &m) const // teste si les coordonnées
 {
     return m_map[x][y] == DOOR;
 }
@@ -127,3 +127,5 @@ bool Map::isOnTrap(const int x, const int y, const Map &m) const
 {
     return m_map[x][y] == TRAP2;
 }
+
+void Map ::

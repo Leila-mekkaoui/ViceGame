@@ -10,7 +10,7 @@ bool Jeu::actionClavier(const char touche)
 {
     Map& activeMap = maps[mapIndex];  // Récupérer la carte active
 
-    switch (touche) // zqsd pour se déplacer
+    switch (touche) // zqsd pour se déplacer, x pour quitter
     {
     case 'q':
         ply.gauche(activeMap);
@@ -41,8 +41,9 @@ void Jeu::actionsAutomatiques()
         }
     if (getActive().isOnTrap(ply.getX(), ply.getY(), getActive()))
     {
-        quit = true;
+        quit = true; //temporaire
     }
+
 }
 
 void Jeu::switchMap()

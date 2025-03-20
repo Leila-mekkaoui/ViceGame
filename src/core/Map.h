@@ -4,6 +4,7 @@
 #include <vector>
 #include <string>
 #include <cassert>
+#include <time.h>
 
 class Map
 {
@@ -36,6 +37,8 @@ public:
 
     bool isOnDoor(const int x, const int y, const Map &m) const;
     bool isOnTrap(const int x, const int y, const Map &m) const;
+
+    void trapPattern(const Map &m) ;
 };
 
 inline int Map::getDimX() const {return m_dimx;}
