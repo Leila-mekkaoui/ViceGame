@@ -70,3 +70,5 @@ src/core/mainCore.o: src/core/mainCore.cpp
 
 test: src/core/Player.o src/core/Map.o src/core/Jeu.o src/core/mainCore.o
 	$(CC) src/core/Player.o src/core/Map.o src/core/Jeu.o src/core/mainCore.o -o bin/test
+
+blabla:
