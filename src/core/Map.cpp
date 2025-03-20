@@ -32,6 +32,9 @@ char m_maps[3][20][31] = {
         "##############################",
         "#                            #",
         "#                            #",
+        "#                            #",
+        "#                            #",
+        "#                            #",
         "#            .......         #",
         "#           .........        #",
         "#           ..     ..        #",
@@ -146,7 +149,7 @@ void Map::setTrap(const int x, const int y){
     m_map[x][y] = TRAP;
 }
 
-void Map::testRegressionMap()
+void testRegressionMap()
 {
     Map mapTest(1);
 
