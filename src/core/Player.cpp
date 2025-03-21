@@ -48,7 +48,7 @@ void Player::teleportToOppositeDoor(const Map &m) {
 }
 
 void Player::testRegressionPlayer() {
-    cout << "Début des tests de régression pour Player..." << endl;
+    cout <<"--------Début des tests de régression pour Player...----------" << endl;
 
     Map m; // Supposons que Map soit correctement initialisée
     Player p;
@@ -82,5 +82,5 @@ void Player::testRegressionPlayer() {
     assert((p.getX() == 28 || p.getX() == 1) && p.getY() == 9);
     cout<<"Test téléportation : OK"<<endl;
 
-    cout << "Test de régression de Player terminé." << endl;
+    cout <<"------------Test de régression de Player terminé--------------" << endl;
 }

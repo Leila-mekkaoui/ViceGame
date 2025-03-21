@@ -74,7 +74,7 @@ const Map& Jeu::getActive() const
 }
 
 void Jeu::testRegressionJeu() {
-    cout << "Début des tests de régression pour Jeu..." << endl;
+    cout << "----------Début des tests de régression pour Jeu...-----------" << endl;
     Jeu jeu;
 
     cout<<"Test du constructeur"<<endl;
@@ -104,6 +104,6 @@ void Jeu::testRegressionJeu() {
 
     cout<<"Test de actionsAutomatiques"<<endl;
     jeu.actionsAutomatiques();
-    cout<<"Test de actionsAutomatiques : OK"<<endl;
+    cout<<"-------------Test de actionsAutomatiques terminé--------------"<<endl;
     cout << "Fin des tests de régression pour Jeu..." << endl;
 }

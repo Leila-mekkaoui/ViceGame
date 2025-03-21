@@ -173,7 +173,7 @@ void Map::setWall(const int x, const int y){
 }
 
 void Map::testRegressionMap(){
-    cout << "Début des tests de régression pour Map..." << endl;
+    cout << "----------Début des tests de régression pour Map...-----------" << endl;
     Map mapTest;
 
     cout<<"test des dimensions..."<<endl;
@@ -238,6 +238,6 @@ void Map::testRegressionMap(){
     assert(mapTest.isOnDoor(7, 7));
     cout<<"test de modification des tuiles : OK"<<endl;
 
-    cout << "Test de régression de Map terminé." << endl;
+    cout << "--------------Test de régression de Map terminé.--------------" << endl;
 
 }

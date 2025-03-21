@@ -75,5 +75,5 @@ void txtBoucle(Jeu &jeu)
         //     jeu.switchMap();  // change la carte
         // }
 
-    } while (jeu.quit == false); 
+    } while (jeu.getQuit() == false); 
 }
