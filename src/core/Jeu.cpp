@@ -100,6 +100,7 @@ void Jeu::testRegressionJeu() {
 
     jeu.actionClavier('x');
     assert(jeu.getQuit() == true);
+    cout<<"Test de actionClavier : OK"<<endl;
 
     cout<<"Test de actionsAutomatiques"<<endl;
     jeu.actionsAutomatiques();
