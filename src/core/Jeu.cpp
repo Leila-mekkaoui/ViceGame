@@ -69,14 +69,18 @@ void Jeu::testRegressionJeu() {
     cout << "Début des tests de régression pour Jeu..." << endl;
     Jeu jeu;
 
+    cout<<"Test du constructeur"<<endl;
     assert(jeu.mapIndex == 0);
-
     assert(jeu.getPly().getX() == 1);
     assert(jeu.getPly().getY() == 9);
+    cout<<"Test du constructeur : OK"<<endl;
 
+    cout<<"Test de switchMap"<<endl;
     jeu.switchMap();
     assert(jeu.mapIndex == 1);
+    cout<<"Test de switchMap : OK"<<endl;
 
+    cout<<"Test de actionClavier"<<endl;
     jeu.actionClavier('d');
     assert(jeu.getPly().getX() == 2);
     jeu.actionClavier('q');
@@ -88,7 +92,10 @@ void Jeu::testRegressionJeu() {
 
     jeu.actionClavier('x');
     assert(jeu.quit == true);
+    cout<<"Test de actionClavier : OK"<<endl;
 
+    cout<<"Test de actionsAutomatiques"<<endl;
     jeu.actionsAutomatiques();
+    cout<<"Test de actionsAutomatiques : OK"<<endl;
     cout << "Fin des tests de régression pour Jeu..." << endl;
 }

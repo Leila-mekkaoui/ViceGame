@@ -176,13 +176,14 @@ void Map::testRegressionMap(){
     cout << "Début des tests de régression pour Map..." << endl;
     Map mapTest;
 
-    //test des dimensions
+    cout<<"test des dimensions..."<<endl;
+
     assert(mapTest.getDimX() == 31);
     assert(mapTest.getDimY() == 20);
-
+    cout<<"test des dimensions : OK"<<endl;
     
 
-    //test des positions valides
+    cout<<"test des positions valides..."<<endl;
     for (int x = 0; x < mapTest.getDimX(); ++x)
     {
         for (int y = 0; y < mapTest.getDimY(); ++y)
@@ -193,8 +194,10 @@ void Map::testRegressionMap(){
                 assert(mapTest.estPositionPersoValide(x, y));
         }
     }
+    cout<<"test des positions valides : OK"<<endl;
 
-    //verification des test sur chaque possibilité de tuile
+
+    cout<<"verification des test sur chaque possibilité de tuile..."<<endl;
     for (int x = 0; x < mapTest.getDimX(); ++x)
     {
         for (int y = 0; y < mapTest.getDimY(); ++y)
@@ -213,8 +216,9 @@ void Map::testRegressionMap(){
                 assert(mapTest.isOnWall(x, y));
         }
     }
+    cout<<"verification des test sur chaque possibilité de tuile : OK"<<endl;
 
-    //test des set
+    cout<<"test de modification des tuiles..."<<endl;
     mapTest.setWarning(2, 2);
     assert(mapTest.isOnWarning(2, 2));
     
@@ -232,7 +236,7 @@ void Map::testRegressionMap(){
 
     mapTest.setDoor(7, 7);
     assert(mapTest.isOnDoor(7, 7));
-
+    cout<<"test de modification des tuiles : OK"<<endl;
 
     cout << "Test de régression de Map terminé." << endl;
 

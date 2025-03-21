@@ -9,6 +9,6 @@ int main(void){
     Player::testRegressionPlayer();
     Map::testRegressionMap();
     Jeu::testRegressionJeu();
-
+    cout << "Tous les tests de régression ont été passés avec succès." << endl;
     return 0;
 }

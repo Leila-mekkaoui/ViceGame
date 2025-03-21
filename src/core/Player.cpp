@@ -53,30 +53,34 @@ void Player::testRegressionPlayer() {
     Map m; // Supposons que Map soit correctement initialisée
     Player p;
 
-    // Test du constructeur
+    cout<<"Test du constructeur"<<endl;
     assert(p.getX() == 1 && p.getY() == 9);
+    cout<<"Test du constructeur : OK"<<endl;
 
-    // Test déplacement droite
+    cout<<"Test déplacement droite"<<endl;
     p.droite(m);
     assert(p.getX() == 2 && p.getY() == 9);
+    cout<<"Test déplacement droite : OK"<<endl;
 
-    // Test déplacement gauche
+    cout<<"Test déplacement gauche"<<endl;
     p.gauche(m);
     assert(p.getX() == 1 && p.getY() == 9); // Impossible d'aller plus à gauche si déjà en bordure
+    cout<<"Test déplacement gauche : OK"<<endl;
 
-    // Test déplacement bas
-    cout << "JHGNVOERVBIUERBVURBVUBR  " << p.getX() << ";" << p.getY() << endl;
+    cout<<"Test déplacement bas"<<endl;
     p.bas(m);
-    cout << "JHGNVOERVBIUERBVURBVUBR  " << p.getX() << ";" << p.getY() << endl;
     assert(p.getX() == 1 && p.getY() == 10);
+    cout<<"Test déplacement bas : OK"<<endl;
 
-    // Test déplacement haut
+    cout<<"Test déplacement haut"<<endl;
     p.haut(m);
     assert(p.getX() == 1 && p.getY() == 9);
+    cout<<"Test déplacement haut : OK"<<endl;
 
-    // Test téléportation
+    cout<<"Test téléportation"<<endl;
     p.teleportToOppositeDoor(m);
     assert((p.getX() == 28 || p.getX() == 1) && p.getY() == 9);
+    cout<<"Test téléportation : OK"<<endl;
 
     cout << "Test de régression de Player terminé." << endl;
 }
