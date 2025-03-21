@@ -8,6 +8,14 @@ Jeu::Jeu() : ply(), mapIndex(0) {
     }
 }
 
+void Jeu::setQuit(bool p){
+    quit = p;
+}
+
+bool Jeu::getQuit() const{
+    return quit;
+}
+
 bool Jeu::actionClavier(const char touche)
 {
     Map& activeMap = maps[mapIndex];  // Récupérer la carte active
@@ -29,7 +37,7 @@ bool Jeu::actionClavier(const char touche)
         ply.bas(activeMap);
         break;
     case 'x':
-        quit = true;
+        setQuit(true);
     }
     return true;
 }
@@ -43,7 +51,7 @@ void Jeu::actionsAutomatiques()
         }
     if (getActive().isOnTrap(ply.getX(), ply.getY()))
     {
-        quit = true; //temporaire
+        setQuit(true); //temporaire
     }
 
 }
@@ -91,8 +99,7 @@ void Jeu::testRegressionJeu() {
     assert(jeu.getPly().getY() == 9 );
 
     jeu.actionClavier('x');
-    assert(jeu.quit == true);
-    cout<<"Test de actionClavier : OK"<<endl;
+    assert(jeu.getQuit() == true);
 
     cout<<"Test de actionsAutomatiques"<<endl;
     jeu.actionsAutomatiques();
