@@ -7,20 +7,19 @@ CFLAGSsdl = -Wall -I/usr/include/SDL2 -D_REENTRANT
 LDFLAGSsdl = -lSDL2 -lSDL2_image
 
 # fichiers sources
-SRCtxt = $(wildcard src/core/*.cpp) $(wildcard src/txt/*.cpp)
+SRCtxt = $(filter-out src/core/mainCore.cpp, $(wildcard src/core/*.cpp)) $(wildcard src/txt/*.cpp)
 SRCsdl = $(wildcard src/sdl/*.cpp) $(wildcard src/sdl2/*.cpp)
-
+SRCtest = $(wildcard src/core/*.cpp)
 
 # fichiers objets
 OBJtxt = $(SRCtxt:.cpp=.o)
 OBJsdl = $(SRCsdl:.cpp=.o)
-
+OBJtest = $(SRCtest:.cpp=.o)
 
 # noms des exécutables
-
 BINtxt = bin/txt
 BINsdl = bin/sdl
-
+BINtest = bin/test
 
 # création des dossiers bin si inexistants
 bin:
@@ -33,8 +32,13 @@ $(BINtxt): $(OBJtxt) | bin
 $(BINsdl): $(OBJsdl) | bin
 	$(CC) -o $(BINsdl) $(OBJsdl) $(LDFLAGSsdl)
 
+$(BINtest): $(OBJtest) | bin
+	$(CC) $(OBJtest) -o $(BINtest)
 
 # compilation des fichiers cpp en fichiers objets
+src/core/mainCore.o: src/core/mainCore.cpp
+	$(CC) $(CFLAGStxt) -c $< -o $@
+
 %.o: %.cpp
 	$(CC) $(CFLAGStxt) -c $< -o $@
 
@@ -44,10 +48,9 @@ sdl/%.o: sdl/%.cpp
 sdl2/%.o: sdl2/%.cpp
 	$(CC) $(CFLAGSsdl) -c $< -o $@
 
-
 # nettoyage
 clean:
-	rm -f $(OBJtxt) $(OBJsdl) $(BINtxt) $(BINsdl)
+	rm -f $(OBJtxt) $(OBJsdl) $(OBJtest) $(BINtxt) $(BINsdl) $(BINtest)
 
 # exécution
 run-txt: $(BINtxt)
@@ -56,18 +59,9 @@ run-txt: $(BINtxt)
 run-sdl: $(BINsdl)
 	./$(BINsdl)
 
+run-test: $(BINtest)
+	./$(BINtest)
 
 # règle principale
-all: $(BINtxt) $(BINsdl)
-
-
-
-# règle pour src/core/mainCore.cpp
-
-
-src/core/mainCore.o: src/core/mainCore.cpp
-	$(CC) $(CFLAGStxt) -c src/core/mainCore.cpp -o src/core/mainCore.o
-
-test: src/core/Player.o src/core/Map.o src/core/Jeu.o src/core/mainCore.o
-	$(CC) src/core/Player.o src/core/Map.o src/core/Jeu.o src/core/mainCore.o -o bin/test
+all: $(BINtxt) $(BINsdl) $(BINtest)
 

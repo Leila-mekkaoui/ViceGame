@@ -5,7 +5,7 @@
 
 using namespace std;
 
-int mainCore(void){
+int main(void){
     Player::testRegressionPlayer();
     Map::testRegressionMap();
     Jeu::testRegressionJeu();
