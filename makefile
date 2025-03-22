@@ -48,9 +48,13 @@ sdl/%.o: sdl/%.cpp
 sdl2/%.o: sdl2/%.cpp
 	$(CC) $(CFLAGSsdl) -c $< -o $@
 
+docu:
+	doxygen doc/Doxyfile
+
 # nettoyage
 clean:
-	rm -f $(OBJtxt) $(OBJsdl) $(OBJtest) $(BINtxt) $(BINsdl) $(BINtest)
+	rm -f $(OBJtxt) $(OBJsdl) $(OBJtest) $(BINtxt) $(BINsdl) $(BINtest) 
+	rm -rf doxygene/html
 
 # exécution
 run-txt: $(BINtxt)
