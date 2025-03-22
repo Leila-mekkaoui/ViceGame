@@ -85,7 +85,7 @@ public:
      */
     int getDimY() const;
 
-
+    void activer_piege(int x, int y);
 
 
      /**

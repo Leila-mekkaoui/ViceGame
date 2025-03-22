@@ -46,7 +46,7 @@ void txtBoucle(Jeu &jeu)
         usleep(100000);
 #endif
 
-        jeu.actionsAutomatiques();  // y'en a pas pour l'instant mais je le laisse au cas où
+        jeu.actionsAutomatiques();
 
         c = win.getCh();
         switch (c)

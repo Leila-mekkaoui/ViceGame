@@ -1,5 +1,6 @@
 #include "Jeu.h"
 #include <iostream>
+#include <ctime>
 using namespace std;
 
 Jeu::Jeu() : ply(), mapIndex(0) {
@@ -53,7 +54,8 @@ void Jeu::actionsAutomatiques()
     {
         setQuit(true); //temporaire
     }
-
+    getActive().setTrap(3,2);
+    // getActive().activer_piege(3, 2);
 }
 
 void Jeu::switchMap()
@@ -68,7 +70,7 @@ Player& Jeu::getPly() {
     return ply;
 }
 
-const Map& Jeu::getActive() const
+Map Jeu::getActive() const
 {
     return maps[mapIndex];
 }

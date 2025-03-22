@@ -64,7 +64,7 @@ public:
      * @brief Fonction pour accéder à une référence non modifié de la map active
      * @return Référence de Map
      */
-    const Map &getActive() const;
+    Map getActive() const;
 
     /**
      * @brief Fonction pour accéder une référence de joueur

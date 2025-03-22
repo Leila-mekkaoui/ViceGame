@@ -1,6 +1,7 @@
 #include "Map.h"
 #include <fstream>
 #include <iostream>
+#include <ctime>
 using namespace std;
 
 
@@ -109,10 +110,12 @@ Map::Map(int num) {
             }
         }
     
-    m_map[7][16] = WARNING; // temporaire
+    m_map[7][16] = TRAP; // temporaire
 }
 
-
+void Map::activer_piege(int x, int y) {
+    setTrap(x, y);
+}
 
 
 
