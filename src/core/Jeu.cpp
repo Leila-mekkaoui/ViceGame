@@ -83,6 +83,14 @@ void Jeu::testRegressionJeu() {
     assert(jeu.getPly().getY() == 9);
     cout<<"Test du constructeur : OK"<<endl;
 
+    cout<<"Test de setQuit et getQuit"<<endl;
+    jeu.setQuit(true);
+    assert(jeu.quit == true);
+    jeu.setQuit(false);
+    assert(jeu.quit == false);
+    assert(jeu.getQuit() == jeu.quit);
+    cout<<"Test de setQuit et getQuit : OK"<<endl;
+
     cout<<"Test de switchMap"<<endl;
     jeu.switchMap();
     assert(jeu.mapIndex == 1);
@@ -104,6 +112,8 @@ void Jeu::testRegressionJeu() {
 
     cout<<"Test de actionsAutomatiques"<<endl;
     jeu.actionsAutomatiques();
-    cout<<"-------------Test de actionsAutomatiques terminé--------------"<<endl;
-    cout << "Fin des tests de régression pour Jeu..." << endl;
+    cout<<"Test de actionsAutomatiques : OK"<<endl;
+
+
+    cout << "-------------Fin des tests de régression pour Jeu-------------" << endl;
 }

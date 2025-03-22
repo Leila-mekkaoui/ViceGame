@@ -14,21 +14,21 @@ class Jeu
 {
 private:
 
-    Player ply;
+    Player ply; // joueur actuel qui joue
     std::vector<Map> maps;  // Liste des maps
     int mapIndex;           // Index de la map active
-    bool quit = false;
+    bool quit = false; // indique si le jeu est terminé ou non
 
 public:
     /**
-    * @brief Constructeur du Jeu
-    * Crée un jeu
-    */
+     * @brief Constructeur du Jeu
+     * Crée un jeu
+     */
     Jeu();
 
     /**
      * @brief Permet de changer à la variable quit
-     * @param q Nouvelle valeur de quit
+     * @param q Nouvelle valeur de quit (true pour quitter, false pour continuer)
      */
     void setQuit(bool q);
 
@@ -43,28 +43,32 @@ public:
     void actionsAutomatiques();
 
     /**
-     * @brief Procédure qui associe les entrées claviers avec leur actions
+     * @brief Associe les entrées clavier aux actions du jeu.
+     * @param touche La touche pressée par le joueur.
+     * @return true si l'action a été traitée, false sinon.
      */
     bool actionClavier(const char touche);
 
     /**
      * @brief Fonction pour accéder à une référence de joueur non modifié
+     * @return Référence de Player
      */
     const Player &getConstPly() const;
 
     /**
-     * @brief Procédure pour changer la map active
+     * @brief Procédure pour changer la map active vers la suivante
      */
     void switchMap();  
 
     /**
      * @brief Fonction pour accéder à une référence non modifié de la map active
+     * @return Référence de Map
      */
     const Map &getActive() const;
 
     /**
      * @brief Fonction pour accéder une référence de joueur
-     * @return Référence de Joueur
+     * @return Référence de Player
      */
     Player &getPly();
     
