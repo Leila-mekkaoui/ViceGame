@@ -4,6 +4,7 @@
 #include "Map.h"
 #include "Player.h"
 #include <vector>
+#include <ctime>
 
 /** 
  * @class Jeu
@@ -18,7 +19,8 @@ private:
     std::vector<Map> maps;  // Liste des maps
     int mapIndex;           // Index de la map active
     bool quit = false; // indique si le jeu est terminé ou non
-
+    bool temp=false;
+    time_t start;
 public:
     /**
      * @brief Constructeur du Jeu

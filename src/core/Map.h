@@ -4,7 +4,7 @@
 #include <vector>
 #include <string>
 #include <cassert>
-#include <time.h>
+#include <ctime>
 using namespace std;
 /**
  * @class Map
@@ -41,6 +41,8 @@ public:
      */
     Map();
 
+    
+
     /**
      * @brief Constructeur de la carte avec un identifiant spécifique.
      * @param num L'identifiant de la carte.
@@ -48,7 +50,7 @@ public:
     Map(int num);
 
     int identifiant = 0;
-
+    void niveau(time_t start);
     /**
      * @brief Vérifie si la position spécifiée est valide pour le personnage.
      * @param x Coordonnée x de la position.

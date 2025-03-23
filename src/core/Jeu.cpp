@@ -45,17 +45,23 @@ bool Jeu::actionClavier(const char touche)
 
 void Jeu::actionsAutomatiques()
 {
-    if (getActive().isOnDoor(ply.getX(), ply.getY()))
-        {
-            getPly().teleportToOppositeDoor(getActive());  // tp aux bonnes coordonnées
-            switchMap();  // change la carte
-        }
-    if (getActive().isOnTrap(ply.getX(), ply.getY()))
-    {
-        setQuit(true); //temporaire
+    Map& map = maps[mapIndex]; // Utilisation de la référence pour modifier directement la carte active
+    if (temp == false){
+        start = time(NULL);
+        temp = true;
     }
-    getActive().setTrap(3,2);
-    // getActive().activer_piege(3, 2);
+    if (map.isOnDoor(ply.getX(), ply.getY()))
+    {
+        ply.teleportToOppositeDoor(map);  // tp aux bonnes coordonnées
+        switchMap();  // change la carte
+    }
+    if (map.isOnTrap(ply.getX(), ply.getY()))
+    {
+        setQuit(true); //tempoiaire
+    }
+    if (mapIndex == 2){
+        map.niveau3(start); // Appel correct de la méthode niveau
+    }
 }
 
 void Jeu::switchMap()
