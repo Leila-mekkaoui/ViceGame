@@ -50,7 +50,7 @@ public:
     Map(int num);
 
     int identifiant = 0;
-    void niveau(time_t start);
+    void niveau3(time_t start);
     /**
      * @brief Vérifie si la position spécifiée est valide pour le personnage.
      * @param x Coordonnée x de la position.

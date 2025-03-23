@@ -60,7 +60,7 @@ void Jeu::actionsAutomatiques()
         setQuit(true); //tempoiaire
     }
     if (mapIndex == 2){
-        map.niveau3(start); // Appel correct de la méthode niveau
+        map.niveau3(start);
     }
 }
 

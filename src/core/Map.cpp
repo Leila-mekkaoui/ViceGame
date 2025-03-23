@@ -170,7 +170,7 @@ void Map::setDoor(const int x, const int y){
     m_map[x][y] = DOOR;
 }
 
-void Map::niveau(time_t start){
+void Map::niveau3(time_t start){
     for(int i = 1; i < m_dimx-2; i=i+2){
         for(int j = 8; j < m_dimy-8; j=j+2){
             if ((time(NULL) - start)%5 == 0){
