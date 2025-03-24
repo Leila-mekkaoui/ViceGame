@@ -64,7 +64,7 @@ run-sdl: $(BINsdl)
 	./$(BINsdl)
 
 run-test: $(BINtest)
-	./$(BINtest)
+	valgrind --leak-check=full ./$(BINtest)
 
 # règle principale
 all: $(BINtxt) $(BINsdl) $(BINtest)
