@@ -57,7 +57,7 @@ void Jeu::actionsAutomatiques()
     }
     if (map.isOnTrap(ply.getX(), ply.getY()))
     {
-        mapIndex=5; //tempoiaire
+        map = maps[4]; //tempoiaire
     }
     if (mapIndex == 2){
         map.niveau3(start);
