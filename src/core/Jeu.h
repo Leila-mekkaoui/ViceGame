@@ -28,6 +28,8 @@ public:
      */
     Jeu();
 
+    
+
     /**
      * @brief Permet de changer à la variable quit
      * @param q Nouvelle valeur de quit (true pour quitter, false pour continuer)
@@ -74,6 +76,8 @@ public:
      */
     Player &getPly();
     
+    void reset();
+
     /**
      * @brief Test de regression pour tester au fur et à mesure les nouvelles fonctions
      */

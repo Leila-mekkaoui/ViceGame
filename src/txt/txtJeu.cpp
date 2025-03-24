@@ -49,6 +49,7 @@ void txtBoucle(Jeu &jeu)
         jeu.actionsAutomatiques();
 
         c = win.getCh();
+    
         switch (c)
         {
         case 'q':
@@ -66,7 +67,11 @@ void txtBoucle(Jeu &jeu)
         case 'x':
             jeu.actionClavier('x');  // arrête le jeu à x
             break;
+        case 'r':
+            jeu.actionClavier('r');
+            break;
         }
+
 
         // regarde si le joueur a pris une porte 
         // if (jeu.getActive().isOnDoor(ply.getX(), ply.getY(), jeu.getActive()))

@@ -39,8 +39,17 @@ bool Jeu::actionClavier(const char touche)
         break;
     case 'x':
         setQuit(true);
+        break;
+
+    case 'r':
+        reset();
+        break;
     }
     return true;
+}
+
+void Jeu::reset(){
+    *this = Jeu();
 }
 
 void Jeu::actionsAutomatiques()
