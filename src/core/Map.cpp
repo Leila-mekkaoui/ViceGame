@@ -6,7 +6,7 @@ using namespace std;
 
 
 
-char m_maps[3][20][31] = {
+char m_maps[4][20][31] = {
     {   // Map 1
         "##############################",
         "#                            #",
@@ -73,6 +73,27 @@ char m_maps[3][20][31] = {
         "#                            #",
         "##############################"
     }
+    {   // Map 10 - Game Over
+        "##############################",
+        "#                            #",
+        "#   GGGGG   AAAAA   M   M    #",
+        "#   G       A   A   MM MM    #",
+        "#   G  GG   AAAAA   M M M  E #",
+        "#   G   G   A   A   M   M    #",
+        "#   GGGGG   A   A   M   M    #",
+        "#                            #",
+        "#   OOO    V   V   EEEE      #",
+        "#  O   O   V   V   E         #",
+        "#  O   O   V   V   EEEE   R  #",
+        "#  O   O    V V    E         #",
+        "#   OOO      V     EEEE      #",
+        "#                            #",
+        "#    P R E S S   X           #",
+        "#       T O   Q U I T        #",
+        "#                            #",
+        "#                            #",
+        "##############################"
+}
 };
 
 
