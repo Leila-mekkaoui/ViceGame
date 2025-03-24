@@ -86,7 +86,7 @@ public:
      * @return La hauteur de la carte.
      */
     int getDimY() const;
-
+    void gameover();
     void activer_piege(int x, int y);
 
 
