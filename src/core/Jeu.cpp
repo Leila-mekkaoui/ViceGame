@@ -57,8 +57,8 @@ void Jeu::actionsAutomatiques()
     }
     if (map.isOnTrap(ply.getX(), ply.getY()))
     {
-        ply.teleportToOppositeDoor(map);//tempoiaire
         mapIndex=3;
+        ply.teleportToOppositeDoor(map);//tempoiaire
 
     }
     if (mapIndex == 2){
