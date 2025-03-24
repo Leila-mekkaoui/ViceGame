@@ -192,6 +192,7 @@ void Map::setDoor(const int x, const int y){
 }
 
 void Map::niveau3(time_t start){
+    for(int k=0;k<11;k++){
     for(int i = 1; i < m_dimx-2; i=i+2){
         for(int j = 8; j < m_dimy-8; j=j+2){
             if ((time(NULL) - start)%5 == 0){
@@ -203,6 +204,7 @@ void Map::niveau3(time_t start){
                 setTrap(i+1,j+1);
             }
         }
+    }
     }
 }
 
