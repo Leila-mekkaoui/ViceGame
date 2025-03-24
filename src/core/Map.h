@@ -50,7 +50,7 @@ public:
     Map(int num);
 
     int identifiant = 0;
-    int getIdentifiant() const;
+    
 
     void niveau3(time_t start);
     /**

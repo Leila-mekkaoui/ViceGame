@@ -137,9 +137,6 @@ void Map::activer_piege(int x, int y) {
     setTrap(x, y);
 }
 
-void Map::getIdentifiant(){
-    return identifiant;
-}
 
 
 bool Map::estPositionPersoValide(const int x, const int y) const { // teste si les coordonnées en parametre sont valides
