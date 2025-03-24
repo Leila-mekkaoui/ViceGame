@@ -50,6 +50,8 @@ public:
     Map(int num);
 
     int identifiant = 0;
+    int getIdentifiant() const;
+
     void niveau3(time_t start);
     /**
      * @brief Vérifie si la position spécifiée est valide pour le personnage.
