@@ -137,7 +137,7 @@ void Map::activer_piege(int x, int y) {
     setTrap(x, y);
 }
 
-void Map::getIdentifiant(){
+int Map::getIdentifiant() const{
     return identifiant;
 }
 
@@ -199,12 +199,29 @@ void Map::niveau3(time_t start){
     for(int i = 1; i < m_dimx-2; i=i+2){
         for(int j = 8; j < m_dimy-8; j=j+2){
             if ((time(NULL) - start)%5 == 0){
-                setWarning(i,j);
-                setWarning(i+1,j+1);
+                if (inverse_niveau3 == false){
+                    setWarning(i,j);
+                    setWarning(i+1,j+1);
+                    setSpace(i,j+1);
+                    setSpace(i+1,j);
+                }
+                else{
+                    setWarning(i,j+1);
+                    setWarning(i+1,j);
+                    setSpace(i,j);
+                    setSpace(i+1,j+1);
+                }
             }
             if ((time(NULL) - start)%5 == 2){
-                setTrap(i,j);
-                setTrap(i+1,j+1);
+                if (inverse_niveau3 == false){
+                    setTrap(i,j);
+                    setTrap(i+1,j+1);
+                }
+                else{
+                    setTrap(i,j+1);
+                    setTrap(i+1,j);
+                
+                }
             }
         }
     }

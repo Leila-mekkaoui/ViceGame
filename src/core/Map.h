@@ -51,6 +51,7 @@ public:
 
     int identifiant = 0;
     int getIdentifiant() const;
+    bool inverse_niveau3 = true;
 
     void niveau3(time_t start);
     /**
