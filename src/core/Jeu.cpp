@@ -62,7 +62,9 @@ void Jeu::actionsAutomatiques()
 
     }
     if (mapIndex == 2){
+        for(int i=0;i++;i<10){
         map.niveau3(start);
+        }
     }
 }
 
