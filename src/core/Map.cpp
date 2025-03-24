@@ -194,39 +194,46 @@ void Map::setDoor(const int x, const int y){
     m_map[x][y] = DOOR;
 }
 
-void Map::niveau3(time_t start){
-    for(int k=0;k<11;k++){
-    for(int i = 1; i < m_dimx-2; i=i+2){
-        for(int j = 8; j < m_dimy-8; j=j+2){
-            if ((time(NULL) - start)%5 == 0){
-                if (inverse_niveau3 == false){
-                    setWarning(i,j);
-                    setWarning(i+1,j+1);
-                    setSpace(i,j+1);
-                    setSpace(i+1,j);
-                }
-                else{
-                    setWarning(i,j+1);
-                    setWarning(i+1,j);
-                    setSpace(i,j);
-                    setSpace(i+1,j+1);
-                }
-            }
-            if ((time(NULL) - start)%5 == 2){
-                if (inverse_niveau3 == false){
-                    setTrap(i,j);
-                    setTrap(i+1,j+1);
-                }
-                else{
-                    setTrap(i,j+1);
-                    setTrap(i+1,j);
-                
+
+void Map::niveau3(time_t start) {
+    static time_t lastWarningTime = 0;
+    static time_t lastTrapTime = 0;
+    if (time(NULL) - lastWarningTime >= 5) {
+        for (int i = 1; i < m_dimx - 2; i += 2) {
+            for (int j = 8; j < m_dimy - 8; j += 2) {
+                if (!inverse_niveau3) {
+                    setWarning(i, j);
+                    setWarning(i + 1, j + 1);
+                    setSpace(i, j + 1);
+                    setSpace(i + 1, j);
+                } else {
+                    setWarning(i, j + 1);
+                    setWarning(i + 1, j);
+                    setSpace(i, j);
+                    setSpace(i + 1, j + 1);
                 }
             }
         }
+        lastWarningTime = time(NULL);
     }
+
+    if (time(NULL) - lastTrapTime >= 7) {
+        for (int i = 1; i < m_dimx - 2; i += 2) {
+            for (int j = 8; j < m_dimy - 8; j += 2) {
+                if (!inverse_niveau3) {
+                    setTrap(i, j);
+                    setTrap(i + 1, j + 1);
+                } else {
+                    setTrap(i, j + 1);
+                    setTrap(i + 1, j);
+                }
+            }
+        }
+    inverse_niveau3 = !inverse_niveau3;
+    lastTrapTime = time(NULL);
     }
 }
+
 
 void Map::setWall(const int x, const int y){
     m_map[x][y] = WALL;
