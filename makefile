@@ -54,7 +54,8 @@ docu:
 # nettoyage
 clean:
 	rm -f $(OBJtxt) $(OBJsdl) $(OBJtest) $(BINtxt) $(BINsdl) $(BINtest) 
-	rm -rf doxygene/html
+	rm -rf doc/html/
+	
 
 # exécution
 run-txt: $(BINtxt)
