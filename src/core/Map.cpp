@@ -237,8 +237,8 @@ void Map::niveau1(time_t start){
         pattern_est_selectionne_niveau1 = false;
     }
     switch (selection_pattern_niveau1){
-        case 1 : pattern1_niveau1(start);
-        case 0 : pattern2_niveau1(start);
+        case 0 : pattern1_niveau1(start);
+        case 1 : pattern2_niveau1(start);
     }
 }
 
