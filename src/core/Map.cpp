@@ -348,52 +348,46 @@ void Map::pattern2_niveau1(time_t start){
 
 
 void Map::testRegressionMap(){
-    cout << "----------Début des tests de régression pour Map...-----------" << endl;
+    cout << "---------- Début des tests de régression pour Map ----------" << endl;
+    
+    // Création d'une instance de test
     Map mapTest;
-
-    cout<<"test des dimensions..."<<endl;
-
+    
+    // Test des dimensions
+    cout << "Test des dimensions..." << endl;
     assert(mapTest.getDimX() == 31);
     assert(mapTest.getDimY() == 20);
-    cout<<"test des dimensions : OK"<<endl;
+    cout << "Test des dimensions : OK" << endl;
     
-
-    cout<<"test des positions valides..."<<endl;
-    for (int x = 0; x < mapTest.getDimX(); ++x)
-    {
-        for (int y = 0; y < mapTest.getDimY(); ++y)
-        {
-            if (mapTest.isOnWall(x, y))
+    // Test de validité des positions
+    cout << "Test des positions valides..." << endl;
+    for (int x = 0; x < mapTest.getDimX(); ++x) {
+        for (int y = 0; y < mapTest.getDimY(); ++y) {
+            if (mapTest.isOnWall(x, y)) {
                 assert(!mapTest.estPositionPersoValide(x, y));
-            else
+            } else {
                 assert(mapTest.estPositionPersoValide(x, y));
+            }
         }
     }
-    cout<<"test des positions valides : OK"<<endl;
-
-
-    cout<<"verification des test sur chaque possibilité de tuile..."<<endl;
-    for (int x = 0; x < mapTest.getDimX(); ++x)
-    {
-        for (int y = 0; y < mapTest.getDimY(); ++y)
-        {
-            if (mapTest.isOnDoor(x, y))
-                assert(mapTest.isOnDoor(x, y));
-            if (mapTest.isOnTrap(x, y))
-                assert(mapTest.isOnTrap(x, y));
-            if (mapTest.isOnSpace(x, y))
-                assert(mapTest.isOnSpace(x, y));
-            if (mapTest.isOnDot(x, y))
-                assert(mapTest.isOnDot(x, y));
-            if (mapTest.isOnWarning(x, y))
-                assert(mapTest.isOnWarning(x, y));
-            if (mapTest.isOnWall(x,y))
-                assert(mapTest.isOnWall(x, y));
+    cout << "Test des positions valides : OK" << endl;
+    
+    // Vérification de chaque type de tuile
+    cout << "Vérification des tuiles..." << endl;
+    for (int x = 0; x < mapTest.getDimX(); ++x) {
+        for (int y = 0; y < mapTest.getDimY(); ++y) {
+            if (mapTest.isOnDoor(x, y)) assert(mapTest.isOnDoor(x, y));
+            if (mapTest.isOnTrap(x, y)) assert(mapTest.isOnTrap(x, y));
+            if (mapTest.isOnSpace(x, y)) assert(mapTest.isOnSpace(x, y));
+            if (mapTest.isOnDot(x, y)) assert(mapTest.isOnDot(x, y));
+            if (mapTest.isOnWarning(x, y)) assert(mapTest.isOnWarning(x, y));
+            if (mapTest.isOnWall(x, y)) assert(mapTest.isOnWall(x, y));
         }
     }
-    cout<<"verification des test sur chaque possibilité de tuile : OK"<<endl;
-
-    cout<<"test de modification des tuiles..."<<endl;
+    cout << "Vérification des tuiles : OK" << endl;
+    
+    // Test de modification des tuiles
+    cout << "Test de modification des tuiles..." << endl;
     mapTest.setWarning(2, 2);
     assert(mapTest.isOnWarning(2, 2));
     
@@ -411,8 +405,19 @@ void Map::testRegressionMap(){
 
     mapTest.setDoor(7, 7);
     assert(mapTest.isOnDoor(7, 7));
-    cout<<"test de modification des tuiles : OK"<<endl;
-
-    cout << "--------------Test de régression de Map terminé.--------------" << endl;
-
+    cout << "Test de modification des tuiles : OK" << endl;
+    
+    // Test d'activation de piège
+    cout << "Test d'activation de piège..." << endl;
+    mapTest.activer_piege(10, 10);
+    assert(mapTest.isOnTrap(10, 10));
+    cout << "Test d'activation de piège : OK" << endl;
+    
+    // Test de récupération de l'identifiant de la carte
+    cout << "Test de récupération de l'identifiant..." << endl;
+    Map mapTest2(2);
+    assert(mapTest2.getIdentifiant() == 2);
+    cout << "Test de récupération de l'identifiant : OK" << endl;
+    
+    cout << "-------------- Test de régression de Map terminé. --------------" << endl;
 }
