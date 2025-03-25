@@ -72,7 +72,8 @@ SDLJeu::SDLJeu() : jeu()
 
 
     im_player.loadFromFile("assets/player.png", renderer);
-   
+    im_trap.loadFromFile("assets/trap.png", renderer);
+    im_warning.loadFromFile("assets/warning.png", renderer);
 
 
     // FONTS
@@ -125,18 +126,22 @@ void SDLJeu::sdlAff()
     // Afficher l'image de fond en arrière-plan
     SDL_Rect rectBackground = { 0, 0, dimx, dimy };
 
-        // IMAGES
-        int mapID = jeu.getActive().getIdentifiant();
-    
-        // Créer le chemin d'accès à l'image de fond
-            string backgroundImagePathString = "assets/map" + to_string(mapID) + ".png";
-        
-        // Convertir en const char* pour le passage à loadFromFile
-            const char* backgroundImagePath = backgroundImagePathString.c_str();
-        
-            im_background.loadFromFile(backgroundImagePath, renderer);
+
+    int mapID = jeu.getActive().getIdentifiant();
+    string backgroundImagePathString = "assets/map" + to_string(mapID) + ".png";  
+    const char* backgroundImagePath = backgroundImagePathString.c_str();
+    im_background.loadFromFile(backgroundImagePath, renderer);
         
     SDL_RenderCopy(renderer, im_background.getTexture(), nullptr, &rectBackground);
+
+    for (x = 0; x < ter.getDimX(); ++x)
+        for (y = 0; y < ter.getDimY(); ++y)
+            if (ter.getXY(x, y) == '#')
+                im_trap.draw(renderer, x * TAILLE_SPRITE, y * TAILLE_SPRITE, TAILLE_SPRITE, TAILLE_SPRITE);
+            else if (ter.getXY(x, y) == '.')
+                im_warning.draw(renderer, x * TAILLE_SPRITE, y * TAILLE_SPRITE, TAILLE_SPRITE, TAILLE_SPRITE);
+
+
 
     SDL_Rect rectPlayer = { ply.getX() * TAILLE_SPRITE, ply.getY() * TAILLE_SPRITE, TAILLE_SPRITE, TAILLE_SPRITE };
     SDL_RenderCopy(renderer, im_player.getTexture(), nullptr, &rectPlayer);
@@ -172,33 +177,35 @@ void SDLJeu::sdlBoucle()
         while (SDL_PollEvent(&events))
         {
             if (events.type == SDL_QUIT)
-                quit = true; // Si l'utilisateur a clique sur la croix de fermeture
+                quit = true; // Si l'utilisateur a cliqué sur la croix de fermeture
             else if (events.type == SDL_KEYDOWN)
-            { // Si une touche est enfoncee
+            { // Si une touche est enfoncée
                 switch (events.key.keysym.scancode)
                 {
-                case SDL_SCANCODE_UP:
-                    jeu.actionClavier('z'); // car Y inverse
+                case SDL_SCANCODE_Z:
+                    jeu.actionClavier('z'); // Déplacement vers le haut
                     break;
-                case SDL_SCANCODE_DOWN:
-                    jeu.actionClavier('s'); // car Y inverse
+                case SDL_SCANCODE_S:
+                    jeu.actionClavier('s'); // Déplacement vers le bas
                     break;
-                case SDL_SCANCODE_LEFT:
-                    jeu.actionClavier('q');
+                case SDL_SCANCODE_Q:
+                    jeu.actionClavier('q'); // Déplacement vers la gauche
                     break;
-                case SDL_SCANCODE_RIGHT:
-                    jeu.actionClavier('d');
+                case SDL_SCANCODE_D:
+                    jeu.actionClavier('d'); // Déplacement vers la droite
+                    break;
+                case SDL_SCANCODE_R:
+                    jeu.actionClavier('r'); // Action associée à "r"
                     break;
                 case SDL_SCANCODE_ESCAPE:
-                    jeu.actionClavier('x');
-                case SDL_SCANCODE_Q:
+                    jeu.actionClavier('x'); // Action pour quitter avec "x"
+                    break;
+                case SDL_SCANCODE_Q: // Si Q est pressé pour quitter
                     quit = true;
                     break;
                 default:
                     break;
                 }
-                //if ((withSound) && (mangePastille))
-                    //Mix_PlayChannel(-1, sound, 0); //remplacer pour quad il marche
             }
         }
 
