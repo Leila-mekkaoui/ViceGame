@@ -180,24 +180,24 @@ void SDLJeu::sdlBoucle()
                 quit = true; // Si l'utilisateur a cliqué sur la croix de fermeture
             else if (events.type == SDL_KEYDOWN)
             { // Si une touche est enfoncée
-                switch (events.key.keysym.scancode)
+                switch (events.key.keysym.sym)
                 {
-                case SDL_SCANCODE_Z:
+                case SDLK_z:
                     jeu.actionClavier('z'); // Déplacement vers le haut
                     break;
-                case SDL_SCANCODE_S:
+                case SDLK_s:
                     jeu.actionClavier('s'); // Déplacement vers le bas
                     break;
-                case SDL_SCANCODE_Q:
+                case SDLK_q:
                     jeu.actionClavier('q'); // Déplacement vers la gauche
                     break;
-                case SDL_SCANCODE_D:
+                case SDLK_d:
                     jeu.actionClavier('d'); // Déplacement vers la droite
                     break;
-                case SDL_SCANCODE_R:
+                case SDLK_r:
                     jeu.actionClavier('r'); // Action associée à "r"
                     break;
-                case SDL_SCANCODE_X:
+                case SDLK_x:
                     jeu.actionClavier('x'); // Action pour quitter avec "x"
                     break;
                 case SDL_SCANCODE_ESCAPE: // Si Q est pressé pour quitter

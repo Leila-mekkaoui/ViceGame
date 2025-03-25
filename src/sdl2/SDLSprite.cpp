@@ -52,6 +52,9 @@ SDLSprite &SDLSprite::operator=(const SDLSprite &im)
 
 void SDLSprite::loadFromFile(const char *filename, SDL_Renderer *renderer)
 {
+    if (m_surface) SDL_FreeSurface(m_surface);
+    if (m_texture) SDL_DestroyTexture(m_texture);
+    
     m_surface = IMG_Load(filename);
     if (m_surface == nullptr)
     {
