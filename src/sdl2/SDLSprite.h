@@ -1,4 +1,3 @@
-
 #ifndef _IMAGE_H
 #define _IMAGE_H
 
@@ -27,6 +26,7 @@ public:
     void draw(SDL_Renderer *renderer, int x, int y, int w = -1, int h = -1);
     SDL_Texture* getTexture() const { return m_texture; }
     void setSurface(SDL_Surface *surf)  { if (m_surface!=nullptr) SDL_FreeSurface(m_surface); m_surface = surf; }
+    void static testRegressionSprite();
 };
 
 #endif

@@ -219,3 +219,19 @@ void SDLJeu::sdlBoucle()
         SDL_Delay(16); // Environ 60 FPS
     }
 }
+
+void SDLJeu::testRegressionJeuSDL() {
+    SDLJeu testJeu;
+    assert(testJeu.window);
+    assert(testJeu.renderer);
+    assert(testJeu.font);
+    
+    testJeu.sdlAff();
+    
+    SDL_Event event;
+    event.type = SDL_QUIT;
+    SDL_PushEvent(&event);
+    testJeu.sdlBoucle();
+    
+    cout << "Tous les tests passent !" << endl;
+}

@@ -117,3 +117,47 @@ void SDLSprite::draw(SDL_Renderer *renderer, int x, int y, int w, int h)
     ok = SDL_RenderCopy(renderer, m_texture, nullptr, &r);
     assert(ok == 0);
 }
+
+void SDLSprite::testRegressionSprite()
+{
+    assert(SDL_Init(SDL_INIT_VIDEO) == 0);
+    assert(IMG_Init(IMG_INIT_PNG) & IMG_INIT_PNG);
+
+    SDL_Window *window = SDL_CreateWindow("Test SDLSprite", SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, 800, 600, SDL_WINDOW_SHOWN);
+    assert(window != nullptr);
+
+    SDL_Renderer *renderer = SDL_CreateRenderer(window, -1, SDL_RENDERER_ACCELERATED);
+    assert(renderer != nullptr);
+
+    {
+        SDLSprite sprite;
+    }
+
+    SDLSprite sprite;
+    sprite.loadFromFile("map1.png", renderer);
+
+    // Test création de texture
+    sprite.loadFromCurrentSurface(renderer);
+
+    // Test affichage
+    SDL_SetRenderDrawColor(renderer, 0, 0, 0, 255);
+    SDL_RenderClear(renderer);
+    
+    sprite.draw(renderer, 100, 100, -1, -1); 
+
+    SDL_RenderPresent(renderer);
+    SDL_Delay(2000); 
+
+    // Test copie et assignation
+    SDLSprite sprite2 = sprite;
+    SDLSprite sprite3;
+    sprite3 = sprite;
+
+    // Nettoyage
+    SDL_DestroyRenderer(renderer);
+    SDL_DestroyWindow(window);
+    IMG_Quit();
+    SDL_Quit();
+
+    cout << "Test de régression SDLSprite OK!!!" << endl;
+}

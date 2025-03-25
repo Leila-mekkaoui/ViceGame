@@ -8,9 +8,9 @@ LDFLAGSsdl = -lSDL2 -lSDL2_image -lSDL2_ttf -lSDL2_mixer
 
 # fichiers sources
 SRCCore = $(wildcard src/core/*.cpp) 
-SRCtxt = $(filter-out src/core/mainCore.cpp, $(wildcard src/core/*.cpp)) $(wildcard src/txt/*.cpp)
-SRCsdl = $(filter-out src/core/mainCore.cpp, $(wildcard src/core/*.cpp)) $(wildcard src/sdl2/*.cpp)
-SRCtest = $(wildcard src/core/*.cpp)
+SRCtxt = $(filter-out src/core/mainCore.cpp, $(SRCCore)) $(wildcard src/txt/*.cpp)
+SRCsdl = $(filter-out src/core/mainCore.cpp, $(SRCCore)) $(wildcard src/sdl2/*.cpp)
+SRCtest = $(filter-out src/sdl2/main_sdl.cpp, $(SRCsdl)) $(wildcard src/core/mainCore.cpp)
 
 # fichiers objets
 OBJtxt = $(SRCtxt:.cpp=.o)
@@ -34,17 +34,14 @@ $(BINsdl): $(OBJsdl) | bin
 	$(CC) -o $(BINsdl) $(OBJsdl) $(LDFLAGSsdl)
 
 $(BINtest): $(OBJtest) | bin
-	$(CC) $(OBJtest) -o $(BINtest)
+	$(CC) $(OBJtest) -o $(BINtest) $(LDFLAGSsdl)
 
 # compilation des fichiers cpp en fichiers objets
-src/core/mainCore.o: src/core/mainCore.cpp
-	$(CC) $(CFLAGStxt) -c $< -o $@
+# src/core/mainCore.o: src/core/mainCore.cpp
+# 	$(CC) $(CFLAGStxt) -c $< -o $@
 
 %.o: %.cpp
 	$(CC) $(CFLAGStxt) -c $< -o $@
-
-sdl/%.o: sdl/%.cpp
-	$(CC) $(CFLAGSsdl) -c $< -o $@
 
 sdl2/%.o: sdl2/%.cpp
 	$(CC) $(CFLAGSsdl) -c $< -o $@
@@ -57,7 +54,6 @@ clean:
 	rm -f $(OBJtxt) $(OBJsdl) $(OBJtest) $(BINtxt) $(BINsdl) $(BINtest) 
 	rm -rf doc/html/
 	
-
 # exécution
 run-txt: $(BINtxt)
 	./$(BINtxt)

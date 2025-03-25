@@ -42,6 +42,7 @@ public:
     ~SDLJeu();
     void sdlBoucle();
     void sdlAff();
+    void static testRegressionJeuSDL();
 };
 
 #endif
