@@ -54,8 +54,13 @@ public:
 
     bool inverse_niveau1 = true;
     bool pieges_actives_niveau1 = false;
+    int selection_pattern_niveau1 = 0;
+    bool pattern_est_selectionne_niveau1 = false;
 
     void niveau1(time_t start);
+
+    void pattern1_niveau1(time_t start);
+    void pattern2_niveau1(time_t start);
     /**
      * @brief Vérifie si la position spécifiée est valide pour le personnage.
      * @param x Coordonnée x de la position.
