@@ -1,0 +1,196 @@
+#include <cassert>
+#include <time.h>
+#include <stdlib.h>
+#include <iostream>
+
+#include "SDLJeu.h"
+
+using namespace std;
+
+const int TAILLE_SPRITE = 32;
+
+float temps()
+{
+    return float(SDL_GetTicks()) / CLOCKS_PER_SEC; // conversion des ms en secondes en divisant par 1000
+}
+
+// ============= CLASS SDLJEU =============== //
+
+SDLJeu::SDLJeu() : jeu()
+{
+    // Initialisation de la SDL
+    if (SDL_Init(SDL_INIT_VIDEO) < 0)
+    {
+        cout << "Erreur lors de l'initialisation de la SDL : " << SDL_GetError() << endl;
+        SDL_Quit();
+        exit(1);
+    }
+
+    if (TTF_Init() != 0)
+    {
+        cout << "Erreur lors de l'initialisation de la SDL_ttf : " << TTF_GetError() << endl;
+        SDL_Quit();
+        exit(1);
+    }
+
+    int imgFlags = IMG_INIT_PNG | IMG_INIT_JPG;
+    if (!(IMG_Init(imgFlags) & imgFlags))
+    {
+        cout << "SDL_image could not initialize! SDL_image Error: " << IMG_GetError() << endl;
+        SDL_Quit();
+        exit(1);
+    }
+
+    // if (Mix_OpenAudio(44100, MIX_DEFAULT_FORMAT, 2, 2048) < 0)
+    // {
+    //     cout << "SDL_mixer could not initialize! SDL_mixer Error: " << Mix_GetError() << endl;
+    //     cout << "No sound !!!" << endl;
+    //     // SDL_Quit();exit(1);
+    //     withSound = false;
+    // }
+    // else
+    //     withSound = true;
+
+    int dimx, dimy;
+    dimx = jeu.getActive().getDimX();
+    dimy = jeu.getActive().getDimY();
+    dimx = dimx * TAILLE_SPRITE;
+    dimy = dimy * TAILLE_SPRITE;
+
+    // Creation de la fenetre
+    window = SDL_CreateWindow("Vice", SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, dimx, dimy, SDL_WINDOW_SHOWN | SDL_WINDOW_RESIZABLE);
+    if (window == nullptr)
+    {
+        cout << "Erreur lors de la creation de la fenetre : " << SDL_GetError() << endl;
+        SDL_Quit();
+        exit(1);
+    }
+
+    renderer = SDL_CreateRenderer(window, -1, SDL_RENDERER_ACCELERATED);
+
+    // IMAGES
+    im_player.loadFromFile("assets/player.png", renderer);
+    im_background.loadFromFile("assets/map1.png", renderer);
+
+    // FONTS
+    font = TTF_OpenFont("assets/DejaVuSansCondensed.ttf", 50);
+    if (font == nullptr)
+        font = TTF_OpenFont("../assets/DejaVuSansCondensed.ttf", 50);
+    if (font == nullptr)
+    {
+        cout << "Failed to load DejaVuSansCondensed.ttf! SDL_TTF Error: " << TTF_GetError() << endl;
+        SDL_Quit();
+        exit(1);
+    }
+
+    // // SONS
+    // if (withSound)
+    // {
+    //     sound = Mix_LoadWAV("assets/son.wav");
+    //     if (sound == nullptr)
+    //         sound = Mix_LoadWAV("../assets/son.wav");
+    //     if (sound == nullptr)
+    //     {
+    //         cout << "Failed to load son.wav! SDL_mixer Error: " << Mix_GetError() << endl;
+    //         SDL_Quit();
+    //         exit(1);
+    //     }
+    // }
+}
+
+SDLJeu::~SDLJeu()
+{
+    // if (withSound)
+    //     Mix_Quit();
+    TTF_CloseFont(font);
+    TTF_Quit();
+    SDL_DestroyRenderer(renderer);
+    SDL_DestroyWindow(window);
+    SDL_Quit();
+}
+
+void SDLJeu::sdlAff()
+{
+    SDL_SetRenderDrawColor(renderer, 230, 240, 255, 255);
+    SDL_RenderClear(renderer);
+
+    const Map &map = jeu.getActive();
+    const Player &ply = jeu.getConstPly();
+    int dimx = map.getDimX() * TAILLE_SPRITE;
+    int dimy = map.getDimY() * TAILLE_SPRITE;
+
+    // Afficher l'image de fond en arrière-plan
+    SDL_Rect rectBackground = { 0, 0, dimx, dimy };
+    SDL_RenderCopy(renderer, im_background.getTexture(), nullptr, &rectBackground);
+
+    SDL_Rect rectPlayer = { ply.getX() * TAILLE_SPRITE, ply.getY() * TAILLE_SPRITE, TAILLE_SPRITE, TAILLE_SPRITE };
+    SDL_RenderCopy(renderer, im_player.getTexture(), nullptr, &rectPlayer);
+
+    SDL_Rect positionTitre;
+    positionTitre.x = 270;
+    positionTitre.y = 49;
+    positionTitre.w = 100;
+    positionTitre.h = 30;
+    SDL_RenderCopy(renderer, font_im.getTexture(), nullptr, &positionTitre);
+}
+
+
+void SDLJeu::sdlBoucle()
+{
+    SDL_Event events;
+    bool quit = false;
+
+    Uint32 t = SDL_GetTicks(), nt;
+
+    // tant que ce n'est pas la fin ...
+    while (!quit)
+    {
+
+        nt = SDL_GetTicks();
+        if (nt - t > 500)
+        {
+            jeu.actionsAutomatiques();
+            t = nt;
+        }
+
+        // tant qu'il y a des évenements à traiter (cette boucle n'est pas bloquante)
+        while (SDL_PollEvent(&events))
+        {
+            if (events.type == SDL_QUIT)
+                quit = true; // Si l'utilisateur a clique sur la croix de fermeture
+            else if (events.type == SDL_KEYDOWN)
+            { // Si une touche est enfoncee
+                switch (events.key.keysym.scancode)
+                {
+                case SDL_SCANCODE_UP:
+                    jeu.actionClavier('z'); // car Y inverse
+                    break;
+                case SDL_SCANCODE_DOWN:
+                    jeu.actionClavier('s'); // car Y inverse
+                    break;
+                case SDL_SCANCODE_LEFT:
+                    jeu.actionClavier('q');
+                    break;
+                case SDL_SCANCODE_RIGHT:
+                    jeu.actionClavier('d');
+                    break;
+                case SDL_SCANCODE_ESCAPE:
+                    jeu.actionClavier('x');
+                case SDL_SCANCODE_Q:
+                    quit = true;
+                    break;
+                default:
+                    break;
+                }
+                //if ((withSound) && (mangePastille))
+                    //Mix_PlayChannel(-1, sound, 0); //remplacer pour quad il marche
+            }
+        }
+
+        // on affiche le jeu sur le buffer cach�
+        sdlAff();
+
+        // on permute les deux buffers (cette fonction ne doit se faire qu'une seule fois dans la boucle)
+        SDL_RenderPresent(renderer);
+    }
+}
