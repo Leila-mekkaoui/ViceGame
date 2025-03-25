@@ -2,6 +2,7 @@
 #include <fstream>
 #include <iostream>
 #include <ctime>
+#include <cstdlib>
 using namespace std;
 
 
@@ -61,8 +62,8 @@ char m_maps[5][20][31] = {
         "#                            #",
         "##############################",
         "#                            #",
-        "#                            |",
-        "#                            |",
+        "#                            #",
+        "#                            #",
         "#                            #",
         "##############################",
         "#                            #",
@@ -220,12 +221,29 @@ void Map::setWall(const int x, const int y){
     m_map[x][y] = WALL;
 }
 
+//---------------------NIVEAU 1 (pieges)-----------------------
 
 void Map::niveau1(time_t start){
     if(time (NULL)-start == 20){
-
+        setDoor(29, 9);
+        setDoor(29,10);
     }
-    if((time(NULL)- start)%5 == 0){
+    if((time(NULL)-start)%9 == 0 && !pattern_est_selectionne_niveau1){
+        srand(time(NULL));
+        selection_pattern_niveau1 = rand()%2;
+        pattern_est_selectionne_niveau1 = true;
+    }
+    if((time(NULL)-start)%9 == 2){
+        pattern_est_selectionne_niveau1 = false;
+    }
+    switch (selection_pattern_niveau1){
+        case 1 : pattern1_niveau1(start);
+        case 0 : pattern2_niveau1(start);
+    }
+}
+
+void Map::pattern1_niveau1(time_t start){
+    if((time(NULL)- start)%3 == 0){
         if (inverse_niveau1 == false){
             for(int i = 1; i<m_dimx-2; i = i+2){
                 for(int j = 8; j<m_dimy-8; j= j+2){
@@ -248,7 +266,7 @@ void Map::niveau1(time_t start){
         }
         
     }
-    if((time(NULL)-start)%5 == 2){
+    if((time(NULL)-start)%3 == 1){
         if (pieges_actives_niveau1 == true){
             return;
         }
@@ -273,7 +291,55 @@ void Map::niveau1(time_t start){
             inverse_niveau1 = !inverse_niveau1;
         }
     }
-    if((time(NULL) - start)%5 == 3){
+    if((time(NULL) - start)%3 == 2){
+        pieges_actives_niveau1 = false;
+    }
+}
+
+void Map::pattern2_niveau1(time_t start){
+    if((time(NULL)- start)%3 == 0){
+        if (inverse_niveau1 == false){
+            for(int i = 1; i<m_dimx-2; i = i+2){
+                for(int j = 8; j<m_dimy-8; j= j+1){
+                    setWarning(i,j);
+                    setSpace(i+1,j);
+                }
+            }
+        }
+        else{
+            for(int i = 1; i<m_dimx-2; i = i+2){
+                for(int j = 8; j<m_dimy-8; j= j+1){
+                    setWarning(i+1,j);
+                    setSpace(i,j);
+                }
+            }
+        }
+        
+    }
+    if((time(NULL)-start)%3 == 1){
+        if (pieges_actives_niveau1 == true){
+            return;
+        }
+        else{
+            if (inverse_niveau1==false){
+                for(int i = 1; i<m_dimx-2; i = i+2){
+                    for(int j = 8; j<m_dimy-8; j= j+1){
+                        setTrap(i,j);
+                    }
+                }
+            }
+            else{
+                for(int i = 1; i<m_dimx-2; i = i+2){
+                    for(int j = 8; j<m_dimy-8; j= j+1){
+                        setTrap(i+1,j);
+                    }
+                }
+            }
+            pieges_actives_niveau1 = true;
+            inverse_niveau1 = !inverse_niveau1;
+        }
+    }
+    if((time(NULL) - start)%3 == 2){
         pieges_actives_niveau1 = false;
     }
 }

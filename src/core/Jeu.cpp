@@ -72,8 +72,9 @@ void Jeu::actionsAutomatiques()
 
     }
     if (mapIndex == 2){
-        map.niveau1(start);
-        
+        if (time(NULL) - start >=2){
+            map.niveau1(start);
+        }
     }
 }
 
