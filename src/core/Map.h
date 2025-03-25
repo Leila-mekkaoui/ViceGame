@@ -51,7 +51,9 @@ public:
 
     int identifiant = 0;
     int getIdentifiant() const;
+    
     bool inverse_niveau3 = true;
+    bool pieges_actives_niveau3 = false;
 
     void niveau3(time_t start);
     /**
