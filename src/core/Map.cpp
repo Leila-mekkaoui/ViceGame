@@ -194,50 +194,70 @@ void Map::setDoor(const int x, const int y){
     m_map[x][y] = DOOR;
 }
 
-
-void Map::niveau3(time_t start) {
-    static time_t lastWarningTime = 0;
-    static time_t lastTrapTime = 0;
-    if (time(NULL) - lastWarningTime >= 5) {
-        for (int i = 1; i < m_dimx - 2; i += 2) {
-            for (int j = 8; j < m_dimy - 8; j += 2) {
-                if (!inverse_niveau3) {
-                    setWarning(i, j);
-                    setWarning(i + 1, j + 1);
-                    setSpace(i, j + 1);
-                    setSpace(i + 1, j);
-                } else {
-                    setWarning(i, j + 1);
-                    setWarning(i + 1, j);
-                    setSpace(i, j);
-                    setSpace(i + 1, j + 1);
-                }
-            }
-        }
-        lastWarningTime = time(NULL);
-    }
-
-    if (time(NULL) - lastTrapTime >= 7) {
-        for (int i = 1; i < m_dimx - 2; i += 2) {
-            for (int j = 8; j < m_dimy - 8; j += 2) {
-                if (!inverse_niveau3) {
-                    setTrap(i, j);
-                    setTrap(i + 1, j + 1);
-                } else {
-                    setTrap(i, j + 1);
-                    setTrap(i + 1, j);
-                }
-            }
-        }
-    inverse_niveau3 = !inverse_niveau3;
-    lastTrapTime = time(NULL);
-    }
-}
-
-
 void Map::setWall(const int x, const int y){
     m_map[x][y] = WALL;
 }
+
+
+void Map::niveau1(time_t start){
+    if(time (NULL)-start == 20){
+
+    }
+    if((time(NULL)- start)%5 == 0){
+        if (inverse_niveau1 == false){
+            for(int i = 1; i<m_dimx-2; i = i+2){
+                for(int j = 8; j<m_dimy-8; j= j+2){
+                    setWarning(i,j);
+                    setWarning(i+1,j+1);
+                    setSpace(i,j+1);
+                    setSpace(i+1,j);
+                }
+            }
+        }
+        else{
+            for(int i = 1; i<m_dimx-2; i = i+2){
+                for(int j = 8; j<m_dimy-8; j= j+2){
+                    setWarning(i,j+1);
+                    setWarning(i+1,j);
+                    setSpace(i,j);
+                    setSpace(i+1,j+1);
+                }
+            }
+        }
+        
+    }
+    if((time(NULL)-start)%5 == 2){
+        if (pieges_actives_niveau1 == true){
+            return;
+        }
+        else{
+            if (inverse_niveau1==false){
+                for(int i = 1; i<m_dimx-2; i = i+2){
+                    for(int j = 8; j<m_dimy-8; j= j+2){
+                        setTrap(i,j);
+                        setTrap(i+1,j+1);
+                    }
+                }
+            }
+            else{
+                for(int i = 1; i<m_dimx-2; i = i+2){
+                    for(int j = 8; j<m_dimy-8; j= j+2){
+                        setTrap(i,j+1);
+                        setTrap(i+1,j);
+                    }
+                }
+            }
+            pieges_actives_niveau1 = true;
+            inverse_niveau1 = !inverse_niveau1;
+        }
+    }
+    if((time(NULL) - start)%5 == 3){
+        pieges_actives_niveau1 = false;
+    }
+}
+
+
+
 
 void Map::testRegressionMap(){
     cout << "----------Début des tests de régression pour Map...-----------" << endl;

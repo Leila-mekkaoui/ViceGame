@@ -63,16 +63,16 @@ void Jeu::actionsAutomatiques()
     {
         ply.teleportToOppositeDoor(map);  // tp aux bonnes coordonnées
         switchMap();  // change la carte
+        start = time(NULL);
     }
     if (map.isOnTrap(ply.getX(), ply.getY()))
     {
         mapIndex=3;
-        ply.teleportToOppositeDoor(map);//tempoiaire
+        ply.teleportToOppositeDoor(map);
 
     }
     if (mapIndex == 2){
-        
-        map.niveau3(start);
+        map.niveau1(start);
         
     }
 }
