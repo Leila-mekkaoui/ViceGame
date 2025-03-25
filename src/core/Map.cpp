@@ -199,12 +199,12 @@ void Map::setWall(const int x, const int y){
 }
 
 
-void Map::niveau3(time_t start){
+void Map::niveau1(time_t start){
     if(time (NULL)-start == 20){
-        
+
     }
     if((time(NULL)- start)%5 == 0){
-        if (inverse_niveau3 == false){
+        if (inverse_niveau1 == false){
             for(int i = 1; i<m_dimx-2; i = i+2){
                 for(int j = 8; j<m_dimy-8; j= j+2){
                     setWarning(i,j);
@@ -227,11 +227,11 @@ void Map::niveau3(time_t start){
         
     }
     if((time(NULL)-start)%5 == 2){
-        if (pieges_actives_niveau3 == true){
+        if (pieges_actives_niveau1 == true){
             return;
         }
         else{
-            if (inverse_niveau3==false){
+            if (inverse_niveau1==false){
                 for(int i = 1; i<m_dimx-2; i = i+2){
                     for(int j = 8; j<m_dimy-8; j= j+2){
                         setTrap(i,j);
@@ -247,12 +247,12 @@ void Map::niveau3(time_t start){
                     }
                 }
             }
-            pieges_actives_niveau3 = true;
-            inverse_niveau3 = !inverse_niveau3;
+            pieges_actives_niveau1 = true;
+            inverse_niveau1 = !inverse_niveau1;
         }
     }
     if((time(NULL) - start)%5 == 3){
-        pieges_actives_niveau3 = false;
+        pieges_actives_niveau1 = false;
     }
 }
 

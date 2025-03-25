@@ -68,11 +68,11 @@ void Jeu::actionsAutomatiques()
     if (map.isOnTrap(ply.getX(), ply.getY()))
     {
         mapIndex=3;
-        ply.teleportToOppositeDoor(map);//tempoiaire
+        ply.teleportToOppositeDoor(map);
 
     }
     if (mapIndex == 2){
-        map.niveau3(start);
+        map.niveau1(start);
         
     }
 }

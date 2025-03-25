@@ -51,11 +51,11 @@ public:
 
     int identifiant = 0;
     int getIdentifiant() const;
-    
-    bool inverse_niveau3 = true;
-    bool pieges_actives_niveau3 = false;
 
-    void niveau3(time_t start);
+    bool inverse_niveau1 = true;
+    bool pieges_actives_niveau1 = false;
+
+    void niveau1(time_t start);
     /**
      * @brief Vérifie si la position spécifiée est valide pour le personnage.
      * @param x Coordonnée x de la position.
