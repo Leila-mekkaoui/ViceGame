@@ -209,10 +209,13 @@ void SDLJeu::sdlBoucle()
             }
         }
 
-        // on affiche le jeu sur le buffer cach�
+        // on affiche le jeu sur le buffer caché
         sdlAff();
 
         // on permute les deux buffers (cette fonction ne doit se faire qu'une seule fois dans la boucle)
         SDL_RenderPresent(renderer);
+
+        // Ajout d'un délai pour limiter la fréquence de mise à jour
+        SDL_Delay(16); // Environ 60 FPS
     }
 }
