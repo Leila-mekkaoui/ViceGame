@@ -4,11 +4,12 @@ CC = g++
 # options de compilation
 CFLAGStxt = -std=c++11 -Wall -Iinclude -Isrc/txt
 CFLAGSsdl = -Wall -I/usr/include/SDL2 -D_REENTRANT
-LDFLAGSsdl = -lSDL2 -lSDL2_image
+LDFLAGSsdl = -lSDL2 -lSDL2_image -lSDL2_ttf -lSDL2_mixer
 
 # fichiers sources
+SRCCore = $(wildcard src/core/*.cpp) 
 SRCtxt = $(filter-out src/core/mainCore.cpp, $(wildcard src/core/*.cpp)) $(wildcard src/txt/*.cpp)
-SRCsdl = $(wildcard src/sdl/*.cpp) $(wildcard src/sdl2/*.cpp)
+SRCsdl = $(filter-out src/core/mainCore.cpp, $(wildcard src/core/*.cpp)) $(wildcard src/sdl2/*.cpp)
 SRCtest = $(wildcard src/core/*.cpp)
 
 # fichiers objets
