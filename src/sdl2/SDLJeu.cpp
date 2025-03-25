@@ -72,8 +72,8 @@ SDLJeu::SDLJeu() : jeu()
 
 
     im_player.loadFromFile("assets/player.png", renderer);
-    im_trap.loadFromFile("assets/trap.png", renderer);
-    im_warning.loadFromFile("assets/warning.png", renderer);
+    im_trap.loadFromFile("assets/TRAP.png", renderer);
+    im_warning.loadFromFile("assets/WARNING.png", renderer);
 
 
     // FONTS
@@ -134,11 +134,11 @@ void SDLJeu::sdlAff()
         
     SDL_RenderCopy(renderer, im_background.getTexture(), nullptr, &rectBackground);
 
-    for (x = 0; x < ter.getDimX(); ++x)
-        for (y = 0; y < ter.getDimY(); ++y)
-            if (ter.getXY(x, y) == '#')
+    for (int x = 0; x < map.getDimX(); ++x)
+        for (int y = 0; y < map.getDimY(); ++y)
+            if (map.getXY(x, y) == 'X')
                 im_trap.draw(renderer, x * TAILLE_SPRITE, y * TAILLE_SPRITE, TAILLE_SPRITE, TAILLE_SPRITE);
-            else if (ter.getXY(x, y) == '.')
+            else if (map.getXY(x, y) == '!')
                 im_warning.draw(renderer, x * TAILLE_SPRITE, y * TAILLE_SPRITE, TAILLE_SPRITE, TAILLE_SPRITE);
 
 
@@ -197,10 +197,10 @@ void SDLJeu::sdlBoucle()
                 case SDL_SCANCODE_R:
                     jeu.actionClavier('r'); // Action associée à "r"
                     break;
-                case SDL_SCANCODE_ESCAPE:
+                case SDL_SCANCODE_X:
                     jeu.actionClavier('x'); // Action pour quitter avec "x"
                     break;
-                case SDL_SCANCODE_Q: // Si Q est pressé pour quitter
+                case SDL_SCANCODE_ESCAPE: // Si Q est pressé pour quitter
                     quit = true;
                     break;
                 default:

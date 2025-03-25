@@ -31,6 +31,8 @@ private:
 
     SDLSprite im_player;
     SDLSprite im_background;
+    SDLSprite im_trap;
+    SDLSprite im_warning;
 
     bool souris;
     bool touche;
