@@ -69,8 +69,11 @@ SDLJeu::SDLJeu() : jeu()
     renderer = SDL_CreateRenderer(window, -1, SDL_RENDERER_ACCELERATED);
 
     // IMAGES
+
+
     im_player.loadFromFile("assets/player.png", renderer);
-    im_background.loadFromFile("assets/map1.png", renderer);
+   
+
 
     // FONTS
     font = TTF_OpenFont("assets/DejaVuSansCondensed.ttf", 50);
@@ -121,6 +124,18 @@ void SDLJeu::sdlAff()
 
     // Afficher l'image de fond en arrière-plan
     SDL_Rect rectBackground = { 0, 0, dimx, dimy };
+
+        // IMAGES
+        int mapID = jeu.getActive().getIdentifiant();
+    
+        // Créer le chemin d'accès à l'image de fond
+            string backgroundImagePathString = "assets/map" + to_string(mapID) + ".png";
+        
+        // Convertir en const char* pour le passage à loadFromFile
+            const char* backgroundImagePath = backgroundImagePathString.c_str();
+        
+            im_background.loadFromFile(backgroundImagePath, renderer);
+        
     SDL_RenderCopy(renderer, im_background.getTexture(), nullptr, &rectBackground);
 
     SDL_Rect rectPlayer = { ply.getX() * TAILLE_SPRITE, ply.getY() * TAILLE_SPRITE, TAILLE_SPRITE, TAILLE_SPRITE };
