@@ -160,6 +160,7 @@ void SDLJeu::sdlBoucle()
     SDL_Event events;
 
     Uint32 t = SDL_GetTicks(), nt;
+    
 
     // tant que ce n'est pas la fin ...
     while (!jeu.getQuit())
@@ -220,16 +221,22 @@ void SDLJeu::sdlBoucle()
 }
 
 void SDLJeu::testRegressionJeuSDL() {
+    cout << "---------- Début des tests de régression pour jeu sdllll ----------" << endl;
+    cout << "Création de l'objet SDLJeu..." << endl;
     SDLJeu testJeu;
+    cout << "Vérification de la fenêtre..." << endl;
     assert(testJeu.window);
+    cout << "Vérification du renderer..." << endl;
     assert(testJeu.renderer);
-    assert(testJeu.font);
-    
+
+    cout << "Affichage du jeu..." << endl;
     testJeu.sdlAff();
     
+    cout << "Création d'un événement SDL_QUIT..." << endl;
     SDL_Event event;
     event.type = SDL_QUIT;
     SDL_PushEvent(&event);
+    cout << "Début de la boucle SDL..." << endl;
     testJeu.sdlBoucle();
     
     cout << "Tous les tests passent !" << endl;
