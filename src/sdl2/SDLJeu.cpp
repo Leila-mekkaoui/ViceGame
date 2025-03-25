@@ -158,12 +158,11 @@ void SDLJeu::sdlAff()
 void SDLJeu::sdlBoucle()
 {
     SDL_Event events;
-    bool quit = false;
 
     Uint32 t = SDL_GetTicks(), nt;
 
     // tant que ce n'est pas la fin ...
-    while (!quit)
+    while (!jeu.getQuit())
     {
 
         nt = SDL_GetTicks();
@@ -177,7 +176,7 @@ void SDLJeu::sdlBoucle()
         while (SDL_PollEvent(&events))
         {
             if (events.type == SDL_QUIT)
-                quit = true; // Si l'utilisateur a cliqué sur la croix de fermeture
+                jeu.setQuit(true); // Si l'utilisateur a cliqué sur la croix de fermeture
             else if (events.type == SDL_KEYDOWN)
             { // Si une touche est enfoncée
                 switch (events.key.keysym.sym)
@@ -201,7 +200,7 @@ void SDLJeu::sdlBoucle()
                     jeu.actionClavier('x'); // Action pour quitter avec "x"
                     break;
                 case SDL_SCANCODE_ESCAPE: // Si Q est pressé pour quitter
-                    quit = true;
+                    jeu.actionClavier('x');
                     break;
                 default:
                     break;
