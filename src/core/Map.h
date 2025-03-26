@@ -25,8 +25,9 @@ private:
         DOOR = '|',
         WARNING = '!',
         TRAP = 'X',
+        TP ='?',
     };
-    int m_dimx = 30; //largeur de la carte
+    int m_dimx = 31; //largeur de la carte
     int m_dimy = 20; // hauteur de la carte
     
     /**
@@ -61,6 +62,8 @@ public:
 
     void pattern1_niveau1(time_t start);
     void pattern2_niveau1(time_t start);
+    void pattern3_niveau1(time_t start);
+    void pattern4_niveau1(time_t start);
     /**
      * @brief Vérifie si la position spécifiée est valide pour le personnage.
      * @param x Coordonnée x de la position.

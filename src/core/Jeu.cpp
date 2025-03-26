@@ -67,14 +67,12 @@ void Jeu::actionsAutomatiques()
     }
     if (map.isOnTrap(ply.getX(), ply.getY()))
     {
-        mapIndex=4;
+        mapIndex=5;
         ply.teleportToOppositeDoor(map);
 
     }
     if (mapIndex == 2){
-        if (time(NULL) - start >=2){
-            map.niveau1(start);
-        }
+        map.niveau1(start);
     }
 }
 

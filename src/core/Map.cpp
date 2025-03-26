@@ -7,7 +7,7 @@ using namespace std;
 
 
 
-char m_maps[5][20][31] = {
+char m_maps[10][20][31] = {
     {   // Map 1
         "##############################",
         "#                            #",
@@ -37,14 +37,14 @@ char m_maps[5][20][31] = {
         "#                            #",
         "#                            #",
         "#                            #",
-        "#            .......         #",
-        "#           .........        #",
-        "#           ..     ..        #",
-        "#.............     ..........|",
-        "#.............     ..........|",
-        "#           ..     ..        #",
-        "#           .........        #",
-        "#            .......         #",
+        "#           .......          #",
+        "#          .........         #",
+        "#          ..  #  ..         #",
+        "#............  #  ...........|",
+        "#............     ...........|",
+        "#          ..     ..         #",
+        "#          .........         #",
+        "#           .......          #",
         "#                            #",
         "#                            #",
         "#                            #",
@@ -96,6 +96,28 @@ char m_maps[5][20][31] = {
         "##############################",
         "##############################"
     },
+     {   // Map 5
+        "##############################",
+        "#                            #",
+        "#                            #",
+        "#                            #",
+        "#                            #",
+        "#                            #",
+        "#                            #",
+        "#                            #",
+        "#                            #",
+        "#............................|",
+        "#............................|",
+        "#                            #",
+        "#                            #",
+        "#                            #",
+        "#                            #",
+        "#                            #",
+        "#                            #",
+        "#                            #",
+        "#                            #",
+        "##############################"
+    },
     {   // Map 10 - Game Over
         "##############################",
         "#                            #",
@@ -111,13 +133,35 @@ char m_maps[5][20][31] = {
         "#  #   #    # #    #         #",
         "#   ###      #     ####      #",
         "#                            #",
-        "#                X           #",
+        "#                            #",
         "#                            #",
         "#                            #",
         "#                            #",
         "#                            #",
         "##############################"
-}
+    },
+    {   // Map 5
+        "##############################",
+        "#                            #",
+        "#                            #",
+        "#                            #",
+        "#                            #",
+        "#                            #",
+        "#                            #",
+        "#                            #",
+        "#                            #",
+        "#............................|",
+        "#............................|",
+        "#                            #",
+        "#                            #",
+        "#                            #",
+        "#                            #",
+        "#                            #",
+        "#                            #",
+        "#                            #",
+        "#                            #",
+        "##############################"
+    }
 };
 
 
@@ -224,130 +268,181 @@ void Map::setWall(const int x, const int y){
 
 //---------------------NIVEAU 1 (pieges)-----------------------
 
-void Map::niveau1(time_t start){
-    if(time (NULL)-start == 20){
+void Map::niveau1(time_t start) {
+    time_t current_time = time(NULL) - start;
+    
+    if (current_time == 20) {
         setDoor(29, 9);
-        setDoor(29,10);
+        setDoor(29, 10);
     }
-    if((time(NULL)-start)%9 == 0){
-        if(pattern_est_selectionne_niveau1 == false){
-            srand(time(NULL));
-            selection_pattern_niveau1 = rand()%2;
-            pattern_est_selectionne_niveau1 = true;
-        }
-        
+
+    if (current_time % 9 == 0 && !pattern_est_selectionne_niveau1) {
+        srand(time(NULL));
+        selection_pattern_niveau1 = rand()%4;
+        pattern_est_selectionne_niveau1 = true;
     }
-    if((time(NULL)-start)%9 == 2){
+    else if (current_time % 9 == 2) {
         pattern_est_selectionne_niveau1 = false;
     }
-    switch (selection_pattern_niveau1){
-        case 1 : pattern1_niveau1(start);
-        case 0 : pattern2_niveau1(start);
+
+    switch (selection_pattern_niveau1) {
+        case 0: pattern1_niveau1(start); break;
+        case 1: pattern2_niveau1(start); break;
+        case 2: pattern3_niveau1(start); break;
+        case 3: pattern4_niveau1(start); break;
     }
 }
 
-void Map::pattern1_niveau1(time_t start){
-    if((time(NULL)- start)%3 == 0){
-        if (inverse_niveau1 == false){
-            for(int i = 1; i<m_dimx-2; i = i+2){
-                for(int j = 8; j<m_dimy-8; j= j+2){
-                    setWarning(i,j);
-                    setWarning(i+1,j+1);
-                    setSpace(i,j+1);
-                    setSpace(i+1,j);
+void Map::pattern1_niveau1(time_t start) {
+    time_t current_time = time(NULL) - start;
+    int time_mod = current_time % 3;
+    
+    if (time_mod == 0) {
+        for (int i = 1; i < m_dimx-2; i += 2) {
+            for (int j = 8; j < m_dimy-8; j += 2) {
+                if (!inverse_niveau1) {
+                    setWarning(i, j);
+                    setWarning(i+1, j+1);
+                    setSpace(i, j+1);
+                    setSpace(i+1, j);
+                } else {
+                    setWarning(i, j+1);
+                    setWarning(i+1, j);
+                    setSpace(i, j);
+                    setSpace(i+1, j+1);
                 }
             }
-        }
-        else{
-            for(int i = 1; i<m_dimx-2; i = i+2){
-                for(int j = 8; j<m_dimy-8; j= j+2){
-                    setWarning(i,j+1);
-                    setWarning(i+1,j);
-                    setSpace(i,j);
-                    setSpace(i+1,j+1);
-                }
-            }
-        }
-        
-    }
-    if((time(NULL)-start)%3 == 1){
-        if (pieges_actives_niveau1 == true){
-            return;
-        }
-        else{
-            if (inverse_niveau1==false){
-                for(int i = 1; i<m_dimx-2; i = i+2){
-                    for(int j = 8; j<m_dimy-8; j= j+2){
-                        setTrap(i,j);
-                        setTrap(i+1,j+1);
-                    }
-                }
-            }
-            else{
-                for(int i = 1; i<m_dimx-2; i = i+2){
-                    for(int j = 8; j<m_dimy-8; j= j+2){
-                        setTrap(i,j+1);
-                        setTrap(i+1,j);
-                    }
-                }
-            }
-            pieges_actives_niveau1 = true;
-            inverse_niveau1 = !inverse_niveau1;
         }
     }
-    if((time(NULL) - start)%3 == 2){
+    else if (time_mod == 1 && !pieges_actives_niveau1) {
+        for (int i = 1; i < m_dimx-2; i += 2) {
+            for (int j = 8; j < m_dimy-8; j += 2) {
+                if (!inverse_niveau1) {
+                    setTrap(i, j);
+                    setTrap(i+1, j+1);
+                } else {
+                    setTrap(i, j+1);
+                    setTrap(i+1, j);
+                }
+            }
+        }
+        pieges_actives_niveau1 = true;
+        inverse_niveau1 = !inverse_niveau1;
+    }
+    else if (time_mod == 2) {
         pieges_actives_niveau1 = false;
     }
 }
 
-void Map::pattern2_niveau1(time_t start){
-    if((time(NULL)- start)%3 == 0){
-        if (inverse_niveau1 == false){
-            for(int i = 1; i<m_dimx-2; i = i+2){
-                for(int j = 8; j<m_dimy-8; j= j+1){
-                    setWarning(i,j);
-                    setSpace(i+1,j);
+void Map::pattern2_niveau1(time_t start) {
+    time_t current_time = time(NULL) - start;
+    int time_mod = current_time % 3;
+    
+    if (time_mod == 0) {
+        for (int i = 1; i < m_dimx-2; i += 2) {
+            for (int j = 8; j < m_dimy-8; ++j) {
+                if (!inverse_niveau1) {
+                    setWarning(i, j);
+                    setSpace(i+1, j);
+                } else {
+                    setWarning(i+1, j);
+                    setSpace(i, j);
                 }
             }
-        }
-        else{
-            for(int i = 1; i<m_dimx-2; i = i+2){
-                for(int j = 8; j<m_dimy-8; j= j+1){
-                    setWarning(i+1,j);
-                    setSpace(i,j);
-                }
-            }
-        }
-        
-    }
-    if((time(NULL)-start)%3 == 1){
-        if (pieges_actives_niveau1 == true){
-            return;
-        }
-        else{
-            if (inverse_niveau1==false){
-                for(int i = 1; i<m_dimx-2; i = i+2){
-                    for(int j = 8; j<m_dimy-8; j= j+1){
-                        setTrap(i,j);
-                    }
-                }
-            }
-            else{
-                for(int i = 1; i<m_dimx-2; i = i+2){
-                    for(int j = 8; j<m_dimy-8; j= j+1){
-                        setTrap(i+1,j);
-                    }
-                }
-            }
-            pieges_actives_niveau1 = true;
-            inverse_niveau1 = !inverse_niveau1;
         }
     }
-    if((time(NULL) - start)%3 == 2){
+    else if (time_mod == 1 && !pieges_actives_niveau1) {
+        for (int i = 1; i < m_dimx-2; i += 2) {
+            for (int j = 8; j < m_dimy-8; ++j) {
+                if (!inverse_niveau1) {
+                    setTrap(i, j);
+                } else {
+                    setTrap(i+1, j);
+                }
+            }
+        }
+        pieges_actives_niveau1 = true;
+        inverse_niveau1 = !inverse_niveau1;
+    }
+    else if (time_mod == 2) {
         pieges_actives_niveau1 = false;
     }
 }
 
+
+void Map::pattern3_niveau1(time_t start) {
+    time_t current_time = time(NULL) - start;
+    int time_mod = current_time % 3;
+    
+    if (time_mod == 0) {
+        for (int i = 1; i < m_dimx-1; i ++) {
+            for (int j = 8; j < m_dimy-8; j += 2) {
+                if (!inverse_niveau1) {
+                    setWarning(i, j);
+                    setSpace(i, j+1);
+                } else {
+                    setWarning(i, j+1);
+                    setSpace(i, j);
+                }
+            }
+        }
+    }
+    else if (time_mod == 1 && !pieges_actives_niveau1) {
+        for (int i = 1; i < m_dimx-1; i ++) {
+            for (int j = 8; j < m_dimy-8; j+= 2) {
+                if (!inverse_niveau1) {
+                    setTrap(i, j);
+                } else {
+                    setTrap(i, j+1);
+                }
+            }
+        }
+        pieges_actives_niveau1 = true;
+        inverse_niveau1 = !inverse_niveau1;
+    }
+    else if (time_mod == 2) {
+        pieges_actives_niveau1 = false;
+    }
+}
+
+
+
+void Map::pattern4_niveau1(time_t start) {
+    time_t current_time = time(NULL) - start;
+    int time_mod = current_time % 3;
+    
+    if (time_mod == 0) {
+        for (int i = 1; i < m_dimx-1; i ++) {
+            if (!inverse_niveau1) {
+                setWarning(i, 8);
+                setWarning(i, 9);
+                setSpace(i, 10);
+                setSpace(i, 11);
+            } else {
+                setWarning(i, 11);
+                setWarning(i, 10);
+                setSpace(i, 9);
+                setSpace(i, 8);
+            }
+        }
+    }
+    else if (time_mod == 1 && !pieges_actives_niveau1) {
+        for (int i = 1; i < m_dimx-1; i ++) {
+                if (!inverse_niveau1) {
+                    setTrap(i, 9);
+                    setTrap(i, 8);
+                } else {
+                    setTrap(i, 11);
+                    setTrap(i, 10);
+                }
+        }
+        pieges_actives_niveau1 = true;
+        inverse_niveau1 = !inverse_niveau1;
+    }
+    else if (time_mod == 2) {
+        pieges_actives_niveau1 = false;
+    }
+}
 
 
 
@@ -359,7 +454,7 @@ void Map::testRegressionMap(){
     
     // Test des dimensions
     cout << "Test des dimensions..." << endl;
-    assert(mapTest.getDimX() == 31);
+    assert(mapTest.getDimX() == 30);
     assert(mapTest.getDimY() == 20);
     cout << "Test des dimensions : OK" << endl;
     
