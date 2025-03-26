@@ -26,7 +26,7 @@ private:
         WARNING = '!',
         TRAP = 'X',
     };
-    int m_dimx = 31; //largeur de la carte
+    int m_dimx = 30; //largeur de la carte
     int m_dimy = 20; // hauteur de la carte
     
     /**
