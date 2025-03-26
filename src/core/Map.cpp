@@ -228,17 +228,20 @@ void Map::niveau1(time_t start){
         setDoor(29, 9);
         setDoor(29,10);
     }
-    if((time(NULL)-start)%9 == 0 && !pattern_est_selectionne_niveau1){
-        srand(time(NULL));
-        selection_pattern_niveau1 = rand()%2;
-        pattern_est_selectionne_niveau1 = true;
+    if((time(NULL)-start)%9 == 0){
+        if(pattern_est_selectionne_niveau1 == false){
+            srand(time(NULL));
+            selection_pattern_niveau1 = rand()%2;
+            pattern_est_selectionne_niveau1 = true;
+        }
+        
     }
     if((time(NULL)-start)%9 == 2){
         pattern_est_selectionne_niveau1 = false;
     }
     switch (selection_pattern_niveau1){
-        case 0 : pattern1_niveau1(start);
-        case 1 : pattern2_niveau1(start);
+        case 1 : pattern1_niveau1(start);
+        case 0 : pattern2_niveau1(start);
     }
 }
 
