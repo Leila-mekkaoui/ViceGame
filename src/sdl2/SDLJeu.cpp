@@ -102,14 +102,29 @@ SDLJeu::SDLJeu() : jeu()
     // }
 }
 
-SDLJeu::~SDLJeu()
-{
-    // if (withSound)
-    //     Mix_Quit();
-    TTF_CloseFont(font);
+SDLJeu::~SDLJeu() {
+    // Détruire les sprites en premier
+    im_player.~SDLSprite();
+    im_trap.~SDLSprite();
+    im_warning.~SDLSprite();
+    im_background.~SDLSprite();
+
+    // Puis les autres ressources SDL
+    if (font) {
+        TTF_CloseFont(font);
+        font = nullptr;
+    }
+    if (renderer) {
+        SDL_DestroyRenderer(renderer);
+        renderer = nullptr;
+    }
+    if (window) {
+        SDL_DestroyWindow(window);
+        window = nullptr;
+    }
+
     TTF_Quit();
-    SDL_DestroyRenderer(renderer);
-    SDL_DestroyWindow(window);
+    IMG_Quit();
     SDL_Quit();
 }
 
