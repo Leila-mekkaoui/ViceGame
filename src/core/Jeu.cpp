@@ -55,31 +55,30 @@ void Jeu::reset(){
 void Jeu::actionsAutomatiques()
 {
     Map& map = maps[mapIndex]; // Utilisation de la référence pour modifier directement la carte active
-    if (temp == false){
+    if (temp == false) {
         start = time(NULL);
         temp = true;
     }
-    if (map.isOnDoor(ply.getX(), ply.getY()))
-    {
-        ply.teleportToOppositeDoor(map);  // tp aux bonnes coordonnées
-        switchMap();  // change la carte
-        start = time(NULL);
+    if (map.isOnDoor(ply.getX(), ply.getY())) {
+        if (objetsRecuperes >= 3) { // Vérifie si les 3 objets ont été récupérés
+            ply.teleportToOppositeDoor(map);  // TP aux bonnes coordonnées
+            switchMap();  // Change la carte
+            start = time(NULL);
+        } else {
+            cout << "Vous devez récupérer les 3 objets avant de passer à la carte suivante !" << endl;
+        }
     }
-    if (map.isOnTrap(ply.getX(), ply.getY()))
-    {
-        mapIndex=5;
+    if (map.isOnTrap(ply.getX(), ply.getY())) {
+        mapIndex = 5;
         ply.teleportToOppositeDoor(map);
-
     }
-    if (mapIndex == 2){
+    if (map.isOnObjet(ply.getX(), ply.getY())) { // Vérifie si le joueur est sur un objet
+        cout << "Objet récupéré !" << endl;
+        map.setSpace(ply.getX(), ply.getY()); // Remplace l'objet par un espace vide
+        objetsRecuperes++; // Incrémente le compteur d'objets récupérés
+    }
+    if (mapIndex == 2) {
         map.niveau1(start);
-    }
-}
-
-void Jeu::switchMap()
-{
-    if (mapIndex < static_cast<int>(maps.size()) - 1) {  
-        mapIndex++;
     }
 }
 

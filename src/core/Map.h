@@ -26,6 +26,7 @@ private:
         WARNING = '!',
         TRAP = 'X',
         TP ='?',
+        OBJET = 'o',
     };
     int m_dimx = 31; //largeur de la carte
     int m_dimy = 20; // hauteur de la carte
@@ -109,6 +110,11 @@ public:
     bool isOnDoor(const int x, const int y) const;
 
     /**
+     
+@brief Vérifie si la position spécifiée contient un objet.*/
+  bool isOnObjet(const int x, const int y) const;
+
+    /**
      * @brief Vérifie si la position spécifiée est un piège.
      */
     bool isOnTrap(const int x, const int y) const;
@@ -134,7 +140,10 @@ public:
     bool isOnWarning(const int x, const int y) const;
 
 
-
+/**
+     
+@brief Place un objet à la position spécifiée.*/
+void setObjet(const int x, const int y);
 
     /**
      * @brief Place un attention à la position spécifiée.

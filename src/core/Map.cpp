@@ -84,15 +84,15 @@ char m_maps[10][20][31] = {
         "# # #### ## ### ##### #####  #",
         "# #       #   #       #     ##",
         "# ####### ##### ##### ### ####",
-        "#       #     #     #        |",
+        "#       #     #     #    o   |",
         "#  #### ##### ##### ##########",
         "#     #     #       #     #  #",
         "# ### ##### ######### ##### ##",
-        "#   #     #         #     # ##",
+        "#   #     #    o    #     # ##",
         "##### ### ##### ### #####   ##",
         "#     #   #       #       #  #",
         "# ##### ### ##### ####### ####",
-        "#       #     #         #    #",
+        "#       #     #   o     #    #",
         "##############################",
         "##############################"
     },
@@ -196,6 +196,7 @@ Map::Map(int num) {
                 case '|': m_map[x][y] = DOOR; break;
                 case '!':m_map[x][y] = WARNING; break;
                 case 'X':m_map[x][y] = TRAP; break;
+                case 'o': m_map[x][y] = OBJET; break;
             }
         }
     
@@ -215,6 +216,11 @@ bool Map::estPositionPersoValide(const int x, const int y) const { // teste si l
 }
 
 //test sur la valeur de la case
+bool Map::isOnObjet(const int x, const int y) const {
+    assert(x >= 0 && x < m_dimx);
+    assert(y >= 0 && y < m_dimy);
+    return m_map[x][y] == OBJET;
+}
 
 bool Map::isOnDoor(const int x, const int y) const{ // teste si les coordonnées en parametre represente une porte
     return m_map[x][y] == DOOR;
