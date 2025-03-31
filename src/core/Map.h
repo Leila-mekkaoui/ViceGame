@@ -206,7 +206,6 @@ inline unsigned char Map::getXYasChar(const int x, const int y) const
     return static_cast<unsigned char>(getXY(x, y));
 }
 
-
 #endif
 
 

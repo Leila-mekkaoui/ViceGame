@@ -4,7 +4,7 @@
 using namespace std;
 
 Jeu::Jeu() : ply(), mapIndex(0) {
-    for (int i = 1; i <= 5; ++i) { //stocker comme un tableau, 0 est map(1)
+    for (int i = 1; i <= 7; ++i) { //stocker comme un tableau, 0 est map(1)
         maps.emplace_back(i);
     }
 }
