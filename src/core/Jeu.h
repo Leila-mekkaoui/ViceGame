@@ -21,6 +21,7 @@ private:
     bool quit = false; // indique si le jeu est terminé ou non
     bool temp=false;
     time_t start;
+    int objetsRecuperes; // Compteur d'objets récupérés
 public:
     /**
      * @brief Constructeur du Jeu
@@ -82,6 +83,8 @@ public:
      * @brief Test de regression pour tester au fur et à mesure les nouvelles fonctions
      */
     void static testRegressionJeu ();
+
+    void resetObjetsRecuperes(); // Réinitialise le compteur d'objets récupérés
 };
 
 inline const Player &Jeu::getConstPly() const {return ply;}

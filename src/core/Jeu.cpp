@@ -60,12 +60,12 @@ void Jeu::actionsAutomatiques()
         temp = true;
     }
     if (map.isOnDoor(ply.getX(), ply.getY())) {
-        if (objetsRecuperes >= 3) { // Vérifie si les 3 objets ont été récupérés
+        if (mapIndex == 3 && objetsRecuperes < 3) { // Vérifie si on est sur la map 4 (index 3) et si les 3 objets n'ont pas été récupérés
+            cout << "Vous devez récupérer les 3 objets avant de passer à la carte suivante !" << endl;
+        } else {
             ply.teleportToOppositeDoor(map);  // TP aux bonnes coordonnées
             switchMap();  // Change la carte
             start = time(NULL);
-        } else {
-            cout << "Vous devez récupérer les 3 objets avant de passer à la carte suivante !" << endl;
         }
     }
     if (map.isOnTrap(ply.getX(), ply.getY())) {
@@ -79,6 +79,13 @@ void Jeu::actionsAutomatiques()
     }
     if (mapIndex == 2) {
         map.niveau1(start);
+    }
+}
+
+void Jeu::switchMap()
+{
+    if (mapIndex < static_cast<int>(maps.size()) - 1) {  
+        mapIndex++;
     }
 }
 
