@@ -73,6 +73,7 @@ SDLJeu::SDLJeu() : jeu()
     im_player.loadFromFile("assets/player.png", renderer);
     im_trap.loadFromFile("assets/TRAP.png", renderer);
     im_warning.loadFromFile("assets/WARNING.png", renderer);
+    im_damage.loadFromFile("assets/DAMAGE.png", renderer);
 
 
     // FONTS
@@ -107,6 +108,7 @@ SDLJeu::~SDLJeu() {
     im_trap.~SDLSprite();
     im_warning.~SDLSprite();
     im_background.~SDLSprite();
+    im_damage.~SDLSprite();
 
     // Puis les autres ressources SDL
     if (font) {
@@ -153,6 +155,8 @@ void SDLJeu::sdlAff()
                 im_trap.draw(renderer, x * SPRITE_SIZE, y * SPRITE_SIZE, SPRITE_SIZE, SPRITE_SIZE);
             else if (map.getXY(x, y) == '!')
                 im_warning.draw(renderer, x * SPRITE_SIZE, y * SPRITE_SIZE, SPRITE_SIZE, SPRITE_SIZE);
+            else if (map.getXY(x, y) == 'D')
+                im_damage.draw(renderer, x * SPRITE_SIZE, y * SPRITE_SIZE, SPRITE_SIZE, SPRITE_SIZE);
 
     SDL_Rect rectPlayer = { ply.getX() * SPRITE_SIZE, ply.getY() * SPRITE_SIZE, SPRITE_SIZE, SPRITE_SIZE };
     SDL_RenderCopy(renderer, im_player.getTexture(), nullptr, &rectPlayer);

@@ -33,6 +33,7 @@ private:
     SDLSprite im_background;
     SDLSprite im_trap;
     SDLSprite im_warning;
+    SDLSprite im_damage;
 
     bool souris;
     bool touche;
