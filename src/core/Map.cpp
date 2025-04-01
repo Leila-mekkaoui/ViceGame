@@ -272,6 +272,12 @@ void Map::setWall(const int x, const int y){
     m_map[x][y] = WALL;
 }
 
+void Map::setObjet(const int x, const int y){
+    m_map[x][y] = OBJET;
+}
+
+
+
 //---------------------NIVEAU 1 (pieges)-----------------------
 
 void Map::niveau1(time_t start) {
