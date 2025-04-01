@@ -135,12 +135,11 @@ void SDLJeu::sdlAff()
 
     const Map &map = jeu.getActive();
     const Player &ply = jeu.getConstPly();
-    int dimx = map.getDimX() * SPRITE_SIZE; //ici si on remet 31 dans map.h alors on doit faire -1
+    int dimx = map.getDimX() * SPRITE_SIZE;
     int dimy = map.getDimY() * SPRITE_SIZE;
 
     // Afficher l'image de fond en arrière-plan
     SDL_Rect rectBackground = { 0, 0, dimx, dimy };
-
 
     int mapID = jeu.getActive().getIdentifiant();
     string backgroundImagePathString = "assets/map" + to_string(mapID) + ".png";  
@@ -156,8 +155,6 @@ void SDLJeu::sdlAff()
             else if (map.getXY(x, y) == '!')
                 im_warning.draw(renderer, x * SPRITE_SIZE, y * SPRITE_SIZE, SPRITE_SIZE, SPRITE_SIZE);
 
-
-
     SDL_Rect rectPlayer = { ply.getX() * SPRITE_SIZE, ply.getY() * SPRITE_SIZE, SPRITE_SIZE, SPRITE_SIZE };
     SDL_RenderCopy(renderer, im_player.getTexture(), nullptr, &rectPlayer);
 
@@ -167,6 +164,30 @@ void SDLJeu::sdlAff()
     positionTitre.w = 100;
     positionTitre.h = 30;
     SDL_RenderCopy(renderer, font_im.getTexture(), nullptr, &positionTitre);
+
+    // Afficher les vies du joueur
+    int playerLives = jeu.getConstPly().getVies();
+    string livesText = "Vies : " + to_string(playerLives);
+    SDL_Color textColor = {255, 0, 0, 255};
+    SDL_Surface* textSurface = TTF_RenderText_Solid(font, livesText.c_str(), textColor);
+    if (textSurface != nullptr) {
+        SDL_Texture* textTexture = SDL_CreateTextureFromSurface(renderer, textSurface);
+        SDL_Rect textRect = {10, 10, textSurface->w, textSurface->h};
+        SDL_RenderCopy(renderer, textTexture, nullptr, &textRect);
+        SDL_FreeSurface(textSurface);
+        SDL_DestroyTexture(textTexture);
+    } else {
+        cout << "Erreur lors du rendu du texte des vies : " << TTF_GetError() << endl;
+    }
+
+    // Afficher autant de coeurs que de vies
+    SDLSprite im_core;
+    im_core.loadFromFile("assets/CORE.png", renderer);
+    for (int i = 0; i < playerLives; ++i) {
+        int coreX = 50 + i * (SPRITE_SIZE + 10); // Espacement entre les images
+        int coreY = 50;
+        im_core.draw(renderer, coreX, coreY, SPRITE_SIZE, SPRITE_SIZE);
+    }
 }
 
 

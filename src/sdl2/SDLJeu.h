@@ -40,7 +40,7 @@ private:
 public:
     SDLJeu();
     ~SDLJeu();
-    void sdlBoucle();
+    void sdlLoop();
     void sdlAff();
     void static testRegressionJeuSDL();
 };
