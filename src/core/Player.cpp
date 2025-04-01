@@ -47,6 +47,22 @@ void Player::teleportToOppositeDoor(const Map &m) {
         }
 }
 
+bool Player::isDeadPlayer() const {
+    return isDead;
+}
+
+int Player::getVies() const {
+    return vies;
+}
+
+void Player::setVies(int v) {
+    vies = v;
+}
+
+void Player::setIsDead(bool d) {
+    isDead = d;
+}
+
 void Player::testRegressionPlayer() {
     cout <<"--------Début des tests de régression pour Player...----------" << endl;
 

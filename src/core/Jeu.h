@@ -22,6 +22,7 @@ private:
     bool temp=false;
     time_t start;
     int objetsRecuperes; // Compteur d'objets récupérés
+    time_t temps_apres_avoir_perdu_une_vie = time(NULL);
 public:
     /**
      * @brief Constructeur du Jeu

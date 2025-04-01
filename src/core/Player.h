@@ -10,6 +10,7 @@ class Player {
     private:
     int x, y; //coordonnées x et y du joueur
     bool isDead = false; // info si le joueur est mort
+    int vies = 3;
 
     public:
     /**
@@ -58,6 +59,33 @@ class Player {
      */
     int getY() const;
     
+    /**
+     * @brief Vérifie si le joueur est mort.
+     * @return true si le joueur est mort, false sinon.
+     */
+    bool isDeadPlayer() const;
+
+    /**
+     * @brief Obtient le nombre de vies restantes du joueur.
+     * @return Nombre de vies restantes.
+     */
+    int getVies() const;
+
+
+    /**
+     * @brief Définit le nombre de vies du joueur.
+     * @param v Le nombre de vies à définir.
+     */
+    void setVies(int v);
+
+
+    /**
+     * @brief Définit l'état de mort du joueur.
+     * @param b true si le joueur est mort, false sinon.
+     */
+    void setIsDead(bool b);
+
+
     /**
      * @brief Téléporte le joueur vers la porte suivante de la carte.
      * @param m Référence constante à la carte actuelle.
