@@ -7,7 +7,7 @@
 
 using namespace std;
 
-const int TAILLE_SPRITE = 32;
+const int SPRITE_SIZE = 32;
 
 float temps()
 {
@@ -54,8 +54,8 @@ SDLJeu::SDLJeu() : jeu()
     int dimx, dimy;
     dimx = jeu.getActive().getDimX();
     dimy = jeu.getActive().getDimY();
-    dimx = dimx * TAILLE_SPRITE;
-    dimy = dimy * TAILLE_SPRITE;
+    dimx = dimx * SPRITE_SIZE;
+    dimy = dimy * SPRITE_SIZE;
 
     // Creation de la fenetre
     window = SDL_CreateWindow("Vice", SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, 960, 640, SDL_WINDOW_SHOWN | SDL_WINDOW_RESIZABLE);
@@ -135,8 +135,8 @@ void SDLJeu::sdlAff()
 
     const Map &map = jeu.getActive();
     const Player &ply = jeu.getConstPly();
-    int dimx = map.getDimX() * TAILLE_SPRITE; //ici si on remet 31 dans map.h alors on doit faire -1
-    int dimy = map.getDimY() * TAILLE_SPRITE;
+    int dimx = map.getDimX() * SPRITE_SIZE; //ici si on remet 31 dans map.h alors on doit faire -1
+    int dimy = map.getDimY() * SPRITE_SIZE;
 
     // Afficher l'image de fond en arrière-plan
     SDL_Rect rectBackground = { 0, 0, dimx, dimy };
@@ -152,13 +152,13 @@ void SDLJeu::sdlAff()
     for (int x = 0; x < map.getDimX(); ++x)
         for (int y = 0; y < map.getDimY(); ++y)
             if (map.getXY(x, y) == 'X')
-                im_trap.draw(renderer, x * TAILLE_SPRITE, y * TAILLE_SPRITE, TAILLE_SPRITE, TAILLE_SPRITE);
+                im_trap.draw(renderer, x * SPRITE_SIZE, y * SPRITE_SIZE, SPRITE_SIZE, SPRITE_SIZE);
             else if (map.getXY(x, y) == '!')
-                im_warning.draw(renderer, x * TAILLE_SPRITE, y * TAILLE_SPRITE, TAILLE_SPRITE, TAILLE_SPRITE);
+                im_warning.draw(renderer, x * SPRITE_SIZE, y * SPRITE_SIZE, SPRITE_SIZE, SPRITE_SIZE);
 
 
 
-    SDL_Rect rectPlayer = { ply.getX() * TAILLE_SPRITE, ply.getY() * TAILLE_SPRITE, TAILLE_SPRITE, TAILLE_SPRITE };
+    SDL_Rect rectPlayer = { ply.getX() * SPRITE_SIZE, ply.getY() * SPRITE_SIZE, SPRITE_SIZE, SPRITE_SIZE };
     SDL_RenderCopy(renderer, im_player.getTexture(), nullptr, &rectPlayer);
 
     SDL_Rect positionTitre;
@@ -170,7 +170,7 @@ void SDLJeu::sdlAff()
 }
 
 
-void SDLJeu::sdlBoucle()
+void SDLJeu::sdlLoop()
 {
     SDL_Event events;
 
@@ -252,7 +252,7 @@ void SDLJeu::testRegressionJeuSDL() {
     event.type = SDL_QUIT;
     SDL_PushEvent(&event);
     cout << "Début de la boucle SDL..." << endl;
-    testJeu.sdlBoucle();
+    testJeu.sdlLoop();
     
     cout << "Tous les tests passent !" << endl;
 }
