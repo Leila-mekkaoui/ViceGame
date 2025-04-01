@@ -463,6 +463,8 @@ void Map::pattern4_niveau1(time_t start) {
     }
 }
 
+//---------------------NIVEAU 3 (boss colere)-----------------------
+
 void Map::niveau3(time_t start) {
     time_t current_time = time(NULL) - start;
     static int damage_count = 0;
