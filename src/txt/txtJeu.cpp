@@ -14,23 +14,26 @@ void txtDisplay(WinTXT &window, const Jeu &game, const Map &map)
 
     window.clear();
     //Display la vie
-    // window.print(0, 0, "Vie : ");
-    // //window.print(6, 0, player.getVies());
+    window.print(0, 0, "Vie : ");
+    // for (int i = 0; i < player.getVies(); ++i)
+    // {
+    //     window.print(6 + i, 0, 'c');
+    // }
 
     // Display the map
     for (int x = 0; x < map.getDimX(); ++x)
         for (int y = 0; y < map.getDimY(); ++y)
-            window.print(x, y, map.getXYasChar(x, y));
+            window.print(x, y+1, map.getXYasChar(x, y));
 
     // Display the player
-    window.print(player.getX(), player.getY(), 'P'); 
+    window.print(player.getX(), player.getY()+1, 'P'); 
 
     window.draw();
 }
 
 void txtLoop(Jeu &game)
 {
-    WinTXT window(game.getActive().getDimX(), game.getActive().getDimY()); // Use the first map for dimensions
+    WinTXT window(game.getActive().getDimX(), game.getActive().getDimY()+1); // Use the first map for dimensions
 
     int input;
 
@@ -67,7 +70,7 @@ void txtLoop(Jeu &game)
             game.actionClavier('s');
             break;
         case 'x':
-            game.actionClavier('x');  // Stop the game with x
+            game.actionClavier('x');  // quitte avec x
             break;
         case 'r':
             game.actionClavier('r');
