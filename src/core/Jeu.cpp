@@ -3,7 +3,7 @@
 #include <ctime>
 using namespace std;
 
-Jeu::Jeu() : ply(), mapIndex(3) {
+Jeu::Jeu() : ply(), mapIndex(4) {
     for (int i = 1; i <= 7; ++i) { //stocker comme un tableau, 0 est map(1)
         maps.emplace_back(i);
     }
