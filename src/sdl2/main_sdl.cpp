@@ -3,6 +3,6 @@
 int main(int argc, char **argv)
 {
 	SDLJeu sj;
-	sj.sdlBoucle();
+	sj.sdlLoop();
 	return 0;
 }
