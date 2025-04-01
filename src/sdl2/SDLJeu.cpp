@@ -74,6 +74,7 @@ SDLJeu::SDLJeu() : jeu()
     im_trap.loadFromFile("assets/TRAP.png", renderer);
     im_warning.loadFromFile("assets/WARNING.png", renderer);
     im_damage.loadFromFile("assets/DAMAGE.png", renderer);
+    im_door.loadFromFile("assets/DOOR.png", renderer);
 
 
     // FONTS
@@ -109,6 +110,7 @@ SDLJeu::~SDLJeu() {
     im_warning.~SDLSprite();
     im_background.~SDLSprite();
     im_damage.~SDLSprite();
+    im_door.~SDLSprite();
 
     // Puis les autres ressources SDL
     if (font) {
@@ -157,6 +159,8 @@ void SDLJeu::sdlAff()
                 im_warning.draw(renderer, x * SPRITE_SIZE, y * SPRITE_SIZE, SPRITE_SIZE, SPRITE_SIZE);
             else if (map.getXY(x, y) == 'D')
                 im_damage.draw(renderer, x * SPRITE_SIZE, y * SPRITE_SIZE, SPRITE_SIZE, SPRITE_SIZE);
+            else if(map.getXY(x, y) == '|')
+                im_door.draw(renderer, x * SPRITE_SIZE, y * SPRITE_SIZE, SPRITE_SIZE, SPRITE_SIZE);
 
     SDL_Rect rectPlayer = { ply.getX() * SPRITE_SIZE, ply.getY() * SPRITE_SIZE, SPRITE_SIZE, SPRITE_SIZE };
     SDL_RenderCopy(renderer, im_player.getTexture(), nullptr, &rectPlayer);
@@ -175,11 +179,33 @@ void SDLJeu::sdlAff()
     SDLSprite im_core;
     im_core.loadFromFile("assets/CORE.png", renderer);
     for (int i = 0; i < playerLives; ++i) {
-        int coreX = 5 + i * (SPRITE_SIZE + 10); // Espacement entre les images
-        int coreY = 10;
+        int coreX = 30 + i * (SPRITE_SIZE + 10); // Espacement entre les images
+        int coreY = 30;
         im_core.draw(renderer, coreX, coreY, SPRITE_SIZE, SPRITE_SIZE);
     }
+
+    // Afficher les coeurs perdus
+    SDLSprite im_core_d;
+    im_core_d.loadFromFile("assets/CORE_D.png", renderer);
+    for (int i = playerLives; i < 3 /*jeu.getConstPly().getMaxVies()*/; ++i) {
+        int coreX = 30 + i * (SPRITE_SIZE + 10); // Espacement entre les images
+        int coreY = 30;
+        im_core_d.draw(renderer, coreX, coreY, SPRITE_SIZE, SPRITE_SIZE);
+    }
+
+    // int bossDamage = jeu.getActive().getMaxDamage() - jeu.getActive().getCurrentDamage();
+
+    // // Afficher autant de symboles CORE.B que de dégâts restants
+    // SDLSprite im_core_b;
+    // im_core_b.loadFromFile("assets/CORE_B.png", renderer);
+    // for (int i = 0; i < bossDamage; ++i) {
+    //     int coreBX = 30 + i * (SPRITE_SIZE + 10); // Espacement entre les images
+    //     int coreBY = 600; // Position en bas de l'écran
+    //     im_core_b.draw(renderer, coreBX, coreBY, SPRITE_SIZE, SPRITE_SIZE);
+    // }
 }
+
+
 
 
 void SDLJeu::sdlLoop()

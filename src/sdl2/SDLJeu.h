@@ -34,6 +34,7 @@ private:
     SDLSprite im_trap;
     SDLSprite im_warning;
     SDLSprite im_damage;
+    SDLSprite im_door;
 
     bool souris;
     bool touche;
