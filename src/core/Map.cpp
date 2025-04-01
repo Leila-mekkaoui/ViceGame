@@ -381,7 +381,7 @@ void Map::pattern3_niveau1(time_t start) {
     int time_mod = current_time % 3;
     
     if (time_mod == 0) {
-        for (int i = 1; i < m_dimx-1; i ++) {
+        for (int i = 1; i < m_dimx-2; i ++) {
             for (int j = 8; j < m_dimy-8; j += 2) {
                 if (!inverse_niveau1) {
                     setWarning(i, j);
@@ -394,7 +394,7 @@ void Map::pattern3_niveau1(time_t start) {
         }
     }
     else if (time_mod == 1 && !pieges_actives_niveau1) {
-        for (int i = 1; i < m_dimx-1; i ++) {
+        for (int i = 1; i < m_dimx-2; i ++) {
             for (int j = 8; j < m_dimy-8; j+= 2) {
                 if (!inverse_niveau1) {
                     setTrap(i, j);
@@ -418,7 +418,7 @@ void Map::pattern4_niveau1(time_t start) {
     int time_mod = current_time % 3;
     
     if (time_mod == 0) {
-        for (int i = 1; i < m_dimx-1; i ++) {
+        for (int i = 1; i < m_dimx-2; i ++) {
             if (!inverse_niveau1) {
                 setWarning(i, 8);
                 setWarning(i, 9);
@@ -433,7 +433,7 @@ void Map::pattern4_niveau1(time_t start) {
         }
     }
     else if (time_mod == 1 && !pieges_actives_niveau1) {
-        for (int i = 1; i < m_dimx-1; i ++) {
+        for (int i = 1; i < m_dimx-2; i ++) {
                 if (!inverse_niveau1) {
                     setTrap(i, 9);
                     setTrap(i, 8);
