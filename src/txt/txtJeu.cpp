@@ -15,10 +15,10 @@ void txtDisplay(WinTXT &window, const Jeu &game, const Map &map)
     window.clear();
     //Display la vie
     window.print(0, 0, "Vie : ");
-    // for (int i = 0; i < player.getVies(); ++i)
-    // {
-    //     window.print(6 + i, 0, 'c');
-    // }
+    for (int i = 0; i < player.getVies(); ++i)
+    {
+        window.print(6 + i, 0, 'c');
+    }
 
     // Display the map
     for (int x = 0; x < map.getDimX(); ++x)
