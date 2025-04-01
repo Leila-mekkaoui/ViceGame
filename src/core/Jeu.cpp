@@ -54,29 +54,44 @@ void Jeu::reset(){
 
 void Jeu::actionsAutomatiques()
 {
+    time_t current_time = time(NULL);
     Map& map = maps[mapIndex]; // Utilisation de la référence pour modifier directement la carte active
+
     if (temp == false) {
-        start = time(NULL);
+        start = current_time;
         temp = true;
     }
+
     if (map.isOnDoor(ply.getX(), ply.getY())) {
         if (mapIndex == 3 && objetsRecuperes < 3) { // Vérifie si on est sur la map 4 (index 3) et si les 3 objets n'ont pas été récupérés
             cout << "Vous devez récupérer les 3 objets avant de passer à la carte suivante !" << endl;
         } else {
             ply.teleportToOppositeDoor(map);  // TP aux bonnes coordonnées
             switchMap();  // Change la carte
-            start = time(NULL);
+            start = current_time;
         }
     }
-    if (map.isOnTrap(ply.getX(), ply.getY())) {
-        mapIndex = 5;
-        ply.teleportToOppositeDoor(map);
+    else if (map.isOnTrap(ply.getX(), ply.getY()) && (current_time - temps_apres_avoir_perdu_une_vie) > 2) { // Vérifie si le joueur est sur un piège
+        ply.setVies(ply.getVies() - 1);
+        temps_apres_avoir_perdu_une_vie = current_time;
     }
-    if (map.isOnObjet(ply.getX(), ply.getY())) { // Vérifie si le joueur est sur un objet
+    else if (map.isOnObjet(ply.getX(), ply.getY())) { // Vérifie si le joueur est sur un objet
         cout << "Objet récupéré !" << endl;
         map.setSpace(ply.getX(), ply.getY()); // Remplace l'objet par un espace vide
         objetsRecuperes++; // Incrémente le compteur d'objets récupérés
     }
+
+
+    if (ply.getVies() <= 0) {
+        ply.setIsDead(true);
+    }
+
+    if (ply.isDeadPlayer()) {
+        mapIndex = 5;
+        ply.teleportToOppositeDoor(map);
+    }
+
+    
     if (mapIndex == 2) {
         map.niveau1(start);
     }
