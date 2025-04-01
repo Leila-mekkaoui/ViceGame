@@ -27,6 +27,7 @@ private:
         TRAP = 'X',
         TP ='?',
         OBJET = 'o',
+        DAMAGE = 'D',
     };
     int m_dimx = 31; //largeur de la carte
     int m_dimy = 20; // hauteur de la carte
@@ -65,6 +66,7 @@ public:
     void pattern2_niveau1(time_t start);
     void pattern3_niveau1(time_t start);
     void pattern4_niveau1(time_t start);
+    void niveau3(time_t start);
     /**
      * @brief Vérifie si la position spécifiée est valide pour le personnage.
      * @param x Coordonnée x de la position.
@@ -139,6 +141,11 @@ public:
      */
     bool isOnWarning(const int x, const int y) const;
 
+    /**
+     * @brief Vérifie si la position spécifiée est un dommage.
+     */
+    bool isOnDamage(const int x, const int y) const;
+
 
 /**
      
@@ -174,6 +181,11 @@ void setObjet(const int x, const int y);
      * @brief Place un point à la position spécifiée.
      */
     void setDot(const int x, const int y);
+
+    /**
+     * @brief Place un dommage à la position spécifiée.
+     */
+    void setDamage(const int x, const int y);
 
 
 

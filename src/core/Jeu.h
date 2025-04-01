@@ -86,6 +86,8 @@ public:
     void static testRegressionJeu ();
 
     void resetObjetsRecuperes(); // Réinitialise le compteur d'objets récupérés
+
+    void niveau3(time_t start); // Méthode pour suivre le niveau du boss
 };
 
 inline const Player &Jeu::getConstPly() const {return ply;}

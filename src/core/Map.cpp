@@ -105,10 +105,10 @@ char m_maps[10][20][31] = {
         "#                            #",
         "#                            #",
         "#                            #",
-        "#                            #",
-        "#............................|",
-        "#............................|",
-        "#                            #",
+        "#                       #  # #",
+        "#........................##..#",
+        "#........................##..#",
+        "#                       # #  #",
         "#                            #",
         "#                            #",
         "#                            #",
@@ -245,6 +245,13 @@ bool Map::isOnSpace(const int x, const int y) const{
     return m_map[x][y] == SPACE;
 }
 
+bool Map::isOnDamage(const int x, const int y) const {
+    return m_map[x][y] == DAMAGE;
+}
+
+void Map::setDamage(const int x, const int y) {
+    m_map[x][y] = DAMAGE;
+}
 
 //definition des cases
 
@@ -450,7 +457,57 @@ void Map::pattern4_niveau1(time_t start) {
     }
 }
 
+void Map::niveau3(time_t start) {
+    time_t current_time = time(NULL) - start;
+    static int damage_count = 0;
+    static bool boss_defeated = false;
 
+    if (boss_defeated) return;
+
+    if (damage_count >= 5) {
+        // Clear the boss and reset the map
+        for (int x = 0; x < m_dimx; ++x) {
+            for (int y = 0; y < m_dimy; ++y) {
+                if (m_map[x][y] == WALL) m_map[x][y] = SPACE;
+            }
+        }
+        setDoor(29, 9);
+        setDoor(29, 10);
+        boss_defeated = true;
+        return;
+    }
+
+    if (current_time % 5 == 0) {
+        // Generate a new damage zone
+        srand(time(NULL));
+        int damage_x = rand() % (m_dimx - 2) + 1;
+        int damage_y = rand() % (m_dimy - 2) + 1;
+
+        setDamage(damage_x, damage_y);
+
+        // Generate traps around the damage zone
+        for (int dx = -1; dx <= 1; ++dx) {
+            for (int dy = -1; dy <= 1; ++dy) {
+                if (dx == 0 && dy == 0) continue; // Skip the damage zone itself
+                int trap_x = damage_x + dx;
+                int trap_y = damage_y + dy;
+                if (trap_x >= 0 && trap_x < m_dimx && trap_y >= 0 && trap_y < m_dimy) {
+                    if (dx == 0 || dy == 0) setSpace(trap_x, trap_y); // Leave an exit
+                    else setTrap(trap_x, trap_y);
+                }
+            }
+        }
+    }
+
+    if (current_time % 5 == 3) {
+        // Clear the damage zone and traps
+        for (int x = 0; x < m_dimx; ++x) {
+            for (int y = 0; y < m_dimy; ++y) {
+                if (isOnDamage(x, y) || isOnTrap(x, y)) setSpace(x, y);
+            }
+        }
+    }
+}
 
 void Map::testRegressionMap(){
     cout << "---------- Début des tests de régression pour Map ----------" << endl;

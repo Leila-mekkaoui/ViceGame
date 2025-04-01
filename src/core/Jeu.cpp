@@ -100,6 +100,14 @@ void Jeu::actionsAutomatiques()
             map.setDoor(29,9);
         }
     }
+
+    if (mapIndex == 4) {
+        map.niveau3(start);
+        if (map.isOnDamage(ply.getX(), ply.getY())) {
+            cout << "Damage inflicted on the boss!" << endl;
+            map.setSpace(ply.getX(), ply.getY());
+        }
+    }
 }
 
 void Jeu::switchMap()
