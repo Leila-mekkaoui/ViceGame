@@ -480,15 +480,12 @@ void Map::niveau3(time_t start) {
     int yrand;
 
 
-    
-
-
-
     if (damage_count >= 1) {
-        // Clear the boss and reset the map
         for (int x = 1; x < m_dimx-1; ++x) {
-            for (int y = 1; y < m_dimy-2; ++y) {
-                if (m_map[x][y] == WALL || m_map[x][y] == TRAP || m_map[x][y] == DAMAGE) m_map[x][y] = SPACE;
+            for (int y = 1; y < getDimY() - 2; ++y) {
+                if (isOnWall(x, y) || isOnTrap(x, y) || isOnDamage(x, y)) {
+                    setSpace(x, y);
+                }
             }
         }
         setDoor(29, 9);
@@ -497,8 +494,7 @@ void Map::niveau3(time_t start) {
         return;
     }
     
-    else {
-        
+    else { 
 
         do{
             xrand = rand() % (m_dimx - 2) + 1;
@@ -507,21 +503,20 @@ void Map::niveau3(time_t start) {
         setTrap(xrand, yrand);
 
     if (current_time % 5 == 0) {
-        // Generate a new damage zone
         srand(time(NULL));
-        int damage_x = rand() % (m_dimx - 3) + 2;
-        int damage_y = rand() % (m_dimy - 3) + 2;
+        int damage_x = rand() % (m_dimx - 5) + 2;
+        int damage_y = rand() % (m_dimy - 5) + 2;
 
         setDamage(damage_x, damage_y);
 
-        // Generate traps around the damage zone
+        // pose des trap dans la zone
         for (int dx = -1; dx <= 1; ++dx) {
             for (int dy = -1; dy <= 1; ++dy) {
-                if (dx == 0 && dy == 0) continue; // Skip the damage zone itself
+                if (dx == 0 && dy == 0) continue; // ms pas dans le squelette
                 int trap_x = damage_x + dx;
                 int trap_y = damage_y + dy;
                 if (trap_x >= 0 && trap_x < m_dimx && trap_y >= 0 && trap_y < m_dimy) {
-                    if (dx == 0 || dy == 0) setSpace(trap_x, trap_y); // Leave an exit
+                    if (dx == 0 || dy == 0) setSpace(trap_x, trap_y); // empeche de box le squelette
                     else setTrap(trap_x, trap_y);
                 }
             }
@@ -538,6 +533,7 @@ void Map::niveau3(time_t start) {
     }
 }
 }
+
 
 void Map::testRegressionMap(){
     cout << "---------- Début des tests de régression pour Map ----------" << endl;
