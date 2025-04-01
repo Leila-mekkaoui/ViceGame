@@ -70,7 +70,6 @@ SDLJeu::SDLJeu() : jeu()
 
     // IMAGES
 
-
     im_player.loadFromFile("assets/player.png", renderer);
     im_trap.loadFromFile("assets/TRAP.png", renderer);
     im_warning.loadFromFile("assets/WARNING.png", renderer);
@@ -167,25 +166,13 @@ void SDLJeu::sdlAff()
 
     // Afficher les vies du joueur
     int playerLives = jeu.getConstPly().getVies();
-    string livesText = "Vies : " + to_string(playerLives);
-    SDL_Color textColor = {255, 0, 0, 255};
-    SDL_Surface* textSurface = TTF_RenderText_Solid(font, livesText.c_str(), textColor);
-    if (textSurface != nullptr) {
-        SDL_Texture* textTexture = SDL_CreateTextureFromSurface(renderer, textSurface);
-        SDL_Rect textRect = {10, 10, textSurface->w, textSurface->h};
-        SDL_RenderCopy(renderer, textTexture, nullptr, &textRect);
-        SDL_FreeSurface(textSurface);
-        SDL_DestroyTexture(textTexture);
-    } else {
-        cout << "Erreur lors du rendu du texte des vies : " << TTF_GetError() << endl;
-    }
 
     // Afficher autant de coeurs que de vies
     SDLSprite im_core;
     im_core.loadFromFile("assets/CORE.png", renderer);
     for (int i = 0; i < playerLives; ++i) {
-        int coreX = 50 + i * (SPRITE_SIZE + 10); // Espacement entre les images
-        int coreY = 50;
+        int coreX = 5 + i * (SPRITE_SIZE + 10); // Espacement entre les images
+        int coreY = 10;
         im_core.draw(renderer, coreX, coreY, SPRITE_SIZE, SPRITE_SIZE);
     }
 }
