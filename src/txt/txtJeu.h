@@ -3,6 +3,6 @@
 
 #include "../core/Jeu.h"
 
-void txtBoucle(Jeu &jeu);
+void txtLoop(Jeu &game);
 
 #endif

@@ -4,8 +4,8 @@
 int main(int argc, char **argv)
 {
 	termClear();
-	Jeu jeu;
-	txtBoucle(jeu);
+	Jeu game;
+	txtLoop(game);
 	termClear();
 	return 0;
 }

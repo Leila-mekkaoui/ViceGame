@@ -8,37 +8,36 @@
 #include "winTxt.h"
 #include "../core/Jeu.h"
 
-void txtAff(WinTXT &win, const Jeu &jeu, const Map &map)
+void txtDisplay(WinTXT &window, const Jeu &game, const Map &map)
 {  
-    const Player &ply = jeu.getConstPly();
+    const Player &player = game.getConstPly();
 
-    win.clear();
+    window.clear();
 
-    //affiche la carte 
-
+    // Display the map
     for (int x = 0; x < map.getDimX(); ++x)
         for (int y = 0; y < map.getDimY(); ++y)
-            win.print(x, y, map.getXYasChar(x, y));
+            window.print(x, y, map.getXYasChar(x, y));
 
-    // affiche le joueur
-    win.print(ply.getX(), ply.getY(), 'P'); 
+    // Display the player
+    window.print(player.getX(), player.getY(), 'P'); 
 
-    win.draw();
+    window.draw();
 }
 
-void txtBoucle(Jeu &jeu)
+void txtLoop(Jeu &game)
 {
-    WinTXT win(jeu.getActive().getDimX(), jeu.getActive().getDimY()); // Utilise la première carte pour les dimensions
+    WinTXT window(game.getActive().getDimX(), game.getActive().getDimY()); // Use the first map for dimensions
 
-    int c;
+    int input;
 
     do
     {
-        // récupère la carte active
-        const Map &map = jeu.getActive();
+        // Get the active map
+        const Map &map = game.getActive();
         
-        // et on l'affiche
-        txtAff(win, jeu, map);
+        // Display it
+        txtDisplay(window, game, map);
 
 #ifdef _WIN32
         Sleep(100);
@@ -46,39 +45,31 @@ void txtBoucle(Jeu &jeu)
         usleep(100000);
 #endif
 
-        jeu.actionsAutomatiques();
+        game.automaticActions();
 
-        c = win.getCh();
+        input = window.getCh();
     
-        switch (c)
+        switch (input)
         {
         case 'q':
-            jeu.actionClavier('q');
+            game.keyboardAction('q');
             break;
         case 'd':
-            jeu.actionClavier('d');
+            game.keyboardAction('d');
             break;
         case 'z':
-            jeu.actionClavier('z');
+            game.keyboardAction('z');
             break;
         case 's':
-            jeu.actionClavier('s');
+            game.keyboardAction('s');
             break;
         case 'x':
-            jeu.actionClavier('x');  // arrête le jeu à x
+            game.keyboardAction('x');  // Stop the game with x
             break;
         case 'r':
-            jeu.actionClavier('r');
+            game.keyboardAction('r');
             break;
         }
 
-
-        // regarde si le joueur a pris une porte 
-        // if (jeu.getActive().isOnDoor(ply.getX(), ply.getY(), jeu.getActive()))
-        // {
-        //     jeu.getPly().teleportToOppositeDoor(jeu.getActive());  // tp aux bonnes coordonnées
-        //     jeu.switchMap();  // change la carte
-        // }
-
-    } while (jeu.getQuit() == false); 
+    } while (game.getQuit() == false); 
 }

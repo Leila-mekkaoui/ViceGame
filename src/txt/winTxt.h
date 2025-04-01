@@ -3,8 +3,8 @@
 
 class WinTXT {
 public:
-    WinTXT(int dx, int dy);
-    ~WinTXT() { if (win!=nullptr) delete []win; }
+    WinTXT(int width, int height);
+    ~WinTXT() { if (window != nullptr) delete []window; }
     void clear(char c = ' ');
     void print(int x, int y, char c);
     void print(int x, int y, char *c);
@@ -13,8 +13,8 @@ public:
     char getCh();
 
 private:
-    int dimx, dimy;
-    char* win;
+    int width, height;
+    char* window;
 };
 
 void termClear();

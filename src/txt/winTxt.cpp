@@ -75,27 +75,25 @@ void termInit() // configure la saisie : ne pas afficher les caracteres tapes
 #endif
 }
 
-WinTXT::WinTXT(int dx, int dy)
+WinTXT::WinTXT(int width, int height)
 {
-    dimx = dx;
-    dimy = dy;
-    win = new char[dimx * dimy];
+    this->width = width;
+    this->height = height;
+    window = new char[width * height];
     clear();
     termInit();
 }
 
-
 void WinTXT::clear(char c)
 {
-    for (int i = 0; i < dimx; ++i)
-        for (int j = 0; j < dimy; ++j)
+    for (int i = 0; i < width; ++i)
+        for (int j = 0; j < height; ++j)
             print(i, j, c);
 }
 
-
 void WinTXT::print(int x, int y, char c) {
-    if (x < 0 || y < 0 || x >= dimx || y >= dimy) return;
-    win[y * dimx + x] = c;
+    if (x < 0 || y < 0 || x >= width || y >= height) return;
+    window[y * width + x] = c;
 }
 
 void WinTXT::print(int x, int y, char *c)
@@ -111,15 +109,14 @@ void WinTXT::print(int x, int y, char *c)
 void WinTXT::draw(int x, int y)
 {
     termMove(0, 0);
-    for (int j = 0; j < dimy; ++j)
+    for (int j = 0; j < height; ++j)
     {
-        for (int i = 0; i < dimx; ++i)
-            printf("%c", win[j * dimx + i]);
+        for (int i = 0; i < width; ++i)
+            printf("%c", window[j * width + i]);
         printf("\n");
     }
-    termMove(0, dimy);
+    termMove(0, height);
 }
-
 
 #if not defined _WIN32
 int kbhit()
