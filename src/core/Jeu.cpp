@@ -3,7 +3,7 @@
 #include <ctime>
 using namespace std;
 
-Jeu::Jeu() : ply(), mapIndex(0) {
+Jeu::Jeu() : ply(), mapIndex(4) {
     for (int i = 1; i <= 7; ++i) { //stocker comme un tableau, 0 est map(1)
         maps.emplace_back(i);
     }
@@ -106,6 +106,8 @@ void Jeu::actionsAutomatiques()
         if (map.isOnDamage(ply.getX(), ply.getY())) {
             cout << "Damage inflicted on the boss!" << endl;
             map.setSpace(ply.getX(), ply.getY());
+            map.setcountdamage();
+            cout << "Damage count: " << map.getcountdamage() << endl;
         }
     }
 }

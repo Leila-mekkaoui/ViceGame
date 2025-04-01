@@ -106,8 +106,8 @@ char m_maps[10][20][31] = {
         "#                            #",
         "#                            #",
         "#                       #  # #",
-        "#........................##..#",
-        "#........................##..#",
+        "#                        ##  #",
+        "#                        ##  #",
         "#                       # #  #",
         "#                            #",
         "#                            #",
@@ -463,20 +463,32 @@ void Map::pattern4_niveau1(time_t start) {
     }
 }
 
+
+int Map::getcountdamage() const{
+    return damage_count;
+}
+void Map::setcountdamage() {
+    damage_count += 1;
+}
+
 //---------------------NIVEAU 3 (boss colere)-----------------------
 
 void Map::niveau3(time_t start) {
     time_t current_time = time(NULL) - start;
-    static int damage_count = 0;
-    static bool boss_defeated = false;
+    bool boss_defeated = false;
+    int xrand;
+    int yrand;
 
-    if (boss_defeated) return;
 
-    if (damage_count >= 5) {
+    
+
+
+
+    if (damage_count >= 1) {
         // Clear the boss and reset the map
-        for (int x = 0; x < m_dimx; ++x) {
-            for (int y = 0; y < m_dimy; ++y) {
-                if (m_map[x][y] == WALL) m_map[x][y] = SPACE;
+        for (int x = 1; x < m_dimx-1; ++x) {
+            for (int y = 1; y < m_dimy-2; ++y) {
+                if (m_map[x][y] == WALL || m_map[x][y] == TRAP || m_map[x][y] == DAMAGE) m_map[x][y] = SPACE;
             }
         }
         setDoor(29, 9);
@@ -484,12 +496,21 @@ void Map::niveau3(time_t start) {
         boss_defeated = true;
         return;
     }
+    
+    else {
+        
+
+        do{
+            xrand = rand() % (m_dimx - 2) + 1;
+            yrand = rand() % (m_dimy - 2) + 1;
+        } while (isOnWall(xrand, yrand) || isOnTrap(xrand, yrand) || isOnDamage(xrand, yrand) || isOnDoor(xrand, yrand) || isOnObjet(xrand, yrand));
+        setTrap(xrand, yrand);
 
     if (current_time % 5 == 0) {
         // Generate a new damage zone
         srand(time(NULL));
-        int damage_x = rand() % (m_dimx - 2) + 1;
-        int damage_y = rand() % (m_dimy - 2) + 1;
+        int damage_x = rand() % (m_dimx - 3) + 2;
+        int damage_y = rand() % (m_dimy - 3) + 2;
 
         setDamage(damage_x, damage_y);
 
@@ -515,6 +536,7 @@ void Map::niveau3(time_t start) {
             }
         }
     }
+}
 }
 
 void Map::testRegressionMap(){

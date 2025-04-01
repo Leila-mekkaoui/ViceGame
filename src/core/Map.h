@@ -37,6 +37,8 @@ private:
      */
     std::vector<std::vector<TypeCase>> m_map;
 
+    int damage_count = 0; // Compteur de dommages
+
 public:
 
     /**
@@ -44,6 +46,7 @@ public:
      */
     Map();
 
+    
     
 
     /**
@@ -102,6 +105,9 @@ public:
      * @return La hauteur de la carte.
      */
     int getDimY() const;
+
+    int getcountdamage() const;
+    void setcountdamage(); 
     
     void activer_piege(int x, int y);
 
