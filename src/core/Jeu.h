@@ -21,7 +21,7 @@ private:
     bool quit = false; // indique si le jeu est terminé ou non
     bool temp=false;
     time_t start;
-    int objetsRecuperes; // Compteur d'objets récupérés
+    int objetsRecuperes = 0; // Compteur d'objets récupérés
     time_t temps_apres_avoir_perdu_une_vie = time(NULL);
 public:
     /**

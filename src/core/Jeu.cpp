@@ -3,7 +3,7 @@
 #include <ctime>
 using namespace std;
 
-Jeu::Jeu() : ply(), mapIndex(2) {
+Jeu::Jeu() : ply(), mapIndex(3) {
     for (int i = 1; i <= 7; ++i) { //stocker comme un tableau, 0 est map(1)
         maps.emplace_back(i);
     }
@@ -63,15 +63,14 @@ void Jeu::actionsAutomatiques()
     }
 
     if (map.isOnDoor(ply.getX(), ply.getY())) {
-        if (mapIndex == 3 && objetsRecuperes < 3) { // Vérifie si on est sur la map 4 (index 3) et si les 3 objets n'ont pas été récupérés
-            cout << "Vous devez récupérer les 3 objets avant de passer à la carte suivante !" << endl;
-        } else {
-            ply.teleportToOppositeDoor(map);  // TP aux bonnes coordonnées
-            switchMap();  // Change la carte
-            start = current_time;
-        }
+        ply.teleportToOppositeDoor(map);  // TP aux bonnes coordonnées
+        switchMap();  // Change la carte
+        start = current_time;
     }
-    else if (map.isOnTrap(ply.getX(), ply.getY()) && (current_time - temps_apres_avoir_perdu_une_vie) > 2) { // Vérifie si le joueur est sur un piège
+
+
+
+    else if (map.isOnTrap(ply.getX(), ply.getY()) && (current_time - temps_apres_avoir_perdu_une_vie) > 1) { // Vérifie si le joueur est sur un piège
         ply.setVies(ply.getVies() - 1);
         temps_apres_avoir_perdu_une_vie = current_time;
     }
@@ -89,11 +88,17 @@ void Jeu::actionsAutomatiques()
     if (ply.isDeadPlayer()) {
         mapIndex = 5;
         ply.teleportToOppositeDoor(map);
+        ply.setIsDead(false);
     }
 
-    
+
     if (mapIndex == 2) {
         map.niveau1(start);
+    }
+    else if (mapIndex == 3){
+        if (objetsRecuperes == 3) {
+            map.setDoor(29,9);
+        }
     }
 }
 
