@@ -135,7 +135,7 @@ void SDLJeu::sdlAff()
 
     const Map &map = jeu.getActive();
     const Player &ply = jeu.getConstPly();
-    int dimx = map.getDimX() * TAILLE_SPRITE; //ici si on remet 31 dans map.h alors on doit faire -1
+    int dimx = (map.getDimX()-1) * TAILLE_SPRITE; //ici si on remet 31 dans map.h alors on doit faire -1
     int dimy = map.getDimY() * TAILLE_SPRITE;
 
     // Afficher l'image de fond en arrière-plan

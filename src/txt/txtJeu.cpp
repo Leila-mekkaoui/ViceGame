@@ -13,6 +13,9 @@ void txtDisplay(WinTXT &window, const Jeu &game, const Map &map)
     const Player &player = game.getConstPly();
 
     window.clear();
+    //Display la vie
+    // window.print(0, 0, "Vie : ");
+    // //window.print(6, 0, player.getVies());
 
     // Display the map
     for (int x = 0; x < map.getDimX(); ++x)
@@ -45,29 +48,29 @@ void txtLoop(Jeu &game)
         usleep(100000);
 #endif
 
-        game.automaticActions();
+        game.actionsAutomatiques();
 
         input = window.getCh();
     
         switch (input)
         {
         case 'q':
-            game.keyboardAction('q');
+            game.actionClavier('q');
             break;
         case 'd':
-            game.keyboardAction('d');
+            game.actionClavier('d');
             break;
         case 'z':
-            game.keyboardAction('z');
+            game.actionClavier('z');
             break;
         case 's':
-            game.keyboardAction('s');
+            game.actionClavier('s');
             break;
         case 'x':
-            game.keyboardAction('x');  // Stop the game with x
+            game.actionClavier('x');  // Stop the game with x
             break;
         case 'r':
-            game.keyboardAction('r');
+            game.actionClavier('r');
             break;
         }
 
