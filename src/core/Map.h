@@ -27,6 +27,7 @@ private:
         TRAP = 'X',
         TP ='?',
         OBJET = 'o',
+        DAMAGE = 'D',
     };
     int m_dimx = 31; //largeur de la carte
     int m_dimy = 20; // hauteur de la carte
@@ -65,6 +66,7 @@ public:
     void pattern2_niveau1(time_t start);
     void pattern3_niveau1(time_t start);
     void pattern4_niveau1(time_t start);
+    void niveau3(time_t start);
     /**
      * @brief Vérifie si la position spécifiée est valide pour le personnage.
      * @param x Coordonnée x de la position.
@@ -139,41 +141,66 @@ public:
      */
     bool isOnWarning(const int x, const int y) const;
 
+    /**
+     * @brief Vérifie si la position spécifiée est un dommage.
+     */
+    bool isOnDamage(const int x, const int y) const;
 
-/**
-     
-@brief Place un objet à la position spécifiée.*/
-void setObjet(const int x, const int y);
+
+    /**
+     * @brief Place un objet à la position spécifiée.
+     * @param x Coordonnée x de la position.
+     * @param y Coordonnée y de la position.
+     */
+    void setObjet(const int x, const int y);
 
     /**
      * @brief Place un attention à la position spécifiée.
+     * @param x Coordonnée x de la position.
+     * @param y Coordonnée y de la position.
      */
     void setWarning(const int x, const int y);
 
     /**
      * @brief Place un piège à la position spécifiée.
+     * @param x Coordonnée x de la position.
+     * @param y Coordonnée y de la position.
      */
     void setTrap(const int x, const int y);
 
     /**
      * @brief Place un mur à la position spécifiée.
+     * @param x Coordonnée x de la position.
+     * @param y Coordonnée y de la position.
      */
     void setWall(const int x, const int y);
 
     /**
      * @brief Place un espace vide à la position spécifiée.
+     * @param x Coordonnée x de la position.
+     * @param y Coordonnée y de la position.
      */
     void setSpace(const int x, const int y);
     
     /**
      * @brief Place une porte à la position spécifiée.
+     * @param x Coordonnée x de la position.
+     * @param y Coordonnée y de la position.
      */
     void setDoor(const int x, const int y);
 
     /**
      * @brief Place un point à la position spécifiée.
+     * @param x Coordonnée x de la position.
+     * @param y Coordonnée y de la position.
      */
     void setDot(const int x, const int y);
+
+    /**
+     * @brief Place un dommage à la position spécifiée.
+     */
+    void setDamage(const int x, const int y);
+
 
 
 
