@@ -86,6 +86,13 @@ SDLJeu::SDLJeu() : jeu()
     im_piece.loadFromFile("assets/miror.png", renderer);
     im_vin.loadFromFile("assets/piece.png", renderer);
     
+    im_boss.loadFromFile("assets/boss1.png", renderer);
+
+    // Initialize boss position and movement direction
+    bossX = 5; // Example initial position
+    bossY = 5;
+    bossDirX = 1; // Moving right initially
+    bossDirY = 0; // Not moving vertically
 
     // FONTS
     font = TTF_OpenFont("assets/DejaVuSansCondensed.ttf", 50);
@@ -124,6 +131,7 @@ SDLJeu::~SDLJeu() {
     im_miror.~SDLSprite();
     im_piece.~SDLSprite();
     im_vin.~SDLSprite();
+    im_boss.~SDLSprite();
 
     // Puis les autres ressources SDL
     if (font) {
@@ -237,6 +245,10 @@ void SDLJeu::sdlAff()
         im_core_d.draw(renderer, coreX, coreY, SPRITE_SIZE, SPRITE_SIZE);
     }
 
+    // Render the boss at its current position
+    SDL_Rect rectBoss = { bossX * SPRITE_SIZE, bossY * SPRITE_SIZE, SPRITE_SIZE, SPRITE_SIZE };
+    SDL_RenderCopy(renderer, im_boss.getTexture(), nullptr, &rectBoss);
+
     // int bossDamage = jeu.getActive().getMaxDamage() - jeu.getActive().getCurrentDamage();
 
     // // Afficher autant de symboles CORE.B que de dégâts restants
@@ -267,6 +279,17 @@ void SDLJeu::sdlLoop()
         if (nt - t > 500)
         {
             jeu.actionsAutomatiques();
+
+            // Update boss position
+            bossX += bossDirX;
+            bossY += bossDirY;
+
+            // Reverse direction if the boss hits the screen boundaries
+            if (bossX < 0 || bossX >= jeu.getActive().getDimX())
+                bossDirX = -bossDirX;
+            if (bossY < 0 || bossY >= jeu.getActive().getDimY())
+                bossDirY = -bossDirY;
+
             t = nt;
         }
 

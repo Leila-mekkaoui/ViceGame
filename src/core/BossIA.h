@@ -21,6 +21,8 @@ private:
     int m_x;
     int m_y;
     int m_dir;
+    int m_moveCounter; // Counter to control movement speed
+    static const int MOVE_DELAY = 3; // Delay between moves
 
 public:
     Boss();
