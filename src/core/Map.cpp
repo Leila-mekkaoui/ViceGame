@@ -118,6 +118,28 @@ char m_maps[10][20][31] = {
         "#                            #",
         "##############################"
     },
+    {   // Map 5
+        "##############################",
+        "#                            #",
+        "#                            #",
+        "#                            #",
+        "#                            #",
+        "#                            #",
+        "#                            #",
+        "#                            #",
+        "#                            #",
+        "#                            |",
+        "#                            |",
+        "#                            #",
+        "#                            #",
+        "#                            #",
+        "#                            #",
+        "#                            #",
+        "#                            #",
+        "#                            #",
+        "#                            #",
+        "##############################"
+    },
     {   // Map 10 - Game Over
         "##############################",
         "#                            #",
@@ -507,7 +529,7 @@ void Map::niveau3(time_t start) {
         int damage_x = rand() % (m_dimx - 5) + 2;
         int damage_y = rand() % (m_dimy - 5) + 2;
 
-        setDamage(damage_x, damage_y);
+        
 
         // pose des trap dans la zone
         for (int dx = -1; dx <= 1; ++dx) {
@@ -521,6 +543,7 @@ void Map::niveau3(time_t start) {
                 }
             }
         }
+        setDamage(damage_x, damage_y);
     }
 
     if (current_time % 5 == 3) {

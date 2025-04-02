@@ -108,6 +108,10 @@ void Jeu::actionsAutomatiques()
             map.setSpace(ply.getX(), ply.getY());
             map.setcountdamage();
             cout << "Damage count: " << map.getcountdamage() << endl;
+            if (map.getcountdamage() >= 1) {
+                switchMap();
+                
+            }
         }
     }
 }
