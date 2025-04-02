@@ -3,6 +3,7 @@
 
 #include "Map.h"
 #include "Player.h"
+#include "BossIA.h" // Remplacez BossIA par Boss
 #include <vector>
 #include <ctime>
 
@@ -23,6 +24,7 @@ private:
     time_t start;
     int objetsRecuperes = 0; // Compteur d'objets récupérés
     time_t temps_apres_avoir_perdu_une_vie = time(NULL);
+    Boss boss; // Instance de Boss pour le niveau 3
 public:
     /**
      * @brief Constructeur du Jeu
@@ -77,6 +79,12 @@ public:
      * @return Référence de Player
      */
     Player &getPly();
+    Boss &getBoss();
+    /**
+     * @brief Fonction pour accéder à une référence de Boss
+     * @return Référence de Boss
+     */
+    const Boss &getConstBoss() const;
     
     void reset();
 
@@ -91,6 +99,7 @@ public:
 };
 
 inline const Player &Jeu::getConstPly() const {return ply;}
+inline const Boss &Jeu::getConstBoss() const { return boss; } // Correction de la méthode inline
 
 #endif
 

@@ -2,6 +2,9 @@
 #include <time.h>
 #include <stdlib.h>
 #include <iostream>
+#include <vector>
+#include <cstdlib> // Pour rand() et srand()
+#include <ctime>   // Pour initialiser srand()
 
 #include "SDLJeu.h"
 
@@ -15,6 +18,9 @@ float temps()
 }
 
 // ============= CLASS SDLJEU =============== //
+
+// Ajoutez un vecteur pour stocker les sprites des objets
+std::vector<SDLSprite> im_objets;
 
 SDLJeu::SDLJeu() : jeu()
 {
@@ -76,6 +82,10 @@ SDLJeu::SDLJeu() : jeu()
     im_damage.loadFromFile("assets/DAMAGE.png", renderer);
     im_door.loadFromFile("assets/DOOR.png", renderer);
 
+    im_miror.loadFromFile("assets/vin.png", renderer);
+    im_piece.loadFromFile("assets/miror.png", renderer);
+    im_vin.loadFromFile("assets/piece.png", renderer);
+    
 
     // FONTS
     font = TTF_OpenFont("assets/DejaVuSansCondensed.ttf", 50);
@@ -111,6 +121,9 @@ SDLJeu::~SDLJeu() {
     im_background.~SDLSprite();
     im_damage.~SDLSprite();
     im_door.~SDLSprite();
+    im_miror.~SDLSprite();
+    im_piece.~SDLSprite();
+    im_vin.~SDLSprite();
 
     // Puis les autres ressources SDL
     if (font) {
@@ -151,16 +164,47 @@ void SDLJeu::sdlAff()
         
     SDL_RenderCopy(renderer, im_background.getTexture(), nullptr, &rectBackground);
 
-    for (int x = 0; x < map.getDimX(); ++x)
+    for (int x = 0; x < map.getDimX(); ++x){
         for (int y = 0; y < map.getDimY(); ++y)
             if (map.getXY(x, y) == 'X')
-                im_trap.draw(renderer, x * SPRITE_SIZE, y * SPRITE_SIZE, SPRITE_SIZE, SPRITE_SIZE);
+            im_trap.draw(renderer, x * SPRITE_SIZE, y * SPRITE_SIZE, SPRITE_SIZE, SPRITE_SIZE);
             else if (map.getXY(x, y) == '!')
-                im_warning.draw(renderer, x * SPRITE_SIZE, y * SPRITE_SIZE, SPRITE_SIZE, SPRITE_SIZE);
+            im_warning.draw(renderer, x * SPRITE_SIZE, y * SPRITE_SIZE, SPRITE_SIZE, SPRITE_SIZE);
             else if (map.getXY(x, y) == 'D')
-                im_damage.draw(renderer, x * SPRITE_SIZE, y * SPRITE_SIZE, SPRITE_SIZE, SPRITE_SIZE);
-            else if(map.getXY(x, y) == '|')
-                im_door.draw(renderer, x * SPRITE_SIZE, y * SPRITE_SIZE, SPRITE_SIZE, SPRITE_SIZE);
+            im_damage.draw(renderer, x * SPRITE_SIZE, y * SPRITE_SIZE, SPRITE_SIZE, SPRITE_SIZE);
+            else if (map.getXY(x, y) == '|')
+            im_door.draw(renderer, x * SPRITE_SIZE, y * SPRITE_SIZE, SPRITE_SIZE, SPRITE_SIZE);
+            else if (map.getXY(x, y) == 'o') {
+                std::pair<int, int> position = {x, y};
+            
+                if (objectTypes.find(position) == objectTypes.end()) {
+                    objectTypes[position] = (rand() % 3) + 1;
+                }
+            
+                int objectType = objectTypes[position];
+            
+                switch (objectType) {
+                    case 1:
+                        im_miror.draw(renderer, x * SPRITE_SIZE, y * SPRITE_SIZE, SPRITE_SIZE, SPRITE_SIZE);
+                        break;
+                    case 2:
+                        im_piece.draw(renderer, x * SPRITE_SIZE, y * SPRITE_SIZE, SPRITE_SIZE, SPRITE_SIZE);
+                        break;
+                    case 3:
+                        im_vin.draw(renderer, x * SPRITE_SIZE, y * SPRITE_SIZE, SPRITE_SIZE, SPRITE_SIZE);
+                        break;
+                }
+            
+                collectedObjects.insert(position);
+            }
+            
+            
+        }
+
+                
+
+
+                
 
     SDL_Rect rectPlayer = { ply.getX() * SPRITE_SIZE, ply.getY() * SPRITE_SIZE, SPRITE_SIZE, SPRITE_SIZE };
     SDL_RenderCopy(renderer, im_player.getTexture(), nullptr, &rectPlayer);

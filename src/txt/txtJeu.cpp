@@ -11,10 +11,11 @@
 void txtDisplay(WinTXT &window, const Jeu &game, const Map &map)
 {  
     const Player &player = game.getConstPly();
+    const Boss &boss = game.getConstBoss();
 
     window.clear();
     //Display la vie
-    window.print(0, 0, "Vie : ");
+    window.print(0, 0, (char*)"Vie : "); // Ajout d'un cast explicite pour corriger l'avertissement
     for (int i = 0; i < player.getVies(); ++i)
     {
         window.print(6 + i, 0, 'c');
@@ -27,6 +28,7 @@ void txtDisplay(WinTXT &window, const Jeu &game, const Map &map)
 
     // Display the player
     window.print(player.getX(), player.getY()+1, 'P'); 
+    window.print(boss.getX(), boss.getY() + 1, 'B'); // Correction de l'accès à boss
 
     window.draw();
 }

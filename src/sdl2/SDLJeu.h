@@ -6,8 +6,11 @@
 #include <SDL2/SDL_image.h>
 #include <SDL2/SDL_mixer.h>
 
-#include "../core/Jeu.h"
+#include <set>
+#include <map>
+#include <vector>
 
+#include "../core/Jeu.h"
 #include "SDLSprite.h"
 
 /**
@@ -21,8 +24,8 @@ private:
 
     SDL_Window *window;
     SDL_Renderer *renderer;
-
     TTF_Font *font;
+
     SDLSprite font_im;
     SDL_Color font_color;
 
@@ -35,6 +38,12 @@ private:
     SDLSprite im_warning;
     SDLSprite im_damage;
     SDLSprite im_door;
+    SDLSprite im_miror;
+    SDLSprite im_piece;
+    SDLSprite im_vin;
+
+    std::set<std::pair<int, int>> collectedObjects;
+    std::map<std::pair<int, int>, int> objectTypes;  
 
     bool souris;
     bool touche;
@@ -44,7 +53,7 @@ public:
     ~SDLJeu();
     void sdlLoop();
     void sdlAff();
-    void static testRegressionJeuSDL();
+    static void testRegressionJeuSDL(); 
 };
 
 #endif
