@@ -109,7 +109,9 @@ void Jeu::actionsAutomatiques()
             map.setcountdamage();
             cout << "Damage count: " << map.getcountdamage() << endl;
             if (map.getcountdamage() >= 1) {
+                cout<<"You have defeated the boss!"<<endl;
                 switchMap();
+                
                 
             }
         }
