@@ -226,7 +226,6 @@ void SDLJeu::sdlAff()
     int playerLives = jeu.getConstPly().getVies();
 
     // Afficher autant de coeurs que de vies
-    SDLSprite im_core;
     im_core.loadFromFile("assets/CORE.png", renderer);
     for (int i = 0; i < playerLives; ++i) {
         int coreX = 30 + i * (SPRITE_SIZE + 10); // Espacement entre les images
@@ -235,7 +234,6 @@ void SDLJeu::sdlAff()
     }
 
     // Afficher les coeurs perdus
-    SDLSprite im_core_d;
     im_core_d.loadFromFile("assets/CORE_D.png", renderer);
     for (int i = playerLives; i < 3 /*jeu.getConstPly().getMaxVies()*/; ++i) {
         int coreX = 30 + i * (SPRITE_SIZE + 10); // Espacement entre les images
@@ -250,16 +248,12 @@ void SDLJeu::sdlAff()
     SDL_Rect rectChevalier = { chevalier.getX()* SPRITE_SIZE, chevalier.getY() * SPRITE_SIZE, SPRITE_SIZE, SPRITE_SIZE };
     SDL_RenderCopy(renderer, im_boss.getTexture(), nullptr, &rectChevalier);
 
-    // int bossDamage = jeu.getActive().getMaxDamage() - jeu.getActive().getCurrentDamage();
+    int coreBoss = jeu.getConstBoss().getLife();
+    int allCoreBoss = jeu.getConstBoss().getMaxLife();
 
-    // // Afficher autant de symboles CORE.B que de dégâts restants
-    // SDLSprite im_core_b;
-    // im_core_b.loadFromFile("assets/CORE_B.png", renderer);
-    // for (int i = 0; i < bossDamage; ++i) {
-    //     int coreBX = 30 + i * (SPRITE_SIZE + 10); // Espacement entre les images
-    //     int coreBY = 600; // Position en bas de l'écran
-    //     im_core_b.draw(renderer, coreBX, coreBY, SPRITE_SIZE, SPRITE_SIZE);
-    // }
+    im_core_b.loadFromFile("assets/CORE.png", renderer);
+
+    //im_core_b.draw(renderer, 25, 25, SPRITE_SIZE, SPRITE_SIZE);
 }
 
 void SDLJeu::sdlMenu() // Ensure this matches the declaration in the header file
