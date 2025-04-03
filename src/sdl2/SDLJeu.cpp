@@ -261,25 +261,59 @@ void SDLJeu::sdlAff()
     // }
 }
 
+void SDLJeu::sdlMenu() // Ensure this matches the declaration in the header file
+{
+    bool inMenu = true;
+    SDL_Event events;
 
+    // Load the menu image
+    SDLSprite im_menu;
+    im_menu.loadFromFile("assets/menu.png", renderer);
 
+    while (inMenu)
+    {
+        // Render the menu image
+        SDL_SetRenderDrawColor(renderer, 0, 0, 0, 255);
+        SDL_RenderClear(renderer);
+        SDL_Rect rectMenu = {0, 0, 960, 640};
+        SDL_RenderCopy(renderer, im_menu.getTexture(), nullptr, &rectMenu);
+        SDL_RenderPresent(renderer);
+
+        // Handle events
+        while (SDL_PollEvent(&events))
+        {
+            if (events.type == SDL_QUIT)
+            {
+                jeu.setQuit(true);
+                inMenu = false;
+            }
+            else if (events.type == SDL_KEYDOWN)
+            {
+                if (events.key.keysym.sym == SDLK_RETURN) // Center button (Enter key)
+                {
+                    inMenu = false; // Exit the menu and start the game
+                }
+            }
+        }
+
+        SDL_Delay(16); // Limit to ~60 FPS
+    }
+}
 
 void SDLJeu::sdlLoop()
 {
     SDL_Event events;
-
     Uint32 t = SDL_GetTicks(), nt;
 
-    
-
-    
+    // Display the menu first
+    sdlMenu();
 
     // tant que ce n'est pas la fin ...
     while (!jeu.getQuit())
     {
 
         nt = SDL_GetTicks();
-    if (nt - t > 500)
+    if (nt - t > 100)
     {
         jeu.actionsAutomatiques();
         t = nt;
