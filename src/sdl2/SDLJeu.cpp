@@ -86,7 +86,7 @@ SDLJeu::SDLJeu() : jeu()
     im_piece.loadFromFile("assets/miror.png", renderer);
     im_vin.loadFromFile("assets/piece.png", renderer);
     im_chevalier.loadFromFile("assets/boss1.png", renderer);
-    im_squelette.loadFromFile("assets/boss1.png", renderer);
+    im_squelette.loadFromFile("assets/andrew.png", renderer);
 
     // FONTS
     font = TTF_OpenFont("assets/DejaVuSansCondensed.ttf", 50);
