@@ -42,6 +42,8 @@ private:
     SDLSprite im_piece;
     SDLSprite im_vin;
     SDLSprite im_boss;
+    SDLSprite im_chevalier;
+    SDLSprite im_squelette;
 
     SDLSprite im_core_b; 
     SDLSprite im_core; 

@@ -85,9 +85,8 @@ SDLJeu::SDLJeu() : jeu()
     im_miror.loadFromFile("assets/vin.png", renderer);
     im_piece.loadFromFile("assets/miror.png", renderer);
     im_vin.loadFromFile("assets/piece.png", renderer);
-    
-    im_boss.loadFromFile("assets/boss1.png", renderer);
-
+    im_chevalier.loadFromFile("assets/boss1.png", renderer);
+    im_squelette.loadFromFile("assets/boss1.png", renderer);
 
     // FONTS
     font = TTF_OpenFont("assets/DejaVuSansCondensed.ttf", 50);
@@ -127,6 +126,8 @@ SDLJeu::~SDLJeu() {
     im_piece.~SDLSprite();
     im_vin.~SDLSprite();
     im_boss.~SDLSprite();
+    im_chevalier.~SDLSprite();
+    im_squelette.~SDLSprite();
 
     // Puis les autres ressources SDL
     if (font) {
@@ -156,6 +157,7 @@ void SDLJeu::sdlAff()
     const Player &ply = jeu.getConstPly();
     const Boss &boss = jeu.getConstBoss();
     const Mob &chevalier = jeu.getConstChevalier();
+    const Mob &squelette = jeu.getConstSquelette();
 
     int dimx = (map.getDimX()-1) * SPRITE_SIZE; //ici si on remet 31 dans map.h alors on doit faire -1
     int dimy = map.getDimY() * SPRITE_SIZE;
@@ -235,7 +237,7 @@ void SDLJeu::sdlAff()
 
     // Afficher les coeurs perdus
     im_core_d.loadFromFile("assets/CORE_D.png", renderer);
-    for (int i = playerLives; i < 3 /*jeu.getConstPly().getMaxVies()*/; ++i) {
+    for (int i = playerLives; i < 3 /*jeu.getConstPly().getMaxVies()*/; ++i) {  
         int coreX = 30 + i * (SPRITE_SIZE + 10); // Espacement entre les images
         int coreY = dimy - SPRITE_SIZE - 10; // Position en bas de l'écran
         im_core_d.draw(renderer, coreX, coreY, SPRITE_SIZE, SPRITE_SIZE);
@@ -246,7 +248,10 @@ void SDLJeu::sdlAff()
 
 
     SDL_Rect rectChevalier = { chevalier.getX()* SPRITE_SIZE, chevalier.getY() * SPRITE_SIZE, SPRITE_SIZE, SPRITE_SIZE };
-    SDL_RenderCopy(renderer, im_boss.getTexture(), nullptr, &rectChevalier);
+    SDL_RenderCopy(renderer, im_chevalier.getTexture(), nullptr, &rectChevalier);
+
+    SDL_Rect rectSquelette = { squelette.getX()* SPRITE_SIZE, squelette.getY() * SPRITE_SIZE, SPRITE_SIZE, SPRITE_SIZE };
+    SDL_RenderCopy(renderer, im_squelette.getTexture(), nullptr, &rectSquelette);
 
     int coreBoss = jeu.getConstBoss().getLife();
     int allCoreBoss = jeu.getConstBoss().getMaxLife();

@@ -27,6 +27,7 @@ private:
     int objetsRecuperes = 0; // Compteur d'objets récupérés
     time_t temps_apres_avoir_perdu_une_vie = time(NULL);
     Mob chevalier = Mob(8,8); // Instance de Boss pour le niveau 3
+    Mob squelette = Mob(10,12); // Instance de Boss pour le niveau 3
     Boss boss;
 public:
     /**
@@ -88,12 +89,14 @@ public:
     Player &getPly();
     Boss &getBoss();
     Mob &getChevalier(); 
+    Mob &getSquelette(); 
     /**
      * @brief Fonction pour accéder à une référence de Boss
      * @return Référence de Boss
      */
     const Boss &getConstBoss() const;
-    const Mob &getConstChevalier() const; 
+    const Mob &getConstChevalier() const;
+    const Mob &getConstSquelette() const; 
     void reset();
 
     /**
@@ -109,6 +112,7 @@ public:
 inline const Player &Jeu::getConstPly() const {return ply;}
 inline const Boss &Jeu::getConstBoss() const { return boss; } // Correction de la méthode inline
 inline const Mob &Jeu::getConstChevalier() const { return chevalier; } // Correction de la méthode inline
+inline const Mob &Jeu::getConstSquelette() const { return squelette; } // Correction de la méthode inline
 
 #endif
 

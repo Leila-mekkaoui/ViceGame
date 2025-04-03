@@ -94,11 +94,16 @@ void Jeu::actionsAutomatiques()
     else if (mapIndex == 3) {
         // Utilisez l'instance de boss existante au lieu d'en créer une nouvelle
         chevalier.moveAuto(map); // Le boss poursuit le joueur
+        squelette.moveAuto(map); // Le boss poursuit le joueur
 
         // si le boss touche le joueur
-        if (chevalier.getX() == ply.getX() && chevalier.getY() == ply.getY()) {
-            cout << "Le boss vous a attrapé !" << endl;
-            ply.setIsDead(true);
+        bool estTouche = false;
+        estTouche = estTouche || (chevalier.getX() == ply.getX() && chevalier.getY() == ply.getY());
+        estTouche = estTouche || (squelette.getX() == ply.getX() && squelette.getY() == ply.getY());
+        if (estTouche && (current_time - temps_apres_avoir_perdu_une_vie) > 1) {
+            cout << "Vous avez été touché par le boss !" << endl;
+            ply.setVies(ply.getVies() - 1);
+            temps_apres_avoir_perdu_une_vie = current_time;
         }
 
         if (objetsRecuperes == 3) {
