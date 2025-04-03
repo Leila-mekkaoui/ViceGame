@@ -41,7 +41,11 @@ private:
     SDLSprite im_miror;
     SDLSprite im_piece;
     SDLSprite im_vin;
-    SDLSprite im_boss; // Sprite for the boss
+    SDLSprite im_boss;
+
+    SDLSprite im_core_b; 
+    SDLSprite im_core; 
+    SDLSprite im_core_d;
 
     std::set<std::pair<int, int>> collectedObjects;
     std::map<std::pair<int, int>, int> objectTypes;  
