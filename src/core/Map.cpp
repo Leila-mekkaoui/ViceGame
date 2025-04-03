@@ -267,12 +267,12 @@ bool Map::isOnSpace(const int x, const int y) const{
     return m_map[x][y] == SPACE;
 }
 
-bool Map::isOnDamage(const int x, const int y) const {
-    return m_map[x][y] == DAMAGE;
+bool Map::isOnSkelet(const int x, const int y) const {
+    return m_map[x][y] == SKELET;
 }
 
-void Map::setDamage(const int x, const int y) {
-    m_map[x][y] = DAMAGE;
+void Map::setSkelet(const int x, const int y) {
+    m_map[x][y] = SKELET;
 }
 
 //definition des cases
@@ -485,77 +485,79 @@ void Map::pattern4_niveau1(time_t start) {
     }
 }
 
-
-int Map::getcountdamage() const{
-    return damage_count;
-}
-void Map::setcountdamage() {
-    damage_count += 1;
-}
-
 //---------------------NIVEAU 3 (boss colere)-----------------------
 
-void Map::niveau3(time_t start) {
+void Map::setTrapNiveau3(time_t start) {
     time_t current_time = time(NULL) - start;
-    bool boss_defeated = false;
     int xrand;
     int yrand;
 
+    do { // place des traps aléatoirement
+        xrand = rand() % (m_dimx - 2) + 1;
+        yrand = rand() % (m_dimy - 2) + 1;
 
-    if (damage_count >= 1) {
+        // toutes les cases autour doivent etre des espaces
+        bool allSpaces = true;
+        for (int dx = -1; dx <= 1 && allSpaces; ++dx) {
+            for (int dy = -1; dy <= 1 && allSpaces; ++dy) {
+                if (dx == 0 && dy == 0) continue;
+                int nx = xrand + dx;
+                int ny = yrand + dy;
+                if (nx < 0 || nx >= m_dimx || ny < 0 || ny >= m_dimy || !isOnSpace(nx, ny)) {
+                    allSpaces = false;
+                }
+            }
+        }
+        if (allSpaces) {
+            setTrap(xrand, yrand);
+            break;
+        }
+    } while (true);
+
+    if (current_time % 5 == 0) { // toutes les 5 secondes
+        // prends les coordonnée pr un squelette aléatoirement
+        srand(time(NULL));
+        int skelet_x = rand() % (m_dimx - 5) + 2;
+        int skelet_y = rand() % (m_dimy - 5) + 2;
+
+        // pose le squelette dans la zone
+        for (int dx = -1; dx <= 1; ++dx) { //on prends la zone adjacente au piege
+            for (int dy = -1; dy <= 1; ++dy) { //ici aussi
+                if (dx == 0 && dy == 0) continue; // ms pas le centre
+                int trap_x = skelet_x + dx;
+                int trap_y = skelet_y + dy;
+        
+                if (dx == 0 || dy == 0) setSpace(trap_x, trap_y); // empeche de box le squelette
+                else setTrap(trap_x, trap_y);
+
+            }
+        }
+        setSkelet(skelet_x, skelet_y);
+    }
+
+    if (current_time % 5 == 3) { // toutes les 5 secondes (débute à 3s)
+        for (int x = 0; x < m_dimx; ++x) {
+            for (int y = 0; y < m_dimy; ++y) {
+                if (isOnSkelet(x, y) || isOnTrap(x, y)) setSpace(x, y);
+                //clear le piege ensuite
+            }
+        }
+    }
+}
+
+void Map::ClearBossNiveau3() {
+ //si le boss ets battu on clear la zone
         for (int x = 1; x < m_dimx-1; ++x) {
             for (int y = 1; y < getDimY() - 2; ++y) {
-                if (isOnWall(x, y) || isOnTrap(x, y) || isOnDamage(x, y)) {
+                if (!isOnSpace(x, y)) {
                     setSpace(x, y);
                 }
             }
         }
         setDoor(29, 9);
         setDoor(29, 10);
-        boss_defeated = true;
-        return;
-    }
-    
-    else { 
-
-        do{
-            xrand = rand() % (m_dimx - 2) + 1;
-            yrand = rand() % (m_dimy - 2) + 1;
-        } while (isOnWall(xrand, yrand) || isOnTrap(xrand, yrand) || isOnDamage(xrand, yrand) || isOnDoor(xrand, yrand) || isOnObjet(xrand, yrand));
-        setTrap(xrand, yrand);
-
-    if (current_time % 5 == 0) {
-        srand(time(NULL));
-        int damage_x = rand() % (m_dimx - 5) + 2;
-        int damage_y = rand() % (m_dimy - 5) + 2;
-
-        
-
-        // pose des trap dans la zone
-        for (int dx = -1; dx <= 1; ++dx) {
-            for (int dy = -1; dy <= 1; ++dy) {
-                if (dx == 0 && dy == 0) continue; // ms pas dans le squelette
-                int trap_x = damage_x + dx;
-                int trap_y = damage_y + dy;
-                if (trap_x >= 0 && trap_x < m_dimx && trap_y >= 0 && trap_y < m_dimy) {
-                    if (dx == 0 || dy == 0) setSpace(trap_x, trap_y); // empeche de box le squelette
-                    else setTrap(trap_x, trap_y);
-                }
-            }
-        }
-        setDamage(damage_x, damage_y);
-    }
-
-    if (current_time % 5 == 3) {
-        // Clear the damage zone and traps
-        for (int x = 0; x < m_dimx; ++x) {
-            for (int y = 0; y < m_dimy; ++y) {
-                if (isOnDamage(x, y) || isOnTrap(x, y)) setSpace(x, y);
-            }
-        }
-    }
 }
-}
+
 
 
 void Map::testRegressionMap(){

@@ -3,7 +3,7 @@
 
 #include "Map.h"
 #include "Player.h"
-#include "BossIA.h" // Remplacez BossIA par Boss
+#include "BossIA.h"
 #include <vector>
 #include <ctime>
 
@@ -32,7 +32,11 @@ public:
      */
     Jeu();
 
-    
+    void setLifeBoss(int l);
+    int getLifeBoss() const;
+    void setBossDefeated();
+    bool getBossDefeated() const;
+
 
     /**
      * @brief Permet de changer à la variable quit

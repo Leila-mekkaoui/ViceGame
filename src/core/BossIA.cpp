@@ -80,3 +80,65 @@ void Boss::moveAuto(const Map &map)
         m_dir = rand() % 4; // Change de direction aléatoirement
     }
 }
+
+void Boss::setLife(int l)
+{
+    life = l;
+}
+int Boss::getLife() const
+{
+    return life;
+}
+void Boss::setMaxLife(int l)
+{
+    maxLife = l;
+}
+int Boss::getMaxLife() const
+{
+    return maxLife;
+}
+bool Boss::isDefeated() const
+{
+    return defeated;
+}
+void Boss::setDefeated(bool d)
+{
+    defeated = d;
+}   
+void Boss::moveLeft(const Map &map)
+{
+    if (map.estPositionPersoValide(m_x - 1, m_y))
+    {
+        m_x--;
+    }
+}
+void Boss::moveRight(const Map &map)
+{
+    if (map.estPositionPersoValide(m_x + 1, m_y))
+    {
+        m_x++;
+    }
+}
+void Boss::moveUp(const Map &map)
+{
+    if (map.estPositionPersoValide(m_x, m_y - 1))
+    {
+        m_y--;
+    }
+}
+void Boss::moveDown(const Map &map)
+{
+    if (map.estPositionPersoValide(m_x, m_y + 1))
+    {
+        m_y++;
+    }
+}
+
+int Boss::getX() const
+{
+    return m_x;
+}
+int Boss::getY() const
+{
+    return m_y;
+}

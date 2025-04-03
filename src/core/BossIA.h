@@ -23,6 +23,9 @@ private:
     int m_dir;
     int m_moveCounter; // Counter to control movement speed
     static const int MOVE_DELAY = 3; // Delay between moves
+    int life;
+    int maxLife;
+    bool defeated;
 
 public:
     Boss();
@@ -36,36 +39,16 @@ public:
     int getY() const;
 
     void moveToPlayer(const Map &map, const Player &player); //< \brief bouge en direction du joueur
-    void moveAuto(const Map &map);                          //< \brief bouge automatiquement
+    void moveAuto(const Map &map);  
+    
+    void setLife(int l);
+    int getLife() const;
+    void setMaxLife(int l);
+    int getMaxLife() const;
+    bool isDefeated() const;
+    void setDefeated(bool d);
+
 };
-
-inline void Boss::moveLeft(const Map &map)
-{
-    if (map.estPositionPersoValide(m_x - 1, m_y)) // Correction de isPositionValid
-        m_x--;
-}
-
-inline void Boss::moveRight(const Map &map)
-{
-    if (map.estPositionPersoValide(m_x + 1, m_y)) // Correction de isPositionValid
-        m_x++;
-}
-
-inline void Boss::moveUp(const Map &map)
-{
-    if (map.estPositionPersoValide(m_x, m_y + 1)) // Remplacement de t par map
-        m_y++;
-}
-
-inline void Boss::moveDown(const Map &map)
-{
-    if (map.estPositionPersoValide(m_x, m_y - 1)) // Remplacement de t par map
-        m_y--;
-}
-
-inline int Boss::getX() const { return m_x; }
-
-inline int Boss::getY() const { return m_y; }
 
 #endif
 

@@ -4,7 +4,7 @@
 #include "BossIA.h"
 using namespace std;
 
-Jeu::Jeu() : ply(), mapIndex(3) {
+Jeu::Jeu() : ply(), mapIndex(4) {
     for (int i = 1; i <= 7; ++i) { //stocker comme un tableau, 0 est map(1)
         maps.emplace_back(i);
     }
@@ -93,13 +93,12 @@ void Jeu::actionsAutomatiques()
         map.niveau1(start);
     }
     else if (mapIndex == 3) {
-        // Utilisez l'instance de boss existante au lieu d'en créer une nouvelle
         boss.moveToPlayer(map,getConstPly()); // Le boss poursuit le joueur
 
-        // Vérifie si le boss touche le joueur
+        // si le boss touche le joueur
         if (boss.getX() == ply.getX() && boss.getY() == ply.getY()) {
             cout << "Le boss vous a attrapé !" << endl;
-            ply.setVies(0); // Le joueur est tué
+            ply.setIsDead(true);
         }
 
         if (objetsRecuperes == 3) {
@@ -107,17 +106,33 @@ void Jeu::actionsAutomatiques()
         }
     }
     else if (mapIndex == 4) {
-        map.niveau3(start);
-        if (map.isOnDamage(ply.getX(), ply.getY())) {
-            cout << "Damage inflicted on the boss!" << endl;
-            map.setSpace(ply.getX(), ply.getY());
-            map.setcountdamage();
-            cout << "Damage count: " << map.getcountdamage() << endl;
-            if (map.getcountdamage() >= 1) {
-                cout << "You have defeated the boss!" << endl;
-                switchMap();
-            }
+        niveau3(start);
+    }
+}
+
+void Jeu::niveau3(time_t start) {
+    setLifeBoss(1);
+    Map& activeMap = maps[mapIndex]; // Utilisation de la carte active
+
+    activeMap.setTrapNiveau3(start);
+
+    if (activeMap.isOnSkelet(ply.getX(), ply.getY())) {
+        cout << "dégats mis" << endl;
+        activeMap.setSpace(ply.getX(), ply.getY());
+
+        setLifeBoss(getLifeBoss() - 1);
+        cout << "Dégat restant : " << getLifeBoss() << endl;
+
+        if (getLifeBoss() <= 0) {
+            cout << "i'd win" << endl;
+            switchMap();
+            setBossDefeated();
         }
+    }
+
+    if (getBossDefeated() <= 0) {
+        cerr << "Nettoyage du boss niveau 3" << endl;
+        activeMap.ClearBossNiveau3();
     }
 }
 
@@ -128,6 +143,19 @@ void Jeu::switchMap()
     }
 }
 
+void Jeu::setLifeBoss(int l) {
+    boss.setLife(l);
+}
+int Jeu::getLifeBoss() const {
+    return boss.getLife();
+}
+void Jeu::setBossDefeated() {
+    boss.setDefeated(true);
+}
+
+bool Jeu::getBossDefeated() const {
+    return boss.isDefeated();
+}
 
 Player& Jeu::getPly() {
     return ply;

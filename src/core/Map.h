@@ -27,7 +27,7 @@ private:
         TRAP = 'X',
         TP ='?',
         OBJET = 'o',
-        DAMAGE = 'D',
+        SKELET = 'S',
     };
     int m_dimx = 31; //largeur de la carte
     int m_dimy = 20; // hauteur de la carte
@@ -36,8 +36,6 @@ private:
      * @brief Stockage interne de la carte sous forme de grille
      */
     std::vector<std::vector<TypeCase>> m_map;
-
-    int damage_count = 0; // Compteur de dommages
 
 public:
 
@@ -69,7 +67,8 @@ public:
     void pattern2_niveau1(time_t start);
     void pattern3_niveau1(time_t start);
     void pattern4_niveau1(time_t start);
-    void niveau3(time_t start);
+    void setTrapNiveau3(time_t start);
+    void ClearBossNiveau3();
     /**
      * @brief Vérifie si la position spécifiée est valide pour le personnage.
      * @param x Coordonnée x de la position.
@@ -105,9 +104,6 @@ public:
      * @return La hauteur de la carte.
      */
     int getDimY() const;
-
-    int getcountdamage() const;
-    void setcountdamage(); 
     
     void activer_piege(int x, int y);
 
@@ -119,8 +115,8 @@ public:
 
     /**
      
-@brief Vérifie si la position spécifiée contient un objet.*/
-  bool isOnObjet(const int x, const int y) const;
+    @brief Vérifie si la position spécifiée contient un objet.*/
+    bool isOnObjet(const int x, const int y) const;
 
     /**
      * @brief Vérifie si la position spécifiée est un piège.
@@ -150,7 +146,7 @@ public:
     /**
      * @brief Vérifie si la position spécifiée est un dommage.
      */
-    bool isOnDamage(const int x, const int y) const;
+    bool isOnSkelet(const int x, const int y) const;
 
 
     /**
@@ -205,7 +201,7 @@ public:
     /**
      * @brief Place un dommage à la position spécifiée.
      */
-    void setDamage(const int x, const int y);
+    void setSkelet(const int x, const int y);
 
 
 
