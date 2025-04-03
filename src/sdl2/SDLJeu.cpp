@@ -85,7 +85,7 @@ SDLJeu::SDLJeu() : jeu()
     im_miror.loadFromFile("assets/vin.png", renderer);
     im_piece.loadFromFile("assets/miror.png", renderer);
     im_vin.loadFromFile("assets/piece.png", renderer);
-    im_chevalier.loadFromFile("assets/boss1.png", renderer);
+    im_chevalier.loadFromFile("assets/prime.png", renderer);
     im_squelette.loadFromFile("assets/andrew.png", renderer);
 
     // FONTS
