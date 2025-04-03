@@ -79,7 +79,7 @@ SDLJeu::SDLJeu() : jeu()
     im_player.loadFromFile("assets/player.png", renderer);
     im_trap.loadFromFile("assets/TRAP.png", renderer);
     im_warning.loadFromFile("assets/WARNING.png", renderer);
-    im_damage.loadFromFile("assets/DAMAGE.png", renderer);
+    im_crane.loadFromFile("assets/CRANE.png", renderer);
     im_door.loadFromFile("assets/DOOR.png", renderer);
 
     im_miror.loadFromFile("assets/vin.png", renderer);
@@ -120,7 +120,7 @@ SDLJeu::~SDLJeu() {
     im_trap.~SDLSprite();
     im_warning.~SDLSprite();
     im_background.~SDLSprite();
-    im_damage.~SDLSprite();
+    im_crane.~SDLSprite();
     im_door.~SDLSprite();
     im_miror.~SDLSprite();
     im_piece.~SDLSprite();
@@ -178,8 +178,8 @@ void SDLJeu::sdlAff()
             im_trap.draw(renderer, x * SPRITE_SIZE, y * SPRITE_SIZE, SPRITE_SIZE, SPRITE_SIZE);
             else if (map.getXY(x, y) == '!')
             im_warning.draw(renderer, x * SPRITE_SIZE, y * SPRITE_SIZE, SPRITE_SIZE, SPRITE_SIZE);
-            else if (map.getXY(x, y) == 'D')
-            im_damage.draw(renderer, x * SPRITE_SIZE, y * SPRITE_SIZE, SPRITE_SIZE, SPRITE_SIZE);
+            else if (map.getXY(x, y) == 'S')
+            im_crane.draw(renderer, x * SPRITE_SIZE, y * SPRITE_SIZE, SPRITE_SIZE, SPRITE_SIZE);
             else if (map.getXY(x, y) == '|')
             im_door.draw(renderer, x * SPRITE_SIZE, y * SPRITE_SIZE, SPRITE_SIZE, SPRITE_SIZE);
             else if (map.getXY(x, y) == 'o') {
@@ -228,19 +228,19 @@ void SDLJeu::sdlAff()
     int playerLives = jeu.getConstPly().getVies();
 
     // Afficher autant de coeurs que de vies
-    im_core.loadFromFile("assets/CORE.png", renderer);
+    im_heartp.loadFromFile("assets/CORE.png", renderer);
     for (int i = 0; i < playerLives; ++i) {
         int coreX = 30 + i * (SPRITE_SIZE + 10); // Espacement entre les images
         int coreY = dimy - SPRITE_SIZE - 10; // Position en bas de l'écran
-        im_core.draw(renderer, coreX, coreY, SPRITE_SIZE, SPRITE_SIZE);
+        im_heartp.draw(renderer, coreX, coreY, SPRITE_SIZE, SPRITE_SIZE);
     }
 
     // Afficher les coeurs perdus
-    im_core_d.loadFromFile("assets/CORE_D.png", renderer);
-    for (int i = playerLives; i < 3 /*jeu.getConstPly().getMaxVies()*/; ++i) {  
+    im_heartd.loadFromFile("assets/CORE_D.png", renderer);
+    for (int i = playerLives; i < 3 /*jeu.getConstPly().getMaxVies()*/; ++i) {
         int coreX = 30 + i * (SPRITE_SIZE + 10); // Espacement entre les images
         int coreY = dimy - SPRITE_SIZE - 10; // Position en bas de l'écran
-        im_core_d.draw(renderer, coreX, coreY, SPRITE_SIZE, SPRITE_SIZE);
+        im_heartd.draw(renderer, coreX, coreY, SPRITE_SIZE, SPRITE_SIZE);
     }
 
     // Render the boss at its current position
@@ -256,9 +256,9 @@ void SDLJeu::sdlAff()
     int coreBoss = jeu.getConstBoss().getLife();
     int allCoreBoss = jeu.getConstBoss().getMaxLife();
 
-    im_core_b.loadFromFile("assets/CORE.png", renderer);
+    im_heartb.loadFromFile("assets/CORE.png", renderer);
 
-    //im_core_b.draw(renderer, 25, 25, SPRITE_SIZE, SPRITE_SIZE);
+    //im_heartb.draw(renderer, 25, 25, SPRITE_SIZE, SPRITE_SIZE);
 }
 
 void SDLJeu::sdlMenu() // Ensure this matches the declaration in the header file
