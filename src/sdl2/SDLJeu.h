@@ -43,8 +43,6 @@ private:
     SDLSprite im_vin;
     SDLSprite im_boss; // Sprite for the boss
 
-
-
     std::set<std::pair<int, int>> collectedObjects;
     std::map<std::pair<int, int>, int> objectTypes;  
 
@@ -56,6 +54,7 @@ public:
     ~SDLJeu();
     void sdlLoop();
     void sdlAff();
+    void sdlMenu(); // Ensure this declaration matches the definition
     static void testRegressionJeuSDL(); 
 };
 
