@@ -229,7 +229,7 @@ void SDLJeu::sdlAff()
     im_core.loadFromFile("assets/CORE.png", renderer);
     for (int i = 0; i < playerLives; ++i) {
         int coreX = 30 + i * (SPRITE_SIZE + 10); // Espacement entre les images
-        int coreY = 30;
+        int coreY = dimy - SPRITE_SIZE - 10; // Position en bas de l'écran
         im_core.draw(renderer, coreX, coreY, SPRITE_SIZE, SPRITE_SIZE);
     }
 
@@ -238,7 +238,7 @@ void SDLJeu::sdlAff()
     im_core_d.loadFromFile("assets/CORE_D.png", renderer);
     for (int i = playerLives; i < 3 /*jeu.getConstPly().getMaxVies()*/; ++i) {
         int coreX = 30 + i * (SPRITE_SIZE + 10); // Espacement entre les images
-        int coreY = 30;
+        int coreY = dimy - SPRITE_SIZE - 10; // Position en bas de l'écran
         im_core_d.draw(renderer, coreX, coreY, SPRITE_SIZE, SPRITE_SIZE);
     }
 
