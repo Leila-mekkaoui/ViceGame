@@ -1,10 +1,9 @@
 #include "Jeu.h"
 #include <iostream>
 #include <ctime>
-#include "BossIA.h"
 using namespace std;
 
-Jeu::Jeu() : ply(), mapIndex(4) {
+Jeu::Jeu() : ply(), mapIndex(3) {
     for (int i = 1; i <= 7; ++i) { //stocker comme un tableau, 0 est map(1)
         maps.emplace_back(i);
     }
@@ -94,10 +93,10 @@ void Jeu::actionsAutomatiques()
     }
     else if (mapIndex == 3) {
         // Utilisez l'instance de boss existante au lieu d'en créer une nouvelle
-        boss.moveAuto(map); // Le boss poursuit le joueur
+        chevalier.moveAuto(map); // Le boss poursuit le joueur
 
         // si le boss touche le joueur
-        if (boss.getX() == ply.getX() && boss.getY() == ply.getY()) {
+        if (chevalier.getX() == ply.getX() && chevalier.getY() == ply.getY()) {
             cout << "Le boss vous a attrapé !" << endl;
             ply.setIsDead(true);
         }

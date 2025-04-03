@@ -1,11 +1,20 @@
 #include "BossIA.h"
 #include <stdlib.h>
 
-Boss::Boss() : m_x(1), m_y(1), m_dir(0), m_moveCounter(0)
-{
-}
 
-void Boss::moveToPlayer(const Map &map, const Player &player)
+
+
+
+BossIA::BossIA() : m_x(1), m_y(1), m_dir(0), m_moveCounter(0){}
+
+BossIA::BossIA(int x, int y) : m_x(x), m_y(y), m_dir(0), m_moveCounter(0){}
+
+
+
+
+
+
+void BossIA::moveToPlayer(const Map &map, const Player &player)
 {
     if (m_moveCounter < MOVE_DELAY)
     {
@@ -54,7 +63,7 @@ void Boss::moveToPlayer(const Map &map, const Player &player)
     }
 }
 
-void Boss::moveAuto(const Map &map)
+void BossIA::moveAuto(const Map &map)
 {
     if (m_moveCounter < MOVE_DELAY)
     {
@@ -69,76 +78,66 @@ void Boss::moveAuto(const Map &map)
 
     xtmp = m_x + dx[m_dir];
     ytmp = m_y + dy[m_dir];
-
     if (map.estPositionPersoValide(xtmp, ytmp))
     {
         m_x = xtmp;
         m_y = ytmp;
     }
-    else
+    bool tempvalide = false;
+    tempvalide = tempvalide || map.estPositionPersoValide(m_x + dy[m_dir], m_y + dx[m_dir]);
+    tempvalide = tempvalide || map.estPositionPersoValide(m_x - dy[m_dir], m_y + dx[m_dir]);
+    tempvalide = tempvalide || map.estPositionPersoValide(m_x + dy[m_dir], m_y - dx[m_dir]);
+    tempvalide = tempvalide || map.estPositionPersoValide(m_x - dy[m_dir], m_y - dx[m_dir]);
+    tempvalide = tempvalide || !(map.estPositionPersoValide(m_x + dx[m_dir], m_y + dy[m_dir]));
+    if (tempvalide == true)
     {
-        m_dir = rand() % 4; // Change de direction aléatoirement
+        m_dir = rand() % 4;
     }
 }
 
-void Boss::setLife(int l)
+
+
+
+
+
+
+void BossIA::setLife(int L)
 {
-    life = l;
+    life = L;
 }
-int Boss::getLife() const
+int BossIA::getLife() const
 {
     return life;
 }
-void Boss::setMaxLife(int l)
+void BossIA::setMaxLife(int L)
 {
-    maxLife = l;
+    maxLife = L;
 }
-int Boss::getMaxLife() const
+int BossIA::getMaxLife() const
 {
     return maxLife;
 }
-bool Boss::isDefeated() const
+bool BossIA::isDefeated() const
 {
     return defeated;
 }
-void Boss::setDefeated(bool d)
+void BossIA::setDefeated(bool d)
 {
     defeated = d;
 }   
-void Boss::moveLeft(const Map &map)
-{
-    if (map.estPositionPersoValide(m_x - 1, m_y))
-    {
-        m_x--;
-    }
-}
-void Boss::moveRight(const Map &map)
-{
-    if (map.estPositionPersoValide(m_x + 1, m_y))
-    {
-        m_x++;
-    }
-}
-void Boss::moveUp(const Map &map)
-{
-    if (map.estPositionPersoValide(m_x, m_y - 1))
-    {
-        m_y--;
-    }
-}
-void Boss::moveDown(const Map &map)
-{
-    if (map.estPositionPersoValide(m_x, m_y + 1))
-    {
-        m_y++;
-    }
-}
 
-int Boss::getX() const
+
+
+
+
+
+
+
+int BossIA::getX() const
 {
     return m_x;
 }
-int Boss::getY() const
+int BossIA::getY() const
 {
     return m_y;
 }

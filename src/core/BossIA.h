@@ -14,7 +14,7 @@
 /**
 @brief Un Boss = sa position 2D
 */
-class Boss
+class BossIA
 {
 
 private:
@@ -28,7 +28,9 @@ private:
     bool defeated;
 
 public:
-    Boss();
+    BossIA();
+    BossIA(int x, int y); // Constructeur avec position initiale
+
 
     void moveLeft(const Map &map);
     void moveRight(const Map &map);
