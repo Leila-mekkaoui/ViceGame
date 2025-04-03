@@ -28,6 +28,7 @@ private:
     time_t temps_apres_avoir_perdu_une_vie = time(NULL);
     Mob chevalier = Mob(8,8); // Instance de Boss pour le niveau 3
     Boss boss;
+    bool bossCleaned = false; // Indique si le boss a déjà été nettoyé
 public:
     /**
      * @brief Constructeur du Jeu

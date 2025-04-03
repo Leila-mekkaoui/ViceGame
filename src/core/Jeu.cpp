@@ -3,7 +3,7 @@
 #include <ctime>
 using namespace std;
 
-Jeu::Jeu() : ply(), mapIndex(3) {
+Jeu::Jeu() : ply(), mapIndex(4) {
     for (int i = 1; i <= 7; ++i) { //stocker comme un tableau, 0 est map(1)
         maps.emplace_back(i);
     }
@@ -111,7 +111,7 @@ void Jeu::actionsAutomatiques()
 }
 
 void Jeu::niveau3(time_t start) {
-    setLifeBoss(1); //vie a un
+    setLifeBoss(1); // vie à un
     Map& activeMap = maps[mapIndex]; // Utilisation de la carte active
 
     activeMap.setTrapNiveau3(start);
@@ -130,9 +130,10 @@ void Jeu::niveau3(time_t start) {
         }
     }
 
-    if (getBossDefeated() <= 0) {
+    if (getBossDefeated() && !bossCleaned) { // Vérifie si le boss est défait et non nettoyé
         cerr << "Nettoyage du boss niveau 3" << endl;
         activeMap.ClearBossNiveau3();
+        bossCleaned = true; // Marque le nettoyage comme effectué
     }
 }
 

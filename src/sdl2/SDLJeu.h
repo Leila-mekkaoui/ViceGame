@@ -36,16 +36,16 @@ private:
     SDLSprite im_background;
     SDLSprite im_trap;
     SDLSprite im_warning;
-    SDLSprite im_damage;
+    SDLSprite im_crane;
     SDLSprite im_door;
     SDLSprite im_miror;
     SDLSprite im_piece;
     SDLSprite im_vin;
     SDLSprite im_boss;
 
-    SDLSprite im_core_b; 
-    SDLSprite im_core; 
-    SDLSprite im_core_d;
+    SDLSprite im_heartp; 
+    SDLSprite im_heartd; 
+    SDLSprite im_heartb;
 
     std::set<std::pair<int, int>> collectedObjects;
     std::map<std::pair<int, int>, int> objectTypes;  
