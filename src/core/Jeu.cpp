@@ -112,7 +112,7 @@ void Jeu::actionsAutomatiques()
 }
 
 void Jeu::niveau3(time_t start) {
-    setLifeBoss(1);
+    setLifeBoss(1); //vie a un
     Map& activeMap = maps[mapIndex]; // Utilisation de la carte active
 
     activeMap.setTrapNiveau3(start);
