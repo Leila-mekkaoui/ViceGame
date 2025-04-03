@@ -155,6 +155,7 @@ void SDLJeu::sdlAff()
     const Map &map = jeu.getActive();
     const Player &ply = jeu.getConstPly();
     const Boss &boss = jeu.getConstBoss();
+    const Mob &chevalier = jeu.getConstChevalier();
 
     int dimx = (map.getDimX()-1) * SPRITE_SIZE; //ici si on remet 31 dans map.h alors on doit faire -1
     int dimy = map.getDimY() * SPRITE_SIZE;
@@ -246,8 +247,8 @@ void SDLJeu::sdlAff()
 
 
 
-    SDL_Rect rectBoss = { boss.getX()* SPRITE_SIZE, boss.getY() * SPRITE_SIZE, SPRITE_SIZE, SPRITE_SIZE };
-    SDL_RenderCopy(renderer, im_boss.getTexture(), nullptr, &rectBoss);
+    SDL_Rect rectChevalier = { chevalier.getX()* SPRITE_SIZE, chevalier.getY() * SPRITE_SIZE, SPRITE_SIZE, SPRITE_SIZE };
+    SDL_RenderCopy(renderer, im_boss.getTexture(), nullptr, &rectChevalier);
 
     // int bossDamage = jeu.getActive().getMaxDamage() - jeu.getActive().getCurrentDamage();
 
@@ -313,7 +314,7 @@ void SDLJeu::sdlLoop()
     {
 
         nt = SDL_GetTicks();
-    if (nt - t > 100)
+    if (nt - t > 10)
     {
         jeu.actionsAutomatiques();
         t = nt;

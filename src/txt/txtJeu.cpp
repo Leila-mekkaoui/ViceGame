@@ -11,7 +11,7 @@
 void txtDisplay(WinTXT &window, const Jeu &game, const Map &map)
 {  
     const Player &player = game.getConstPly();
-    const Boss &boss = game.getConstBoss();
+    const Mob &chevalier = game.getConstChevalier();
 
     window.clear();
     //Display la vie
@@ -28,7 +28,7 @@ void txtDisplay(WinTXT &window, const Jeu &game, const Map &map)
 
     // Display the player
     window.print(player.getX(), player.getY()+1, 'P'); 
-    window.print(boss.getX(), boss.getY() + 1, 'B'); // Correction de l'accès à boss
+    window.print(chevalier.getX(), chevalier.getY() + 1, 'B'); // Correction de l'accès à boss
 
     window.draw();
 }
@@ -48,7 +48,7 @@ void txtLoop(Jeu &game)
         txtDisplay(window, game, map);
 
 #ifdef _WIN32
-        Sleep(100);
+        Sleep(10);
 #else
         usleep(100000);
 #endif
