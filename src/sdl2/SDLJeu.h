@@ -43,8 +43,7 @@ private:
     SDLSprite im_vin;
     SDLSprite im_boss; // Sprite for the boss
 
-    int bossX, bossY; // Position of the boss
-    int bossDirX, bossDirY; // Direction of the boss's movement
+
 
     std::set<std::pair<int, int>> collectedObjects;
     std::map<std::pair<int, int>, int> objectTypes;  

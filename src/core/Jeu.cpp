@@ -93,7 +93,8 @@ void Jeu::actionsAutomatiques()
         map.niveau1(start);
     }
     else if (mapIndex == 3) {
-        boss.moveToPlayer(map,getConstPly()); // Le boss poursuit le joueur
+        // Utilisez l'instance de boss existante au lieu d'en créer une nouvelle
+        boss.moveAuto(map); // Le boss poursuit le joueur
 
         // si le boss touche le joueur
         if (boss.getX() == ply.getX() && boss.getY() == ply.getY()) {

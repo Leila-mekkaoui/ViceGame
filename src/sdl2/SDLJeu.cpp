@@ -88,11 +88,6 @@ SDLJeu::SDLJeu() : jeu()
     
     im_boss.loadFromFile("assets/boss1.png", renderer);
 
-    // Initialize boss position and movement direction
-    bossX = 5; // Example initial position
-    bossY = 5;
-    bossDirX = 1; // Moving right initially
-    bossDirY = 0; // Not moving vertically
 
     // FONTS
     font = TTF_OpenFont("assets/DejaVuSansCondensed.ttf", 50);
@@ -159,6 +154,8 @@ void SDLJeu::sdlAff()
 
     const Map &map = jeu.getActive();
     const Player &ply = jeu.getConstPly();
+    const Boss &boss = jeu.getConstBoss();
+
     int dimx = (map.getDimX()-1) * SPRITE_SIZE; //ici si on remet 31 dans map.h alors on doit faire -1
     int dimy = map.getDimY() * SPRITE_SIZE;
 
@@ -246,7 +243,10 @@ void SDLJeu::sdlAff()
     }
 
     // Render the boss at its current position
-    SDL_Rect rectBoss = { bossX * SPRITE_SIZE, bossY * SPRITE_SIZE, SPRITE_SIZE, SPRITE_SIZE };
+
+
+
+    SDL_Rect rectBoss = { boss.getX()* SPRITE_SIZE, boss.getY() * SPRITE_SIZE, SPRITE_SIZE, SPRITE_SIZE };
     SDL_RenderCopy(renderer, im_boss.getTexture(), nullptr, &rectBoss);
 
     // int bossDamage = jeu.getActive().getMaxDamage() - jeu.getActive().getCurrentDamage();
@@ -269,6 +269,9 @@ void SDLJeu::sdlLoop()
     SDL_Event events;
 
     Uint32 t = SDL_GetTicks(), nt;
+
+    
+
     
 
     // tant que ce n'est pas la fin ...
@@ -276,22 +279,12 @@ void SDLJeu::sdlLoop()
     {
 
         nt = SDL_GetTicks();
-        if (nt - t > 500)
-        {
-            jeu.actionsAutomatiques();
-
-            // Update boss position
-            bossX += bossDirX;
-            bossY += bossDirY;
-
-            // Reverse direction if the boss hits the screen boundaries
-            if (bossX < 0 || bossX >= jeu.getActive().getDimX())
-                bossDirX = -bossDirX;
-            if (bossY < 0 || bossY >= jeu.getActive().getDimY())
-                bossDirY = -bossDirY;
-
-            t = nt;
-        }
+    if (nt - t > 500)
+    {
+        jeu.actionsAutomatiques();
+        t = nt;
+    }
+        
 
         // tant qu'il y a des évenements à traiter (cette boucle n'est pas bloquante)
         while (SDL_PollEvent(&events))
