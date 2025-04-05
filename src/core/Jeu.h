@@ -26,8 +26,8 @@ private:
     time_t start;
     int objetsRecuperes = 0; // Compteur d'objets récupérés
     time_t temps_apres_avoir_perdu_une_vie = time(NULL);
-    Mob chevalier = Mob(8,8); // Instance de Boss pour le niveau 3
-    Mob squelette = Mob(10,12); // Instance de Boss pour le niveau 3
+    Mob chevalier;
+    Mob squelette;
     Boss boss;
     bool bossCleared = false; // Indique si le boss a déjà été nettoyé
 public:

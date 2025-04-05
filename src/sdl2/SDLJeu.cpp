@@ -159,7 +159,7 @@ void SDLJeu::sdlAff()
 
     const Map &map = jeu.getActive();
     const Player &ply = jeu.getConstPly();
-    const Boss &boss = jeu.getConstBoss();
+    //const Boss &boss = jeu.getConstBoss();
     const Mob &chevalier = jeu.getConstChevalier();
     const Mob &squelette = jeu.getConstSquelette();
 

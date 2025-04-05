@@ -93,10 +93,17 @@ void Jeu::actionsAutomatiques()
         map.niveau1(start);
     }
     else if (mapIndex == 3) {
-        // Utilisez l'instance de boss existante au lieu d'en créer une nouvelle
-        chevalier.moveAuto(map); // Le boss poursuit le joueur
-        squelette.moveAuto(map); // Le boss poursuit le joueur
+        static bool sbireInit = false;
 
+        if (!enemiesInitialized) {
+            chevalier = Mob(8,8);
+            squelette = Mob(10,12);
+            sbireInit = true;
+        }
+
+        chevalier.moveAuto(map);
+        squelette.moveAuto(map);
+        
         // si le boss touche le joueur
         bool estTouche = false;
         estTouche = estTouche || (chevalier.getX() == ply.getX() && chevalier.getY() == ply.getY());
