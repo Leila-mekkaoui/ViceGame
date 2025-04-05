@@ -176,6 +176,8 @@ void SDLJeu::sdlAff()
         
     SDL_RenderCopy(renderer, im_background.getTexture(), nullptr, &rectBackground);
 
+    int currentObjectType = 1;
+
     for (int x = 0; x < map.getDimX(); ++x){
         for (int y = 0; y < map.getDimY(); ++y)
             if (map.getXY(x, y) == 'X')
@@ -190,7 +192,9 @@ void SDLJeu::sdlAff()
                 std::pair<int, int> position = {x, y};
             
                 if (objectTypes.find(position) == objectTypes.end()) {
-                    objectTypes[position] = (rand() % 3) + 1;
+                    objectTypes[position] = currentObjectType;
+                    currentObjectType++;
+                    if (currentObjectType > 3) currentObjectType = 1; // Reboucle sur les 3 types
                 }
             
                 int objectType = objectTypes[position];
@@ -198,27 +202,20 @@ void SDLJeu::sdlAff()
                 switch (objectType) {
                     case 1:
                         im_miror.draw(renderer, x * SPRITE_SIZE, y * SPRITE_SIZE, SPRITE_SIZE, SPRITE_SIZE);
-
                         break;
                     case 2:
                         im_piece.draw(renderer, x * SPRITE_SIZE, y * SPRITE_SIZE, SPRITE_SIZE, SPRITE_SIZE);
-
                         break;
                     case 3:
                         im_vin.draw(renderer, x * SPRITE_SIZE, y * SPRITE_SIZE, SPRITE_SIZE, SPRITE_SIZE);
-
                         break;
                 }
             
                 collectedObjects.insert(position);
             }
-            
+                        
             
         }
-
-                
-
-
                 
 
     SDL_Rect rectPlayer = { ply.getX() * SPRITE_SIZE, ply.getY() * SPRITE_SIZE, SPRITE_SIZE, SPRITE_SIZE };
