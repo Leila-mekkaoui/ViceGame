@@ -489,10 +489,12 @@ void Map::pattern4_niveau1(time_t start) {
 
 //---------------------NIVEAU 3 (boss colere)-----------------------
 
-void Map::setTrapNiveau3(time_t start) {
+void Map::setTrapNiveau3(time_t start, int) {
     time_t current_time = time(NULL) - start;
     int xrand;
     int yrand;
+
+    //static bool trapOn = false;
 
     do { // place des traps aléatoirement
         xrand = rand() % (m_dimx - 2) + 1;
@@ -546,6 +548,9 @@ void Map::setTrapNiveau3(time_t start) {
         }
     }
 }
+
+
+
 
 void Map::ClearBossNiveau3() {
  //si le boss ets battu on clear la zone

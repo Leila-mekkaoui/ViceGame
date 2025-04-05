@@ -88,9 +88,9 @@ SDLJeu::SDLJeu() : jeu()
     im_chevalier.loadFromFile("boss1.png", renderer);
     im_squelette.loadFromFile("andrew.png", renderer);
 
-    im_heartb.loadFromFile("CORE.png", renderer);
-    im_heartd.loadFromFile("CORE_D.png", renderer);
-    im_heartp.loadFromFile("CORE.png", renderer);
+    im_heartb.loadFromFile("heartb.png", renderer);
+    im_heartd.loadFromFile("heartd.png", renderer);
+    im_heartp.loadFromFile("heartp.png", renderer);
 
     // // FONTS
     // font = TTF_OpenFont("DejaVuSansCondensed.ttf", 50);
@@ -250,9 +250,7 @@ void SDLJeu::sdlAff()
         im_heartd.draw(renderer, coreX, coreY, SPRITE_SIZE, SPRITE_SIZE);
     }
 
-    // Render the boss at its current position
-
-
+    // Render le boss
 
     SDL_Rect rectChevalier = { chevalier.getX()* SPRITE_SIZE, chevalier.getY() * SPRITE_SIZE, SPRITE_SIZE, SPRITE_SIZE };
     SDL_RenderCopy(renderer, im_chevalier.getTexture(), nullptr, &rectChevalier);
@@ -260,8 +258,22 @@ void SDLJeu::sdlAff()
     SDL_Rect rectSquelette = { squelette.getX()* SPRITE_SIZE, squelette.getY() * SPRITE_SIZE, SPRITE_SIZE, SPRITE_SIZE };
     SDL_RenderCopy(renderer, im_squelette.getTexture(), nullptr, &rectSquelette);
 
+    // Afficher les coeurs du boss
+
     int coreBoss = jeu.getConstBoss().getLife();
     int allCoreBoss = jeu.getConstBoss().getMaxLife();
+
+    for (int i = 0; i < coreBoss; ++i) {
+        int coreX = 30 + i * (SPRITE_SIZE + 10); // Espacement entre les images
+        int coreY = 10; // Position en haut de l'écran
+        im_heartb.draw(renderer, coreX, coreY, SPRITE_SIZE, SPRITE_SIZE);
+    }
+    // Afficher les coeurs perdus du boss
+    for (int i = coreBoss; i < allCoreBoss; ++i) {
+        int coreX = 30 + i * (SPRITE_SIZE + 10); // Espacement entre les images
+        int coreY = 10; // Position en haut de l'écran
+        im_heartd.draw(renderer, coreX, coreY, SPRITE_SIZE, SPRITE_SIZE);
+    }
 
     
 

@@ -64,7 +64,7 @@ public:
     void pattern2_niveau1(time_t start);
     void pattern3_niveau1(time_t start);
     void pattern4_niveau1(time_t start);
-    void setTrapNiveau3(time_t start);
+    void setTrapNiveau3(time_t start, int nb_piege);
     void ClearBossNiveau3();
     /**
      * @brief Vérifie si la position spécifiée est valide pour le personnage.

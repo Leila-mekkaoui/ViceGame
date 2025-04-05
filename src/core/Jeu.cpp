@@ -117,10 +117,20 @@ void Jeu::actionsAutomatiques()
 }
 
 void Jeu::niveau3(time_t start) {
-    setLifeBoss(1); // vie à un
-    Map& activeMap = maps[mapIndex]; // Utilisation de la carte active
+    static bool bossInitialized = false; // sinn ça l'init plein 
+    //static bool trapOn = false; //ss le static il revient à false à chaque fois
 
-    activeMap.setTrapNiveau3(start);
+    if (!bossInitialized) {
+        setLifeBoss(3); // init la vie du boss une seule fois
+        bossInitialized = true;
+    }
+
+    Map& activeMap = maps[mapIndex];
+
+    //if (!trapOn){
+        activeMap.setTrapNiveau3(start, 5);
+      //  trapOn = true;
+    //}
 
     if (activeMap.isOnSkelet(ply.getX(), ply.getY())) {
         cout << "dégats mis" << endl;
@@ -136,10 +146,10 @@ void Jeu::niveau3(time_t start) {
         }
     }
 
-    if (getBossDefeated() && !bossCleared) { // Vérifie si le boss est défait et non nettoyé
+    if (getBossDefeated() && !bossCleared) {
         cerr << "Nettoyage du boss niveau 3" << endl;
         activeMap.ClearBossNiveau3();
-        bossCleared = true; //
+        bossCleared = true;
     }
 }
 
