@@ -53,8 +53,40 @@ SDLSprite &SDLSprite::operator=(const SDLSprite &im)
     return *this;
 }
 
-void SDLSprite::loadFromFile(const char *filename, SDL_Renderer *renderer)
+bool SDLSprite::searchFileInDirectory(const std::string &dirPath, const std::string &filename, std::string &fullPath)
 {
+    DIR *dir = opendir(dirPath.c_str());
+    if (!dir) {
+        return false;  // Impossible d'ouvrir le répertoire
+    }
+
+    struct dirent *entry;
+    while ((entry = readdir(dir)) != nullptr) {
+        if (entry->d_name[0] == '.') continue;  // Ignorer les fichiers cachés
+
+        std::string entryName = entry->d_name;
+        std::string entryPath = dirPath + "/" + entryName;
+
+        if (entry->d_type == DT_REG && entryName == filename) {
+            fullPath = entryPath;
+            closedir(dir);
+            return true;  // Fichier trouvé
+        }
+
+        if (entry->d_type == DT_DIR) {
+            if (searchFileInDirectory(entryPath, filename, fullPath)) {
+                closedir(dir);
+                return true;  // Trouvé dans un sous-dossier
+            }
+        }
+    }
+
+    closedir(dir);
+    return false;  // Fichier non trouvé
+}
+
+
+void SDLSprite::loadFromFile(const char *filename, SDL_Renderer *renderer) {
     if (m_surface) {
         SDL_FreeSurface(m_surface);
     }
@@ -62,25 +94,27 @@ void SDLSprite::loadFromFile(const char *filename, SDL_Renderer *renderer)
     if (m_texture) {
         SDL_DestroyTexture(m_texture);
     }
-    
-    m_surface = IMG_Load(filename);
-    if (m_surface == nullptr) {
-        std::string nfn = std::string("../") + filename;
-        m_surface = IMG_Load(nfn.c_str());
-        
-        if (m_surface == nullptr) {
-            nfn = std::string("../") + nfn;
-            m_surface = IMG_Load(nfn.c_str());
-        }
+
+    // Recherche dans le dossier "assets" et ses sous-dossiers
+    std::string foundPath;
+    bool found = searchFileInDirectory("assets", filename, foundPath);
+
+    if (!found) {
+        std::cerr << "Erreur lors du chargement de l'image : Fichier non trouvé : " << filename << std::endl;
+        exit(EXIT_FAILURE);
     }
 
+    // Charge l'image à partir du chemin trouvé
+    m_surface = IMG_Load(foundPath.c_str());
     if (m_surface == nullptr) {
+        std::cerr << "Erreur lors du chargement de l'image : " << IMG_GetError() << std::endl;
         exit(EXIT_FAILURE);
     }
 
     SDL_Surface *surfaceCorrectPixelFormat = SDL_ConvertSurfaceFormat(m_surface, SDL_PIXELFORMAT_ARGB8888, 0);
     if (surfaceCorrectPixelFormat == nullptr) {
         SDL_FreeSurface(m_surface);
+        std::cerr << "Erreur lors de la conversion du format de l'image : " << SDL_GetError() << std::endl;
         exit(EXIT_FAILURE);
     }
 
@@ -89,6 +123,7 @@ void SDLSprite::loadFromFile(const char *filename, SDL_Renderer *renderer)
 
     m_texture = SDL_CreateTextureFromSurface(renderer, surfaceCorrectPixelFormat);
     if (m_texture == nullptr) {
+        std::cerr << "Erreur lors de la création de la texture : " << SDL_GetError() << std::endl;
         exit(EXIT_FAILURE);
     }
 }

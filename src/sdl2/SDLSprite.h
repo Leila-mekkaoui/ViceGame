@@ -6,6 +6,11 @@
 #include <SDL2/SDL_image.h>
 #include <SDL2/SDL_mixer.h>
 
+#include <vector>
+#include <string>
+#include <dirent.h> 
+#include <sys/types.h>  
+
 //! \brief Pour gérer une image avec SDL2
 class SDLSprite
 {
@@ -14,6 +19,9 @@ private:
     SDL_Surface *m_surface;
     SDL_Texture *m_texture;
     bool m_hasChanged;
+
+    bool searchFileInDirectory(const std::string &dirPath, const std::string &filename, std::string &fullPath);
+
 
 public:
     SDLSprite();

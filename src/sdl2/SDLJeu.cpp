@@ -76,28 +76,32 @@ SDLJeu::SDLJeu() : jeu()
 
     // IMAGES
 
-    im_player.loadFromFile("assets/player.png", renderer);
-    im_trap.loadFromFile("assets/TRAP.png", renderer);
-    im_warning.loadFromFile("assets/WARNING.png", renderer);
-    im_crane.loadFromFile("assets/CRANE.png", renderer);
-    im_door.loadFromFile("assets/DOOR.png", renderer);
+    im_player.loadFromFile("player.png", renderer);
+    im_trap.loadFromFile("TRAP.png", renderer);
+    im_warning.loadFromFile("WARNING.png", renderer);
+    im_crane.loadFromFile("CRANE.png", renderer);
+    im_door.loadFromFile("DOOR.png", renderer);
 
-    im_miror.loadFromFile("assets/vin.png", renderer);
-    im_piece.loadFromFile("assets/miror.png", renderer);
-    im_vin.loadFromFile("assets/piece.png", renderer);
-    im_chevalier.loadFromFile("assets/boss1.png", renderer);
-    im_squelette.loadFromFile("assets/andrew.png", renderer);
+    im_miror.loadFromFile("vin.png", renderer);
+    im_piece.loadFromFile("miror.png", renderer);
+    im_vin.loadFromFile("piece.png", renderer);
+    im_chevalier.loadFromFile("boss1.png", renderer);
+    im_squelette.loadFromFile("andrew.png", renderer);
 
-    // FONTS
-    font = TTF_OpenFont("assets/DejaVuSansCondensed.ttf", 50);
-    if (font == nullptr)
-        font = TTF_OpenFont("../assets/DejaVuSansCondensed.ttf", 50);
-    if (font == nullptr)
-    {
-        cout << "Failed to load DejaVuSansCondensed.ttf! SDL_TTF Error: " << TTF_GetError() << endl;
-        SDL_Quit();
-        exit(1);
-    }
+    im_heartb.loadFromFile("CORE.png", renderer);
+    im_heartd.loadFromFile("CORE_D.png", renderer);
+    im_heartp.loadFromFile("CORE.png", renderer);
+
+    // // FONTS
+    // font = TTF_OpenFont("DejaVuSansCondensed.ttf", 50);
+    // if (font == nullptr)
+    //     font = TTF_OpenFont("../assets/DejaVuSansCondensed.ttf", 50);
+    // if (font == nullptr)
+    // {
+    //     cout << "Failed to load DejaVuSansCondensed.ttf! SDL_TTF Error: " << TTF_GetError() << endl;
+    //     SDL_Quit();
+    //     exit(1);
+    // }
 
     // // SONS
     // if (withSound)
@@ -166,7 +170,7 @@ void SDLJeu::sdlAff()
     SDL_Rect rectBackground = { 0, 0, dimx, dimy };
 
     int mapID = jeu.getActive().getIdentifiant();
-    string backgroundImagePathString = "assets/map" + to_string(mapID) + ".png";  
+    string backgroundImagePathString = "map" + to_string(mapID) + ".png";  
     const char* backgroundImagePath = backgroundImagePathString.c_str();
     im_background.loadFromFile(backgroundImagePath, renderer);
         
@@ -231,7 +235,7 @@ void SDLJeu::sdlAff()
     int playerLives = jeu.getConstPly().getVies();
 
     // Afficher autant de coeurs que de vies
-    im_heartp.loadFromFile("assets/CORE.png", renderer);
+    
     for (int i = 0; i < playerLives; ++i) {
         int coreX = 30 + i * (SPRITE_SIZE + 10); // Espacement entre les images
         int coreY = dimy - SPRITE_SIZE - 10; // Position en bas de l'écran
@@ -239,7 +243,7 @@ void SDLJeu::sdlAff()
     }
 
     // Afficher les coeurs perdus
-    im_heartd.loadFromFile("assets/CORE_D.png", renderer);
+    
     for (int i = playerLives; i < 3 /*jeu.getConstPly().getMaxVies()*/; ++i) {
         int coreX = 30 + i * (SPRITE_SIZE + 10); // Espacement entre les images
         int coreY = dimy - SPRITE_SIZE - 10; // Position en bas de l'écran
@@ -259,7 +263,7 @@ void SDLJeu::sdlAff()
     int coreBoss = jeu.getConstBoss().getLife();
     int allCoreBoss = jeu.getConstBoss().getMaxLife();
 
-    im_heartb.loadFromFile("assets/CORE.png", renderer);
+    
 
     //im_heartb.draw(renderer, 25, 25, SPRITE_SIZE, SPRITE_SIZE);
 }
@@ -271,7 +275,7 @@ void SDLJeu::sdlMenu() // Ensure this matches the declaration in the header file
 
     // Load the menu image
     SDLSprite im_menu;
-    im_menu.loadFromFile("assets/menu.png", renderer);
+    im_menu.loadFromFile("menu.png", renderer);
 
     while (inMenu)
     {
