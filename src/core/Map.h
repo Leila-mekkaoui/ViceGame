@@ -44,9 +44,6 @@ public:
      */
     Map();
 
-    
-    
-
     /**
      * @brief Constructeur de la carte avec un identifiant spécifique.
      * @param num L'identifiant de la carte.
@@ -210,6 +207,8 @@ public:
      * @brief Applique un motif de piège prédéfini sur la carte.
      */
     void trapPattern() ;
+
+    int static getNumberOfMaps();
 
     /**
      * @brief Test de régression pour valider le bon fonctionnement de la classe Map.

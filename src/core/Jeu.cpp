@@ -3,8 +3,9 @@
 #include <ctime>
 using namespace std;
 
-Jeu::Jeu() : ply(), mapIndex(3) {
-    for (int i = 1; i <= 7; ++i) { //stocker comme un tableau, 0 est map(1)
+Jeu::Jeu() : ply(), mapIndex(4) {
+    int numberOfMaps = Map::getNumberOfMaps();
+    for (int i = 1; i <= numberOfMaps; ++i) {
         maps.emplace_back(i);
     }
 }
@@ -129,16 +130,16 @@ void Jeu::niveau3(time_t start) {
         cout << "Dégat restant : " << getLifeBoss() << endl;
 
         if (getLifeBoss() <= 0) {
-            cout << "i'd win" << endl;
+            cout << "nah, i'd win" << endl;
             switchMap();
             setBossDefeated();
         }
     }
 
-    if (getBossDefeated() && !bossCleaned) { // Vérifie si le boss est défait et non nettoyé
+    if (getBossDefeated() && !bossCleared) { // Vérifie si le boss est défait et non nettoyé
         cerr << "Nettoyage du boss niveau 3" << endl;
         activeMap.ClearBossNiveau3();
-        bossCleaned = true; // Marque le nettoyage comme effectué
+        bossCleared = true; //
     }
 }
 

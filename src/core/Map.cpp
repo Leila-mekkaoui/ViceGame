@@ -305,7 +305,9 @@ void Map::setObjet(const int x, const int y){
     m_map[x][y] = OBJET;
 }
 
-
+int Map::getNumberOfMaps() {
+    return sizeof(m_maps) / sizeof(m_maps[0]);
+}
 
 //---------------------NIVEAU 1 (pieges)-----------------------
 
