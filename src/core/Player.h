@@ -10,7 +10,7 @@ class Player {
     private:
     int x, y; //coordonnées x et y du joueur
     bool isDead = false; // info si le joueur est mort
-    int vies = 3;
+    int lives = 3;
 
     public:
     /**
@@ -25,25 +25,25 @@ class Player {
      * @brief Déplace le joueur vers la gauche si possible.
      * @param m Référence constante à la carte actuelle.
      */
-    void gauche(const Map &m);
+    void left(const Map &m);
 
     /**
      * @brief Déplace le joueur vers la droite si possible.
      * @param m Référence constante à la carte actuelle.
      */
-    void droite(const Map &m);
+    void right(const Map &m);
 
     /**
      * @brief Déplace le joueur vers le haut si possible.
      * @param m Référence constante à la carte actuelle.
      */
-    void haut(const Map &m);
+    void up(const Map &m);
 
     /**
      * @brief Déplace le joueur vers le bas si possible.
      * @param m Référence constante à la carte actuelle.
      */
-    void bas(const Map &m);
+    void down(const Map &m);
 
 
 
@@ -69,14 +69,14 @@ class Player {
      * @brief Obtient le nombre de vies restantes du joueur.
      * @return Nombre de vies restantes.
      */
-    int getVies() const;
+    int getLives() const;
 
 
     /**
      * @brief Définit le nombre de vies du joueur.
      * @param v Le nombre de vies à définir.
      */
-    void setVies(int v);
+    void setLives(int v);
 
 
     /**

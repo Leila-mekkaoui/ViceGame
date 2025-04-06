@@ -6,27 +6,27 @@ using namespace std;
 
 Player::Player() { x=1; y=9;}
 
-void Player::gauche(const Map &m)
+void Player::left(const Map &m)
 {
-	if (m.estPositionPersoValide(x - 1, y))
+	if (m.isPlayerPositionValid(x - 1, y))
 		x--;
 }
 
-void Player::droite(const Map &m)
+void Player::right(const Map &m)
 {
-	if (m.estPositionPersoValide(x + 1, y))
+	if (m.isPlayerPositionValid(x + 1, y))
 		x++;
 }
 
-void Player::bas(const Map &m) //c'est un tableau, c'est pour ça que augmenter fais descendre et diminuer fais monter pour y
+void Player::down(const Map &m) //c'est un tableau, c'est pour ça que augmenter fais descendre et diminuer fais monter pour y
 {
-	if (m.estPositionPersoValide(x, y + 1))
+	if (m.isPlayerPositionValid(x, y + 1))
 		y++;
 }
 
-void Player::haut(const Map &m)
+void Player::up(const Map &m)
 {
-	if (m.estPositionPersoValide(x, y - 1))
+	if (m.isPlayerPositionValid(x, y - 1))
 		y--;
 }
 
@@ -51,12 +51,12 @@ bool Player::isDeadPlayer() const {
     return isDead;
 }
 
-int Player::getVies() const {
-    return vies;
+int Player::getLives() const {
+    return lives;
 }
 
-void Player::setVies(int v) {
-    vies = v;
+void Player::setLives(int v) {
+    lives = v;
 }
 
 void Player::setIsDead(bool d) {
@@ -74,22 +74,22 @@ void Player::testRegressionPlayer() {
     cout<<"Test du constructeur : OK"<<endl;
 
     cout<<"Test déplacement droite"<<endl;
-    p.droite(m);
+    p.right(m);
     assert(p.getX() == 2 && p.getY() == 9);
     cout<<"Test déplacement droite : OK"<<endl;
 
     cout<<"Test déplacement gauche"<<endl;
-    p.gauche(m);
+    p.left(m);
     assert(p.getX() == 1 && p.getY() == 9); // Impossible d'aller plus à gauche si déjà en bordure
     cout<<"Test déplacement gauche : OK"<<endl;
 
     cout<<"Test déplacement bas"<<endl;
-    p.bas(m);
+    p.down(m);
     assert(p.getX() == 1 && p.getY() == 10);
     cout<<"Test déplacement bas : OK"<<endl;
 
     cout<<"Test déplacement haut"<<endl;
-    p.haut(m);
+    p.up(m);
     assert(p.getX() == 1 && p.getY() == 9);
     cout<<"Test déplacement haut : OK"<<endl;
 

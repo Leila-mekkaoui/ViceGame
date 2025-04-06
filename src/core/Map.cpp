@@ -224,16 +224,13 @@ Map::Map(int num) {
     
 }
 
-void Map::activer_piege(int x, int y) {
-    setTrap(x, y);
-}
 
 int Map::getIdentifiant() const{
     return identifiant;
 }
 
 
-bool Map::estPositionPersoValide(const int x, const int y) const { // teste si les coordonnées en parametre sont valides
+bool Map::isPlayerPositionValid(const int x, const int y) const { // teste si les coordonnées en parametre sont valides
     return ((x >= 0) && (x < m_dimx) && (y >= 0) && (y < m_dimy) && (not isOnWall(x, y))); //retourne false si c'est un mur
 }
 
@@ -311,7 +308,7 @@ int Map::getNumberOfMaps() {
 
 //---------------------NIVEAU 1 (pieges)-----------------------
 
-void Map::niveau1(time_t start) {
+void Map::Level1(time_t start) {
     time_t current_time = time(NULL) - start;
     
     if (current_time == 20) {
@@ -319,31 +316,31 @@ void Map::niveau1(time_t start) {
         setDoor(29, 10);
     }
 
-    if (current_time % 9 == 0 && !pattern_est_selectionne_niveau1) {
+    if (current_time % 9 == 0 && !patternSelectedLvl1) {
         srand(time(NULL));
-        selection_pattern_niveau1 = rand()%4;
-        pattern_est_selectionne_niveau1 = true;
+        selectPatternLvl1 = rand()%4;
+        patternSelectedLvl1 = true;
     }
     else if (current_time % 9 == 2) {
-        pattern_est_selectionne_niveau1 = false;
+        patternSelectedLvl1 = false;
     }
 
-    switch (selection_pattern_niveau1) {
-        case 0: pattern1_niveau1(start); break;
-        case 1: pattern2_niveau1(start); break;
-        case 2: pattern3_niveau1(start); break;
-        case 3: pattern4_niveau1(start); break;
+    switch (selectPatternLvl1) {
+        case 0: Pattern1Lvl1(start); break;
+        case 1: Pattern2Lvl1(start); break;
+        case 2: Pattern3Lvl1(start); break;
+        case 3: Pattern4Lvl1(start); break;
     }
 }
 
-void Map::pattern1_niveau1(time_t start) {
+void Map::Pattern1Lvl1(time_t start) {
     time_t current_time = time(NULL) - start;
     int time_mod = current_time % 3;
     
     if (time_mod == 0) {
         for (int i = 1; i < m_dimx-2; i += 2) {
             for (int j = 8; j < m_dimy-8; j += 2) {
-                if (!inverse_niveau1) {
+                if (!reverseLvl1) {
                     setWarning(i, j);
                     setWarning(i+1, j+1);
                     setSpace(i, j+1);
@@ -357,10 +354,10 @@ void Map::pattern1_niveau1(time_t start) {
             }
         }
     }
-    else if (time_mod == 1 && !pieges_actives_niveau1) {
+    else if (time_mod == 1 && !trapOnLvl1) {
         for (int i = 1; i < m_dimx-2; i += 2) {
             for (int j = 8; j < m_dimy-8; j += 2) {
-                if (!inverse_niveau1) {
+                if (!reverseLvl1) {
                     setTrap(i, j);
                     setTrap(i+1, j+1);
                 } else {
@@ -369,22 +366,22 @@ void Map::pattern1_niveau1(time_t start) {
                 }
             }
         }
-        pieges_actives_niveau1 = true;
-        inverse_niveau1 = !inverse_niveau1;
+        trapOnLvl1 = true;
+        reverseLvl1 = !reverseLvl1;
     }
     else if (time_mod == 2) {
-        pieges_actives_niveau1 = false;
+        trapOnLvl1 = false;
     }
 }
 
-void Map::pattern2_niveau1(time_t start) {
+void Map::Pattern2Lvl1(time_t start) {
     time_t current_time = time(NULL) - start;
     int time_mod = current_time % 3;
     
     if (time_mod == 0) {
         for (int i = 1; i < m_dimx-2; i += 2) {
             for (int j = 8; j < m_dimy-8; ++j) {
-                if (!inverse_niveau1) {
+                if (!reverseLvl1) {
                     setWarning(i, j);
                     setSpace(i+1, j);
                 } else {
@@ -394,33 +391,33 @@ void Map::pattern2_niveau1(time_t start) {
             }
         }
     }
-    else if (time_mod == 1 && !pieges_actives_niveau1) {
+    else if (time_mod == 1 && !trapOnLvl1) {
         for (int i = 1; i < m_dimx-2; i += 2) {
             for (int j = 8; j < m_dimy-8; ++j) {
-                if (!inverse_niveau1) {
+                if (!reverseLvl1) {
                     setTrap(i, j);
                 } else {
                     setTrap(i+1, j);
                 }
             }
         }
-        pieges_actives_niveau1 = true;
-        inverse_niveau1 = !inverse_niveau1;
+        trapOnLvl1 = true;
+        reverseLvl1 = !reverseLvl1;
     }
     else if (time_mod == 2) {
-        pieges_actives_niveau1 = false;
+        trapOnLvl1 = false;
     }
 }
 
 
-void Map::pattern3_niveau1(time_t start) {
+void Map::Pattern3Lvl1(time_t start) {
     time_t current_time = time(NULL) - start;
     int time_mod = current_time % 3;
     
     if (time_mod == 0) {
         for (int i = 1; i < m_dimx-2; i ++) {
             for (int j = 8; j < m_dimy-8; j += 2) {
-                if (!inverse_niveau1) {
+                if (!reverseLvl1) {
                     setWarning(i, j);
                     setSpace(i, j+1);
                 } else {
@@ -430,33 +427,33 @@ void Map::pattern3_niveau1(time_t start) {
             }
         }
     }
-    else if (time_mod == 1 && !pieges_actives_niveau1) {
+    else if (time_mod == 1 && !trapOnLvl1) {
         for (int i = 1; i < m_dimx-2; i ++) {
             for (int j = 8; j < m_dimy-8; j+= 2) {
-                if (!inverse_niveau1) {
+                if (!reverseLvl1) {
                     setTrap(i, j);
                 } else {
                     setTrap(i, j+1);
                 }
             }
         }
-        pieges_actives_niveau1 = true;
-        inverse_niveau1 = !inverse_niveau1;
+        trapOnLvl1 = true;
+        reverseLvl1 = !reverseLvl1;
     }
     else if (time_mod == 2) {
-        pieges_actives_niveau1 = false;
+        trapOnLvl1 = false;
     }
 }
 
 
 
-void Map::pattern4_niveau1(time_t start) {
+void Map::Pattern4Lvl1(time_t start) {
     time_t current_time = time(NULL) - start;
     int time_mod = current_time % 3;
     
     if (time_mod == 0) {
         for (int i = 1; i < m_dimx-2; i ++) {
-            if (!inverse_niveau1) {
+            if (!reverseLvl1) {
                 setWarning(i, 8);
                 setWarning(i, 9);
                 setSpace(i, 10);
@@ -469,9 +466,9 @@ void Map::pattern4_niveau1(time_t start) {
             }
         }
     }
-    else if (time_mod == 1 && !pieges_actives_niveau1) {
+    else if (time_mod == 1 && !trapOnLvl1) {
         for (int i = 1; i < m_dimx-2; i ++) {
-                if (!inverse_niveau1) {
+                if (!reverseLvl1) {
                     setTrap(i, 9);
                     setTrap(i, 8);
                 } else {
@@ -479,17 +476,17 @@ void Map::pattern4_niveau1(time_t start) {
                     setTrap(i, 10);
                 }
         }
-        pieges_actives_niveau1 = true;
-        inverse_niveau1 = !inverse_niveau1;
+        trapOnLvl1 = true;
+        reverseLvl1 = !reverseLvl1;
     }
     else if (time_mod == 2) {
-        pieges_actives_niveau1 = false;
+        trapOnLvl1 = false;
     }
 }
 
 //---------------------NIVEAU 3 (boss colere)-----------------------
 
-void Map::setTrapNiveau3(time_t start, int) {
+void Map::setTrapLvl3(time_t start, int) {
     time_t current_time = time(NULL) - start;
     int xrand;
     int yrand;
@@ -584,9 +581,9 @@ void Map::testRegressionMap(){
     for (int x = 0; x < mapTest.getDimX(); ++x) {
         for (int y = 0; y < mapTest.getDimY(); ++y) {
             if (mapTest.isOnWall(x, y)) {
-                assert(!mapTest.estPositionPersoValide(x, y));
+                assert(!mapTest.isPlayerPositionValid(x, y));
             } else {
-                assert(mapTest.estPositionPersoValide(x, y));
+                assert(mapTest.isPlayerPositionValid(x, y));
             }
         }
     }
@@ -626,12 +623,7 @@ void Map::testRegressionMap(){
     mapTest.setDoor(7, 7);
     assert(mapTest.isOnDoor(7, 7));
     cout << "Test de modification des tuiles : OK" << endl;
-    
-    // Test d'activation de piège
-    cout << "Test d'activation de piège..." << endl;
-    mapTest.activer_piege(10, 10);
-    assert(mapTest.isOnTrap(10, 10));
-    cout << "Test d'activation de piège : OK" << endl;
+
     
     // Test de récupération de l'identifiant de la carte
     cout << "Test de récupération de l'identifiant..." << endl;

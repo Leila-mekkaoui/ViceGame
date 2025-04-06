@@ -1,5 +1,5 @@
 #include "winTxt.h"
-#include "txtJeu.h"
+#include "txtGame.h"
 
 int main(int argc, char **argv)
 {

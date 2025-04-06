@@ -1,42 +1,42 @@
-#include "Jeu.h"
+#include "Game.h"
 #include <iostream>
 #include <ctime>
 using namespace std;
 
-Jeu::Jeu() : ply(), mapIndex(3) {
+Game::Game() : ply(), mapIndex(3) {
     int numberOfMaps = Map::getNumberOfMaps();
     for (int i = 1; i <= numberOfMaps; ++i) {
         maps.emplace_back(i);
     }
 }
 
-void Jeu::setQuit(bool p){
+void Game::setQuit(bool p){
     quit = p;
 }
 
-bool Jeu::getQuit() const{
+bool Game::getQuit() const{
     return quit;
 }
 
-bool Jeu::actionClavier(const char touche)
+bool Game::keyboardAction(const char key)
 {
     Map& activeMap = maps[mapIndex];  // Récupérer la carte active
 
-    switch (touche) // zqsd pour se déplacer, x pour quitter
+    switch (key) // zqsd pour se déplacer, x pour quitter
     {
     case 'q':
-        ply.gauche(activeMap);
+        ply.left(activeMap);
         
         break;
     case 'd':
-        ply.droite(activeMap);
+        ply.right(activeMap);
         
         break;
     case 'z':
-        ply.haut(activeMap);
+        ply.up(activeMap);
         break;
     case 's':
-        ply.bas(activeMap);
+        ply.down(activeMap);
         break;
     case 'x':
         setQuit(true);
@@ -49,11 +49,11 @@ bool Jeu::actionClavier(const char touche)
     return true;
 }
 
-void Jeu::reset(){
-    *this = Jeu();
+void Game::reset(){
+    *this = Game();
 }
 
-void Jeu::actionsAutomatiques()
+void Game::automaticActions()
 {
     time_t current_time = time(NULL);
     Map& map = maps[mapIndex]; // Utilisation de la référence pour modifier directement la carte active
@@ -69,17 +69,17 @@ void Jeu::actionsAutomatiques()
         start = current_time;
     }
 
-    else if (map.isOnTrap(ply.getX(), ply.getY()) && (current_time - temps_apres_avoir_perdu_une_vie) > 1) { // Vérifie si le joueur est sur un piège
-        ply.setVies(ply.getVies() - 1);
-        temps_apres_avoir_perdu_une_vie = current_time;
+    else if (map.isOnTrap(ply.getX(), ply.getY()) && (current_time - time_between_life_lose) > 1) { // Vérifie si le joueur est sur un piège
+        ply.setLives(ply.getLives() - 1);
+        time_between_life_lose = current_time;
     }
     else if (map.isOnObjet(ply.getX(), ply.getY())) { // Vérifie si le joueur est sur un objet
         cout << "Objet récupéré !" << endl;
         map.setSpace(ply.getX(), ply.getY()); // Remplace l'objet par un espace vide
-        objetsRecuperes++; // Incrémente le compteur d'objets récupérés
+        itemsCollected++; // Incrémente le compteur d'objets récupérés
     }
 
-    if (ply.getVies() <= 0) {
+    if (ply.getLives() <= 0) {
         ply.setIsDead(true);
     }
 
@@ -90,40 +90,40 @@ void Jeu::actionsAutomatiques()
     }
 
     if (mapIndex == 2) {
-        map.niveau1(start);
+        map.Level1(start);
     }
     else if (mapIndex == 3) {
         static bool sbireInit = false;
 
-        if (!enemiesInitialized) {
-            chevalier = Mob(8,8);
-            squelette = Mob(10,12);
+        if (!sbireInit) {
+            knight = Mob(8,8);
+            skeleton = Mob(10,12);
             sbireInit = true;
         }
 
-        chevalier.moveAuto(map);
-        squelette.moveAuto(map);
+        knight.moveAuto(map);
+        skeleton.moveAuto(map);
         
         // si le boss touche le joueur
         bool estTouche = false;
-        estTouche = estTouche || (chevalier.getX() == ply.getX() && chevalier.getY() == ply.getY());
-        estTouche = estTouche || (squelette.getX() == ply.getX() && squelette.getY() == ply.getY());
-        if (estTouche && (current_time - temps_apres_avoir_perdu_une_vie) > 1) {
+        estTouche = estTouche || (knight.getX() == ply.getX() && knight.getY() == ply.getY());
+        estTouche = estTouche || (skeleton.getX() == ply.getX() && skeleton.getY() == ply.getY());
+        if (estTouche && (current_time - time_between_life_lose) > 1) {
             cout << "Vous avez été touché par le boss !" << endl;
-            ply.setVies(ply.getVies() - 1);
-            temps_apres_avoir_perdu_une_vie = current_time;
+            ply.setLives(ply.getLives() - 1);
+            time_between_life_lose = current_time;
         }
 
-        if (objetsRecuperes == 3) {
+        if (itemsCollected == 3) {
             map.setDoor(29, 9);
         }
     }
     else if (mapIndex == 4) {
-        niveau3(start);
+        Level3(start);
     }
 }
 
-void Jeu::niveau3(time_t start) {
+void Game::Level3(time_t start) {
     static bool bossInitialized = false; // sinn ça l'init plein 
     //static bool trapOn = false; //ss le static il revient à false à chaque fois
 
@@ -135,7 +135,7 @@ void Jeu::niveau3(time_t start) {
     Map& activeMap = maps[mapIndex];
 
     //if (!trapOn){
-        activeMap.setTrapNiveau3(start, 5);
+        activeMap.setTrapLvl3(start, 5);
       //  trapOn = true;
     //}
 
@@ -160,39 +160,39 @@ void Jeu::niveau3(time_t start) {
     }
 }
 
-void Jeu::switchMap()
+void Game::switchMap()
 {
     if (mapIndex < static_cast<int>(maps.size()) - 1) {  
         mapIndex++;
     }
 }
 
-void Jeu::setLifeBoss(int l) {
+void Game::setLifeBoss(int l) {
     boss.setLife(l);
 }
-int Jeu::getLifeBoss() const {
+int Game::getLifeBoss() const {
     return boss.getLife();
 }
-void Jeu::setBossDefeated() {
+void Game::setBossDefeated() {
     boss.setDefeated(true);
 }
 
-bool Jeu::getBossDefeated() const {
+bool Game::getBossDefeated() const {
     return boss.isDefeated();
 }
 
-Player& Jeu::getPly() {
+Player& Game::getPly() {
     return ply;
 }
 
-Map Jeu::getActive() const
+Map Game::getActive() const
 {
     return maps[mapIndex];
 }
 
-void Jeu::testRegressionJeu() {
+void Game::testRegressionJeu() {
     cout << "----------Début des tests de régression pour Jeu...-----------" << endl;
-    Jeu jeu;
+    Game jeu;
 
     cout<<"Test du constructeur"<<endl;
     assert(jeu.mapIndex == 0);
@@ -213,23 +213,23 @@ void Jeu::testRegressionJeu() {
     assert(jeu.mapIndex == 1);
     cout<<"Test de switchMap : OK"<<endl;
 
-    cout<<"Test de actionClavier"<<endl;
-    jeu.actionClavier('d');
+    cout<<"Test de keyboardAction"<<endl;
+    jeu.keyboardAction('d');
     assert(jeu.getPly().getX() == 2);
-    jeu.actionClavier('q');
+    jeu.keyboardAction('q');
     assert(jeu.getPly().getX() == 1);
-    jeu.actionClavier('z');
+    jeu.keyboardAction('z');
     assert(jeu.getPly().getY() == 8);
-    jeu.actionClavier('s');
+    jeu.keyboardAction('s');
     assert(jeu.getPly().getY() == 9 );
 
-    jeu.actionClavier('x');
+    jeu.keyboardAction('x');
     assert(jeu.getQuit() == true);
-    cout<<"Test de actionClavier : OK"<<endl;
+    cout<<"Test de keyboardAction : OK"<<endl;
 
-    cout<<"Test de actionsAutomatiques"<<endl;
-    jeu.actionsAutomatiques();
-    cout<<"Test de actionsAutomatiques : OK"<<endl;
+    cout<<"Test de automaticActions"<<endl;
+    jeu.automaticActions();
+    cout<<"Test de automaticActions : OK"<<endl;
 
 
     cout << "-------------Fin des tests de régression pour Jeu-------------" << endl;

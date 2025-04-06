@@ -53,18 +53,19 @@ public:
     int identifiant = 0;
     int getIdentifiant() const;
 
-    bool inverse_niveau1 = true;
-    bool pieges_actives_niveau1 = false;
-    int selection_pattern_niveau1 = 0;
-    bool pattern_est_selectionne_niveau1 = false;
+    bool reverseLvl1 = true;
+    bool trapOnLvl1 = false;
+    int selectPatternLvl1 = 0;
+    bool patternSelectedLvl1 = false;
 
-    void niveau1(time_t start);
+    void Level1(time_t start);
 
-    void pattern1_niveau1(time_t start);
-    void pattern2_niveau1(time_t start);
-    void pattern3_niveau1(time_t start);
-    void pattern4_niveau1(time_t start);
-    void setTrapNiveau3(time_t start, int nb_piege);
+    void Pattern1Lvl1(time_t start);
+    void Pattern2Lvl1(time_t start);
+    void Pattern3Lvl1(time_t start);
+    void Pattern4Lvl1(time_t start);
+
+    void setTrapLvl3(time_t start, int nb_piege);
     void ClearBossNiveau3();
     /**
      * @brief Vérifie si la position spécifiée est valide pour le personnage.
@@ -72,7 +73,7 @@ public:
      * @param y Coordonnée y de la position.
      * @return true si la position est valide, false sinon.
      */
-    bool estPositionPersoValide(const int x, const int y) const;
+    bool isPlayerPositionValid(const int x, const int y) const;
 
     /**
      * @brief Retourne l'élément de type TypeCase à la position (x, y).
@@ -101,9 +102,6 @@ public:
      * @return La hauteur de la carte.
      */
     int getDimY() const;
-    
-    void activer_piege(int x, int y);
-
 
      /**
      * @brief Vérifie si la position spécifiée est une porte.

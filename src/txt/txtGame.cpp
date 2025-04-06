@@ -6,12 +6,12 @@
 #endif
 
 #include "winTxt.h"
-#include "../core/Jeu.h"
+#include "../core/Game.h"
 
-void txtDisplay(WinTXT &window, const Jeu &game, const Map &map)
+void txtDisplay(WinTXT &window, const Game &game, const Map &map)
 {  
     const Player &player = game.getConstPly();
-    const Mob &chevalier = game.getConstChevalier();
+    const Mob &knight = game.getConstKnight();
 
     window.clear();
     //Display la vie
@@ -28,7 +28,7 @@ void txtDisplay(WinTXT &window, const Jeu &game, const Map &map)
 
     // Display the player
     window.print(player.getX(), player.getY()+1, 'P'); 
-    window.print(chevalier.getX(), chevalier.getY() + 1, 'B'); // Correction de l'accès à boss
+    window.print(knight.getX(), knight.getY() + 1, 'B'); // Correction de l'accès à boss
 
     window.draw();
 }
@@ -53,7 +53,7 @@ void txtLoop(Jeu &game)
         usleep(100000);
 #endif
 
-        game.actionsAutomatiques();
+        game.automaticActions();
 
         input = window.getCh();
     

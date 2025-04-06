@@ -1,8 +1,8 @@
-#include "SDLJeu.h"
+#include "SDLGame.h"
 
 int main(int argc, char **argv)
 {
-	SDLJeu sj;
+	SDLGame sj;
 	sj.sdlLoop();
 	return 0;
 }

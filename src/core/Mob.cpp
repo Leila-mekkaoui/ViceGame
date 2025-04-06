@@ -2,9 +2,6 @@
 #include <stdlib.h>
 
 
-
-
-
 Mob::Mob() : m_x(1), m_y(1), m_dir(0), m_moveCounter(0){}
 
 Mob::Mob(int x, int y) : m_x(x), m_y(y), m_dir(0), m_moveCounter(0){}
@@ -44,7 +41,7 @@ void Mob::moveToPlayer(const Map &map, const Player &player)
         dy = -1;
 
     // Try moving directly towards the player
-    if (map.estPositionPersoValide(m_x + dx, m_y + dy))
+    if (map.isPlayerPositionValid(m_x + dx, m_y + dy))
     {
         m_x += dx;
         m_y += dy;
@@ -52,19 +49,19 @@ void Mob::moveToPlayer(const Map &map, const Player &player)
     else
     {
         // Try alternative directions if blocked
-        if (dx != 0 && map.estPositionPersoValide(m_x + dx, m_y))
+        if (dx != 0 && map.isPlayerPositionValid(m_x + dx, m_y))
         {
             m_x += dx;
         }
-        else if (dy != 0 && map.estPositionPersoValide(m_x, m_y + dy))
+        else if (dy != 0 && map.isPlayerPositionValid(m_x, m_y + dy))
         {
             m_y += dy;
         }
-        else if (map.estPositionPersoValide(m_x - dx, m_y)) // Opposite X direction
+        else if (map.isPlayerPositionValid(m_x - dx, m_y)) // Opposite X direction
         {
             m_x -= dx;
         }
-        else if (map.estPositionPersoValide(m_x, m_y - dy)) // Opposite Y direction
+        else if (map.isPlayerPositionValid(m_x, m_y - dy)) // Opposite Y direction
         {
             m_y -= dy;
         }
@@ -86,17 +83,17 @@ void Mob::moveAuto(const Map &map)
 
     xtmp = m_x + dx[m_dir];
     ytmp = m_y + dy[m_dir];
-    if (map.estPositionPersoValide(xtmp, ytmp))
+    if (map.isPlayerPositionValid(xtmp, ytmp))
     {
         m_x = xtmp;
         m_y = ytmp;
     }
     bool tempvalide = false;
-    tempvalide = tempvalide || map.estPositionPersoValide(m_x + dy[m_dir], m_y + dx[m_dir]);
-    tempvalide = tempvalide || map.estPositionPersoValide(m_x - dy[m_dir], m_y + dx[m_dir]);
-    tempvalide = tempvalide || map.estPositionPersoValide(m_x + dy[m_dir], m_y - dx[m_dir]);
-    tempvalide = tempvalide || map.estPositionPersoValide(m_x - dy[m_dir], m_y - dx[m_dir]);
-    tempvalide = tempvalide || !(map.estPositionPersoValide(m_x + dx[m_dir], m_y + dy[m_dir]));
+    tempvalide = tempvalide || map.isPlayerPositionValid(m_x + dy[m_dir], m_y + dx[m_dir]);
+    tempvalide = tempvalide || map.isPlayerPositionValid(m_x - dy[m_dir], m_y + dx[m_dir]);
+    tempvalide = tempvalide || map.isPlayerPositionValid(m_x + dy[m_dir], m_y - dx[m_dir]);
+    tempvalide = tempvalide || map.isPlayerPositionValid(m_x - dy[m_dir], m_y - dx[m_dir]);
+    tempvalide = tempvalide || !(map.isPlayerPositionValid(m_x + dx[m_dir], m_y + dy[m_dir]));
     if (tempvalide == true)
     {
         m_dir = rand() % 4;

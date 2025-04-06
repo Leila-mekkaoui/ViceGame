@@ -1,20 +1,13 @@
 #include "Boss.h"
 #include <stdlib.h>
 
-
-
-
-
 Boss::Boss(){
     life = 0;
     maxLife = 0;
     defeated = false;
 }
 
-
 Boss::Boss(int L) : maxLife(L) {}
-
-
 
 void Boss::setLife(int L)
 {

@@ -14,7 +14,7 @@
  * @brief Classe qui gère le jeu avec le joueur et les cartes.
  */
 
-class Jeu
+class Game
 {
 private:
 
@@ -24,10 +24,10 @@ private:
     bool quit = false; // indique si le jeu est terminé ou non
     bool temp=false;
     time_t start;
-    int objetsRecuperes = 0; // Compteur d'objets récupérés
-    time_t temps_apres_avoir_perdu_une_vie = time(NULL);
-    Mob chevalier;
-    Mob squelette;
+    int itemsCollected = 0; // Compteur d'objets récupérés
+    time_t time_between_life_lose = time(NULL);
+    Mob knight;
+    Mob skeleton;
     Boss boss;
     bool bossCleared = false; // Indique si le boss a déjà été nettoyé
 public:
@@ -35,7 +35,7 @@ public:
      * @brief Constructeur du Jeu
      * Crée un jeu
      */
-    Jeu();
+    Game();
 
     void setLifeBoss(int l);
     int getLifeBoss() const;
@@ -57,14 +57,14 @@ public:
     /**
      * @brief Fonction qui vérifie toutes les actions automatisé du jeu
      */
-    void actionsAutomatiques();
+    void automaticActions();
 
     /**
      * @brief Associe les entrées clavier aux actions du jeu.
      * @param touche La touche pressée par le joueur.
      * @return true si l'action a été traitée, false sinon.
      */
-    bool actionClavier(const char touche);
+    bool keyboardAction(const char touche);
 
     /**
      * @brief Fonction pour accéder à une référence de joueur non modifié
@@ -89,15 +89,15 @@ public:
      */
     Player &getPly();
     Boss &getBoss();
-    Mob &getChevalier(); 
-    Mob &getSquelette(); 
+    Mob &getKnight(); 
+    Mob &getSkeleton(); 
     /**
      * @brief Fonction pour accéder à une référence de Boss
      * @return Référence de Boss
      */
     const Boss &getConstBoss() const;
-    const Mob &getConstChevalier() const;
-    const Mob &getConstSquelette() const; 
+    const Mob &getConstKnight() const;
+    const Mob &getConstSkeleton() const; 
     void reset();
 
     /**
@@ -105,15 +105,15 @@ public:
      */
     void static testRegressionJeu ();
 
-    void resetObjetsRecuperes(); // Réinitialise le compteur d'objets récupérés
+    void resetItemsCollected(); // Réinitialise le compteur d'objets récupérés
 
-    void niveau3(time_t start); // Méthode pour suivre le niveau du boss
+    void Level3(time_t start); // Méthode pour suivre le niveau du boss
 };
 
-inline const Player &Jeu::getConstPly() const {return ply;}
-inline const Boss &Jeu::getConstBoss() const { return boss; } // Correction de la méthode inline
-inline const Mob &Jeu::getConstChevalier() const { return chevalier; } // Correction de la méthode inline
-inline const Mob &Jeu::getConstSquelette() const { return squelette; } // Correction de la méthode inline
+inline const Player &Game::getConstPly() const {return ply;}
+inline const Boss &Game::getConstBoss() const { return boss; } // Correction de la méthode inline
+inline const Mob &Game::getConstKnight() const { return knight; } // Correction de la méthode inline
+inline const Mob &Game::getConstSkeleton() const { return skeleton; } // Correction de la méthode inline
 
 #endif
 

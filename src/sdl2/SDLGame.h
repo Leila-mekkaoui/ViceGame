@@ -10,17 +10,17 @@
 #include <map>
 #include <vector>
 
-#include "../core/Jeu.h"
+#include "../core/Game.h"
 #include "SDLSprite.h"
 
 /**
     La classe gerant le jeu avec un affichage SDL
 */
-class SDLJeu
+class SDLGame
 {
 
 private:
-    Jeu jeu;
+    Game jeu;
 
     SDL_Window *window;
     SDL_Renderer *renderer;
@@ -34,6 +34,7 @@ private:
 
     SDLSprite im_player;
     SDLSprite im_background;
+
     SDLSprite im_trap;
     SDLSprite im_warning;
     SDLSprite im_crane;
@@ -41,9 +42,11 @@ private:
     SDLSprite im_miror;
     SDLSprite im_piece;
     SDLSprite im_vin;
+
     SDLSprite im_boss;
-    SDLSprite im_chevalier;
-    SDLSprite im_squelette;
+    
+    SDLSprite im_knight;
+    SDLSprite im_skeleton;
 
     SDLSprite im_heartp; 
     SDLSprite im_heartd; 
@@ -52,14 +55,14 @@ private:
     std::set<std::pair<int, int>> collectedObjects;
     std::map<std::pair<int, int>, int> objectTypes;  
 
-    bool souris;
-    bool touche;
+    // bool mouse;
+    // bool key;
 
 public:
-    SDLJeu();
-    ~SDLJeu();
+    SDLGame();
+    ~SDLGame();
     void sdlLoop();
-    void sdlAff();
+    void sdlDisplay();
     void sdlMenu(); // Ensure this declaration matches the definition
     static void testRegressionJeuSDL(); 
 };

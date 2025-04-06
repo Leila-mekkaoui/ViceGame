@@ -6,7 +6,7 @@
 #include <cstdlib> // Pour rand() et srand()
 #include <ctime>   // Pour initialiser srand()
 
-#include "SDLJeu.h"
+#include "SDLGame.h"
 
 using namespace std;
 
@@ -22,7 +22,7 @@ float temps()
 // Ajoutez un vecteur pour stocker les sprites des objets
 std::vector<SDLSprite> im_objets;
 
-SDLJeu::SDLJeu() : jeu()
+SDLGame::SDLGame() : jeu()
 {
     // Initialisation de la SDL
     if (SDL_Init(SDL_INIT_VIDEO) < 0)
@@ -85,8 +85,8 @@ SDLJeu::SDLJeu() : jeu()
     im_miror.loadFromFile("vin.png", renderer);
     im_piece.loadFromFile("miror.png", renderer);
     im_vin.loadFromFile("piece.png", renderer);
-    im_chevalier.loadFromFile("boss1.png", renderer);
-    im_squelette.loadFromFile("andrew.png", renderer);
+    im_knight.loadFromFile("boss1.png", renderer);
+    im_skeleton.loadFromFile("andrew.png", renderer);
 
     im_heartb.loadFromFile("heartb.png", renderer);
     im_heartd.loadFromFile("heartd.png", renderer);
@@ -118,7 +118,7 @@ SDLJeu::SDLJeu() : jeu()
     // }
 }
 
-SDLJeu::~SDLJeu() {
+SDLGame::~SDLGame() {
     // Détruire les sprites en premier
     im_player.~SDLSprite();
     im_trap.~SDLSprite();
@@ -130,8 +130,8 @@ SDLJeu::~SDLJeu() {
     im_piece.~SDLSprite();
     im_vin.~SDLSprite();
     im_boss.~SDLSprite();
-    im_chevalier.~SDLSprite();
-    im_squelette.~SDLSprite();
+    im_knight.~SDLSprite();
+    im_skeleton.~SDLSprite();
 
     // Puis les autres ressources SDL
     if (font) {
@@ -152,7 +152,7 @@ SDLJeu::~SDLJeu() {
     SDL_Quit();
 }
 
-void SDLJeu::sdlAff()
+void SDLGame::sdlDisplay()
 {
     SDL_SetRenderDrawColor(renderer, 230, 240, 255, 255);
     SDL_RenderClear(renderer);
@@ -160,8 +160,8 @@ void SDLJeu::sdlAff()
     const Map &map = jeu.getActive();
     const Player &ply = jeu.getConstPly();
     //const Boss &boss = jeu.getConstBoss();
-    const Mob &chevalier = jeu.getConstChevalier();
-    const Mob &squelette = jeu.getConstSquelette();
+    const Mob &knight = jeu.getConstKnight();
+    const Mob &skeleton = jeu.getConstSkeleton();
 
     int dimx = (map.getDimX()-1) * SPRITE_SIZE; //ici si on remet 31 dans map.h alors on doit faire -1
     int dimy = map.getDimY() * SPRITE_SIZE;
@@ -229,7 +229,7 @@ void SDLJeu::sdlAff()
     SDL_RenderCopy(renderer, font_im.getTexture(), nullptr, &positionTitre);
 
     // Afficher les vies du joueur
-    int playerLives = jeu.getConstPly().getVies();
+    int playerLives = jeu.getConstPly().getLives();
 
     // Afficher autant de coeurs que de vies
     
@@ -249,11 +249,11 @@ void SDLJeu::sdlAff()
 
     // Render le boss
 
-    SDL_Rect rectChevalier = { chevalier.getX()* SPRITE_SIZE, chevalier.getY() * SPRITE_SIZE, SPRITE_SIZE, SPRITE_SIZE };
-    SDL_RenderCopy(renderer, im_chevalier.getTexture(), nullptr, &rectChevalier);
+    SDL_Rect rectknight = { knight.getX()* SPRITE_SIZE, knight.getY() * SPRITE_SIZE, SPRITE_SIZE, SPRITE_SIZE };
+    SDL_RenderCopy(renderer, im_knight.getTexture(), nullptr, &rectknight);
 
-    SDL_Rect rectSquelette = { squelette.getX()* SPRITE_SIZE, squelette.getY() * SPRITE_SIZE, SPRITE_SIZE, SPRITE_SIZE };
-    SDL_RenderCopy(renderer, im_squelette.getTexture(), nullptr, &rectSquelette);
+    SDL_Rect rectSkeleton = { skeleton.getX()* SPRITE_SIZE, skeleton.getY() * SPRITE_SIZE, SPRITE_SIZE, SPRITE_SIZE };
+    SDL_RenderCopy(renderer, im_skeleton.getTexture(), nullptr, &rectSkeleton);
 
     // Afficher les coeurs du boss
 
@@ -277,7 +277,7 @@ void SDLJeu::sdlAff()
     //im_heartb.draw(renderer, 25, 25, SPRITE_SIZE, SPRITE_SIZE);
 }
 
-void SDLJeu::sdlMenu() // Ensure this matches the declaration in the header file
+void SDLGame::sdlMenu() // Ensure this matches the declaration in the header file
 {
     bool inMenu = true;
     SDL_Event events;
@@ -316,7 +316,7 @@ void SDLJeu::sdlMenu() // Ensure this matches the declaration in the header file
     }
 }
 
-void SDLJeu::sdlLoop()
+void SDLGame::sdlLoop()
 {
     SDL_Event events;
     Uint32 t = SDL_GetTicks(), nt;
@@ -331,7 +331,7 @@ void SDLJeu::sdlLoop()
         nt = SDL_GetTicks();
     if (nt - t > 10)
     {
-        jeu.actionsAutomatiques();
+        jeu.automaticActions();
         t = nt;
     }
         
@@ -346,25 +346,25 @@ void SDLJeu::sdlLoop()
                 switch (events.key.keysym.sym)
                 {
                 case SDLK_z:
-                    jeu.actionClavier('z'); // Déplacement vers le haut
+                    jeu.keyboardAction('z'); // Déplacement vers le haut
                     break;
                 case SDLK_s:
-                    jeu.actionClavier('s'); // Déplacement vers le bas
+                    jeu.keyboardAction('s'); // Déplacement vers le bas
                     break;
                 case SDLK_q:
-                    jeu.actionClavier('q'); // Déplacement vers la gauche
+                    jeu.keyboardAction('q'); // Déplacement vers la gauche
                     break;
                 case SDLK_d:
-                    jeu.actionClavier('d'); // Déplacement vers la droite
+                    jeu.keyboardAction('d'); // Déplacement vers la droite
                     break;
                 case SDLK_r:
-                    jeu.actionClavier('r'); // Action associée à "r"
+                    jeu.keyboardAction('r'); // Action associée à "r"
                     break;
                 case SDLK_x:
-                    jeu.actionClavier('x'); // Action pour quitter avec "x"
+                    jeu.keyboardAction('x'); // Action pour quitter avec "x"
                     break;
                 case SDL_SCANCODE_ESCAPE: // Si Q est pressé pour quitter
-                    jeu.actionClavier('x');
+                    jeu.keyboardAction('x');
                     break;
                 default:
                     break;
@@ -373,7 +373,7 @@ void SDLJeu::sdlLoop()
         }
 
         // on affiche le jeu sur le buffer caché
-        sdlAff();
+        sdlDisplay();
 
         // on permute les deux buffers (cette fonction ne doit se faire qu'une seule fois dans la boucle)
         SDL_RenderPresent(renderer);
@@ -383,17 +383,17 @@ void SDLJeu::sdlLoop()
     }
 }
 
-void SDLJeu::testRegressionJeuSDL() {
+void SDLGame::testRegressionJeuSDL() {
     cout << "---------- Début des tests de régression pour jeu sdllll ----------" << endl;
     cout << "Création de l'objet SDLJeu..." << endl;
-    SDLJeu testJeu;
+    SDLGame testJeu;
     cout << "Vérification de la fenêtre..." << endl;
     assert(testJeu.window);
     cout << "Vérification du renderer..." << endl;
     assert(testJeu.renderer);
 
     cout << "Affichage du jeu..." << endl;
-    testJeu.sdlAff();
+    testJeu.sdlDisplay();
     
     cout << "Création d'un événement SDL_QUIT..." << endl;
     SDL_Event event;
