@@ -24,9 +24,9 @@ void Mob::moveToPlayer(const Map &map, const Player &player)
     if (m_moveCounter < MOVE_DELAY)
     {
         m_moveCounter++;
-        return; // Skip movement until delay is reached
+        return; 
     }
-    m_moveCounter = 0; // Reset counter after moving
+    m_moveCounter = 0;
 
     int dx = player.getX() - m_x;
     int dy = player.getY() - m_y;
@@ -40,7 +40,6 @@ void Mob::moveToPlayer(const Map &map, const Player &player)
     if (dy < 0)
         dy = -1;
 
-    // Try moving directly towards the player
     if (map.isPlayerPositionValid(m_x + dx, m_y + dy))
     {
         m_x += dx;
@@ -48,7 +47,6 @@ void Mob::moveToPlayer(const Map &map, const Player &player)
     }
     else
     {
-        // Try alternative directions if blocked
         if (dx != 0 && map.isPlayerPositionValid(m_x + dx, m_y))
         {
             m_x += dx;
@@ -57,11 +55,11 @@ void Mob::moveToPlayer(const Map &map, const Player &player)
         {
             m_y += dy;
         }
-        else if (map.isPlayerPositionValid(m_x - dx, m_y)) // Opposite X direction
+        else if (map.isPlayerPositionValid(m_x - dx, m_y))
         {
             m_x -= dx;
         }
-        else if (map.isPlayerPositionValid(m_x, m_y - dy)) // Opposite Y direction
+        else if (map.isPlayerPositionValid(m_x, m_y - dy))
         {
             m_y -= dy;
         }
@@ -73,9 +71,9 @@ void Mob::moveAuto(const Map &map)
     if (m_moveCounter < MOVE_DELAY)
     {
         m_moveCounter++;
-        return; // Skip movement until delay is reached
+        return; 
     }
-    m_moveCounter = 0; // Reset counter after moving
+    m_moveCounter = 0; 
 
     int dx[4] = {1, 0, -1, 0};
     int dy[4] = {0, 1, 0, -1};

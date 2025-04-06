@@ -63,7 +63,7 @@ public:
     ~SDLGame();
     void sdlLoop();
     void sdlDisplay();
-    void sdlMenu(); // Ensure this declaration matches the definition
+    void sdlMenu(); 
     static void testRegressionJeuSDL(); 
 };
 

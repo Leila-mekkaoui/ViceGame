@@ -21,30 +21,26 @@ void txtDisplay(WinTXT &window, const Game &game, const Map &map)
         window.print(6 + i, 0, 'c');
     }
 
-    // Display the map
     for (int x = 0; x < map.getDimX(); ++x)
         for (int y = 0; y < map.getDimY(); ++y)
             window.print(x, y+1, map.getXYasChar(x, y));
 
-    // Display the player
     window.print(player.getX(), player.getY()+1, 'P'); 
-    window.print(knight.getX(), knight.getY() + 1, 'B'); // Correction de l'accès à boss
+    window.print(knight.getX(), knight.getY() + 1, 'B');
 
     window.draw();
 }
 
 void txtLoop(Jeu &game)
 {
-    WinTXT window(game.getActive().getDimX(), game.getActive().getDimY()+1); // Use the first map for dimensions
+    WinTXT window(game.getActive().getDimX(), game.getActive().getDimY()+1);
 
     int input;
 
     do
     {
-        // Get the active map
         const Map &map = game.getActive();
         
-        // Display it
         txtDisplay(window, game, map);
 
 #ifdef _WIN32
@@ -72,7 +68,7 @@ void txtLoop(Jeu &game)
             game.actionClavier('s');
             break;
         case 'x':
-            game.actionClavier('x');  // quitte avec x
+            game.actionClavier('x');
             break;
         case 'r':
             game.actionClavier('r');

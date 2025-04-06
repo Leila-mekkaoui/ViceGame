@@ -21,19 +21,19 @@ private:
     int m_x;
     int m_y;
     int m_dir;
-    int m_moveCounter; // Counter to control movement speed
-    static const int MOVE_DELAY = 3; // Delay between moves
+    int m_moveCounter;
+    static const int MOVE_DELAY = 3; 
 
 
 public:
     Mob();
-    Mob(int x, int y); // Constructeur avec position initiale
+    Mob(int x, int y); 
 
 
     int getX() const;
     int getY() const;
 
-    void moveToPlayer(const Map &map, const Player &player); //< \brief bouge en direction du joueur
+    void moveToPlayer(const Map &map, const Player &player);
     void moveAuto(const Map &map);  
 
 };

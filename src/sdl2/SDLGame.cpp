@@ -3,8 +3,8 @@
 #include <stdlib.h>
 #include <iostream>
 #include <vector>
-#include <cstdlib> // Pour rand() et srand()
-#include <ctime>   // Pour initialiser srand()
+#include <cstdlib> 
+#include <ctime> 
 
 #include "SDLGame.h"
 
@@ -194,7 +194,7 @@ void SDLGame::sdlDisplay()
                 if (objectTypes.find(position) == objectTypes.end()) {
                     objectTypes[position] = currentObjectType;
                     currentObjectType++;
-                    if (currentObjectType > 3) currentObjectType = 1; // Reboucle sur les 3 types
+                    if (currentObjectType > 3) currentObjectType = 1;
                 }
             
                 int objectType = objectTypes[position];
@@ -234,16 +234,16 @@ void SDLGame::sdlDisplay()
     // Afficher autant de coeurs que de vies
     
     for (int i = 0; i < playerLives; ++i) {
-        int coreX = 30 + i * (SPRITE_SIZE + 10); // Espacement entre les images
-        int coreY = dimy - SPRITE_SIZE - 10; // Position en bas de l'écran
+        int coreX = 30 + i * (SPRITE_SIZE + 10);
+        int coreY = dimy - SPRITE_SIZE - 10; 
         im_heartp.draw(renderer, coreX, coreY, SPRITE_SIZE, SPRITE_SIZE);
     }
 
     // Afficher les coeurs perdus
     
     for (int i = playerLives; i < 3 /*jeu.getConstPly().getMaxVies()*/; ++i) {
-        int coreX = 30 + i * (SPRITE_SIZE + 10); // Espacement entre les images
-        int coreY = dimy - SPRITE_SIZE - 10; // Position en bas de l'écran
+        int coreX = 30 + i * (SPRITE_SIZE + 10); 
+        int coreY = dimy - SPRITE_SIZE - 10; // bas de l'écran
         im_heartd.draw(renderer, coreX, coreY, SPRITE_SIZE, SPRITE_SIZE);
     }
 
@@ -261,14 +261,14 @@ void SDLGame::sdlDisplay()
     int allCoreBoss = jeu.getConstBoss().getMaxLife();
 
     for (int i = 0; i < coreBoss; ++i) {
-        int coreX = 30 + i * (SPRITE_SIZE + 10); // Espacement entre les images
-        int coreY = 10; // Position en haut de l'écran
+        int coreX = 30 + i * (SPRITE_SIZE + 10); 
+        int coreY = 10; 
         im_heartb.draw(renderer, coreX, coreY, SPRITE_SIZE, SPRITE_SIZE);
     }
-    // Afficher les coeurs perdus du boss
+    // Afficher les coeurs perdus du boss, ms je crois c pas bon
     for (int i = coreBoss; i < allCoreBoss; ++i) {
-        int coreX = 30 + i * (SPRITE_SIZE + 10); // Espacement entre les images
-        int coreY = 10; // Position en haut de l'écran
+        int coreX = 30 + i * (SPRITE_SIZE + 10); 
+        int coreY = 10; 
         im_heartd.draw(renderer, coreX, coreY, SPRITE_SIZE, SPRITE_SIZE);
     }
 
@@ -282,20 +282,17 @@ void SDLGame::sdlMenu() // Ensure this matches the declaration in the header fil
     bool inMenu = true;
     SDL_Event events;
 
-    // Load the menu image
     SDLSprite im_menu;
     im_menu.loadFromFile("menu.png", renderer);
 
     while (inMenu)
     {
-        // Render the menu image
         SDL_SetRenderDrawColor(renderer, 0, 0, 0, 255);
         SDL_RenderClear(renderer);
         SDL_Rect rectMenu = {0, 0, 960, 640};
         SDL_RenderCopy(renderer, im_menu.getTexture(), nullptr, &rectMenu);
         SDL_RenderPresent(renderer);
 
-        // Handle events
         while (SDL_PollEvent(&events))
         {
             if (events.type == SDL_QUIT)
@@ -305,14 +302,14 @@ void SDLGame::sdlMenu() // Ensure this matches the declaration in the header fil
             }
             else if (events.type == SDL_KEYDOWN)
             {
-                if (events.key.keysym.sym == SDLK_RETURN) // Center button (Enter key)
+                if (events.key.keysym.sym == SDLK_RETURN)
                 {
-                    inMenu = false; // Exit the menu and start the game
+                    inMenu = false; 
                 }
             }
         }
 
-        SDL_Delay(16); // Limit to ~60 FPS
+        SDL_Delay(16);
     }
 }
 
@@ -321,7 +318,6 @@ void SDLGame::sdlLoop()
     SDL_Event events;
     Uint32 t = SDL_GetTicks(), nt;
 
-    // Display the menu first
     sdlMenu();
 
     // tant que ce n'est pas la fin ...
@@ -342,28 +338,28 @@ void SDLGame::sdlLoop()
             if (events.type == SDL_QUIT)
                 jeu.setQuit(true); // Si l'utilisateur a cliqué sur la croix de fermeture
             else if (events.type == SDL_KEYDOWN)
-            { // Si une touche est enfoncée
+            {
                 switch (events.key.keysym.sym)
                 {
                 case SDLK_z:
-                    jeu.keyboardAction('z'); // Déplacement vers le haut
+                    jeu.keyboardAction('z');
                     break;
                 case SDLK_s:
-                    jeu.keyboardAction('s'); // Déplacement vers le bas
+                    jeu.keyboardAction('s'); 
                     break;
                 case SDLK_q:
-                    jeu.keyboardAction('q'); // Déplacement vers la gauche
+                    jeu.keyboardAction('q'); 
                     break;
                 case SDLK_d:
-                    jeu.keyboardAction('d'); // Déplacement vers la droite
+                    jeu.keyboardAction('d'); 
                     break;
                 case SDLK_r:
-                    jeu.keyboardAction('r'); // Action associée à "r"
+                    jeu.keyboardAction('r'); 
                     break;
                 case SDLK_x:
-                    jeu.keyboardAction('x'); // Action pour quitter avec "x"
+                    jeu.keyboardAction('x');
                     break;
-                case SDL_SCANCODE_ESCAPE: // Si Q est pressé pour quitter
+                case SDL_SCANCODE_ESCAPE: 
                     jeu.keyboardAction('x');
                     break;
                 default:

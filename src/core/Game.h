@@ -19,17 +19,17 @@ class Game
 private:
 
     Player ply; // joueur actuel qui joue
-    std::vector<Map> maps;  // Liste des maps
-    int mapIndex;           // Index de la map active
+    std::vector<Map> maps;  
+    int mapIndex;  
     bool quit = false; // indique si le jeu est terminé ou non
     bool temp=false;
     time_t start;
-    int itemsCollected = 0; // Compteur d'objets récupérés
+    int itemsCollected = 0;
     time_t time_between_life_lose = time(NULL);
     Mob knight;
     Mob skeleton;
     Boss boss;
-    bool bossCleared = false; // Indique si le boss a déjà été nettoyé
+    bool bossCleared = false; //peut etre pas utile de carrément le mettre ds le h
 public:
     /**
      * @brief Constructeur du Jeu

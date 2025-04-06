@@ -20,7 +20,7 @@ bool Game::getQuit() const{
 
 bool Game::keyboardAction(const char key)
 {
-    Map& activeMap = maps[mapIndex];  // Récupérer la carte active
+    Map& activeMap = maps[mapIndex];  // carte active
 
     switch (key) // zqsd pour se déplacer, x pour quitter
     {
@@ -56,7 +56,7 @@ void Game::reset(){
 void Game::automaticActions()
 {
     time_t current_time = time(NULL);
-    Map& map = maps[mapIndex]; // Utilisation de la référence pour modifier directement la carte active
+    Map& map = maps[mapIndex]; // modifier directement la carte active
 
     if (temp == false) {
         start = current_time;
@@ -69,11 +69,11 @@ void Game::automaticActions()
         start = current_time;
     }
 
-    else if (map.isOnTrap(ply.getX(), ply.getY()) && (current_time - time_between_life_lose) > 1) { // Vérifie si le joueur est sur un piège
+    else if (map.isOnTrap(ply.getX(), ply.getY()) && (current_time - time_between_life_lose) > 1) {
         ply.setLives(ply.getLives() - 1);
         time_between_life_lose = current_time;
     }
-    else if (map.isOnObjet(ply.getX(), ply.getY())) { // Vérifie si le joueur est sur un objet
+    else if (map.isOnObjet(ply.getX(), ply.getY())) {
         cout << "Objet récupéré !" << endl;
         map.setSpace(ply.getX(), ply.getY()); // Remplace l'objet par un espace vide
         itemsCollected++; // Incrémente le compteur d'objets récupérés
@@ -125,7 +125,7 @@ void Game::automaticActions()
 
 void Game::Level3(time_t start) {
     static bool bossInitialized = false; // sinn ça l'init plein 
-    //static bool trapOn = false; //ss le static il revient à false à chaque fois
+    //ss le static il revient à false à chaque fois
 
     if (!bossInitialized) {
         setLifeBoss(3); // init la vie du boss une seule fois

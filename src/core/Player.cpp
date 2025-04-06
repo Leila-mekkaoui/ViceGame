@@ -66,7 +66,7 @@ void Player::setIsDead(bool d) {
 void Player::testRegressionPlayer() {
     cout <<"--------Début des tests de régression pour Player...----------" << endl;
 
-    Map m; // Supposons que Map soit correctement initialisée
+    Map m;
     Player p;
 
     cout<<"Test du constructeur"<<endl;
@@ -80,7 +80,7 @@ void Player::testRegressionPlayer() {
 
     cout<<"Test déplacement gauche"<<endl;
     p.left(m);
-    assert(p.getX() == 1 && p.getY() == 9); // Impossible d'aller plus à gauche si déjà en bordure
+    assert(p.getX() == 1 && p.getY() == 9);
     cout<<"Test déplacement gauche : OK"<<endl;
 
     cout<<"Test déplacement bas"<<endl;
