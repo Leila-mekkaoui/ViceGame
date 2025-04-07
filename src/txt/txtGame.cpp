@@ -16,7 +16,7 @@ void txtDisplay(WinTXT &window, const Game &game, const Map &map)
     window.clear();
     //Display la vie
     window.print(0, 0, (char*)"Vie : "); // Ajout d'un cast explicite pour corriger l'avertissement
-    for (int i = 0; i < player.getVies(); ++i)
+    for (int i = 0; i < player.getLives(); ++i)
     {
         window.print(6 + i, 0, 'c');
     }
@@ -31,7 +31,7 @@ void txtDisplay(WinTXT &window, const Game &game, const Map &map)
     window.draw();
 }
 
-void txtLoop(Jeu &game)
+void txtLoop(Game &game)
 {
     WinTXT window(game.getActive().getDimX(), game.getActive().getDimY()+1);
 
@@ -56,22 +56,22 @@ void txtLoop(Jeu &game)
         switch (input)
         {
         case 'q':
-            game.actionClavier('q');
+            game.keyboardAction('q');
             break;
         case 'd':
-            game.actionClavier('d');
+            game.keyboardAction('d');
             break;
         case 'z':
-            game.actionClavier('z');
+            game.keyboardAction('z');
             break;
         case 's':
-            game.actionClavier('s');
+            game.keyboardAction('s');
             break;
         case 'x':
-            game.actionClavier('x');
+            game.keyboardAction('x');
             break;
         case 'r':
-            game.actionClavier('r');
+            game.keyboardAction('r');
             break;
         }
 

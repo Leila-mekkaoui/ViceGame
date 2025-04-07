@@ -3,7 +3,7 @@
 #include <ctime>
 using namespace std;
 
-Game::Game() : ply(), mapIndex(3) {
+Game::Game() : ply(), mapIndex(0) {
     int numberOfMaps = Map::getNumberOfMaps();
     for (int i = 1; i <= numberOfMaps; ++i) {
         maps.emplace_back(i);
