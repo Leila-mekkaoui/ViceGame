@@ -3,7 +3,7 @@
 #include <ctime>
 using namespace std;
 
-Game::Game() : mapIndex(0), dialogue() {
+Game::Game() : dialogue() {
     reset();
     if (mapIndex==0){
         // Add dialogues for map index 0
