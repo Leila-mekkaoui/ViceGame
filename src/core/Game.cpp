@@ -63,6 +63,12 @@ void Game::automaticActions()
         start = current_time;
         temp = true;
     }
+    if (last_x_ply!=ply.getX() || last_y_ply!=ply.getY()){
+        guide.setX(last_x_ply);
+        guide.setY(last_y_ply);
+        last_x_ply = ply.getX();
+        last_y_ply = ply.getY();
+    }
 
     if (map.isOnDoor(ply.getX(), ply.getY())) {
         ply.teleportToOppositeDoor(map);  // TP aux bonnes coordonnées
@@ -169,8 +175,8 @@ void Game::switchMap()
     }
 }
 
-void Game::setLifeBoss(int l) {
-    boss.setLife(l);
+void Game::setLifeBoss(int L) {
+    boss.setLife(L);
 }
 int Game::getLifeBoss() const {
     return boss.getLife();
@@ -183,7 +189,7 @@ bool Game::getBossDefeated() const {
     return boss.isDefeated();
 }
 
-Player& Game::getPly() {
+Player& Game::getPly(){
     return ply;
 }
 
