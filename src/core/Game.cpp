@@ -67,10 +67,6 @@ void Game::reset(){
     for (int i = 1; i <= numberOfMaps; ++i) {
         maps.emplace_back(i);
     }
-
-    for (auto& map : maps) {
-        map.resetTraps();
-    }
 }
 
 void Game::automaticActions()
