@@ -5,11 +5,19 @@ using namespace std;
 
 Game::Game() : mapIndex(0), dialogue() {
     reset();
+    if (mapIndex==0){
+        // Add dialogues for map index 0
+        dialogue.addDialogue("Welcome to the game!");
+        dialogue.addDialogue("Be careful, danger is ahead.");
+        dialogue.addDialogue("You found a hidden treasure!");
+    }
+    if (mapIndex==2){
+        // Add dialogues for map index 0
+        dialogue.addDialogue("the next ennemy is big and strong");
+        
+    }
 
-    // Add dialogues for map index 0
-    dialogue.addDialogue("Welcome to the game!");
-    dialogue.addDialogue("Be careful, danger is ahead.");
-    dialogue.addDialogue("You found a hidden treasure!");
+    
 }
 
 void Game::setQuit(bool p){
@@ -73,6 +81,8 @@ void Game::automaticActions()
         start = current_time;
         temp = true;
     }
+    
+
     if (last_x_ply!=ply.getX() || last_y_ply!=ply.getY()){
         guide.setX(last_x_ply);
         guide.setY(last_y_ply);
@@ -105,6 +115,7 @@ void Game::automaticActions()
         ply.teleportToOppositeDoor(map);
         ply.setIsDead(false);
     }
+
 
     if (mapIndex == 2) {
         map.Level1(start);
