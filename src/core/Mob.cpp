@@ -98,3 +98,6 @@ void Mob::moveAuto(const Map &map)
     }
 }
 
+void Mob::despawn(Map map){
+    map.setSpace(m_x, m_y);
+}
