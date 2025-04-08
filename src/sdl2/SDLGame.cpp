@@ -259,25 +259,25 @@ void SDLGame::sdlDisplay()
         SDL_RenderCopy(renderer, im_skeleton.getTexture(), nullptr, &rectSkeleton);
     }
 
-    // Display dialogue if in map index 0
+    // DIALOGUEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE
     if (jeu.getIndex() == 0 && jeu.getDialogue().getDialogueCount() > 0) {
         SDL_Rect rectDialogue = {50, 500, 860, 100}; // Black rectangle for dialogue
         SDL_SetRenderDrawColor(renderer, 0, 0, 0, 255); // Black color
         SDL_RenderFillRect(renderer, &rectDialogue);
 
-        // Get the current dialogue text
+        // recupere le dialogue
         std::string dialogueText = jeu.getDialogue().getDialogue(0);
 
-        // Render the dialogue text in white
-        if (font) { // Ensure font is initialized
-            SDL_Color textColor = {255, 255, 255}; // White color
+        // gere le blanc
+        if (font) { // c le font
+            SDL_Color textColor = {255, 255, 255};
             SDL_Surface *textSurface = TTF_RenderText_Solid(font, dialogueText.c_str(), textColor);
             if (textSurface) {
                 SDL_Texture *textTexture = SDL_CreateTextureFromSurface(renderer, textSurface);
-                SDL_Rect textRect = {60, 520, textSurface->w, textSurface->h}; // Position inside the dialogue box
+                SDL_Rect textRect = {60, 520, textSurface->w, textSurface->h}; // centre le dialogue
                 SDL_RenderCopy(renderer, textTexture, nullptr, &textRect);
 
-                // Free the surface and texture
+                // enlevez dialogue
                 SDL_FreeSurface(textSurface);
                 SDL_DestroyTexture(textTexture);
             } else {
