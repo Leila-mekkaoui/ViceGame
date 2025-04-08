@@ -79,6 +79,10 @@ void Game::automaticActions()
         ply.teleportToOppositeDoor(map);  // TP aux bonnes coordonnées
         switchMap();  // Change la carte
         start = current_time;
+        last_x_ply = 1;
+        last_y_ply = 9;
+        guide.setX(last_x_ply);
+        guide.setY(last_y_ply);
     }
 
     else if (map.isOnTrap(ply.getX(), ply.getY()) && (current_time - time_between_life_lose) > 1) {
