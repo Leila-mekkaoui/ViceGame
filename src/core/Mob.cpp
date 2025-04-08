@@ -97,7 +97,3 @@ void Mob::moveAuto(const Map &map)
         m_dir = rand() % 4;
     }
 }
-
-void Mob::despawn(Map map){
-    map.setSpace(m_x, m_y);
-}

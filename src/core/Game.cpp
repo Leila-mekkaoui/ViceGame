@@ -8,9 +8,6 @@ Game::Game() : ply(), mapIndex(0) {
     for (int i = 1; i <= numberOfMaps; ++i) {
         maps.emplace_back(i);
     }
-
-    knight.despawn(maps[mapIndex]);
-    skeleton.despawn(maps[mapIndex]);
 }
 
 void Game::setQuit(bool p){
@@ -122,8 +119,6 @@ void Game::automaticActions()
         }
     }
     else if (mapIndex == 4) {
-        knight.despawn(map);
-        skeleton.despawn(map);
         Level3(start);
     }
 }

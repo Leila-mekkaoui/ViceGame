@@ -34,8 +34,7 @@ public:
     int getY() const;
 
     void moveToPlayer(const Map &map, const Player &player);
-    void moveAuto(const Map &map);  
-    void despawn(Map map);
+    void moveAuto(const Map &map);
 };
 
 #endif
