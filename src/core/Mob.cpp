@@ -16,6 +16,14 @@ int Mob::getY() const
     return m_y;
 }
 
+void Mob::setX(int x){
+    m_x = x;
+}
+
+void Mob::setY(int y){
+    m_y = y;
+}
+
 
 
 

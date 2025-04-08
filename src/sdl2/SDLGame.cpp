@@ -87,21 +87,22 @@ SDLGame::SDLGame() : jeu()
     im_vin.loadFromFile("piece.png", renderer);
     im_knight.loadFromFile("boss1.png", renderer);
     im_skeleton.loadFromFile("andrew.png", renderer);
+    im_guide.loadFromFile("prime.png", renderer);
 
     im_heartb.loadFromFile("heartb.png", renderer);
     im_heartd.loadFromFile("heartd.png", renderer);
     im_heartp.loadFromFile("heartp.png", renderer);
 
-    // // FONTS
-    // font = TTF_OpenFont("DejaVuSansCondensed.ttf", 50);
-    // if (font == nullptr)
-    //     font = TTF_OpenFont("../assets/DejaVuSansCondensed.ttf", 50);
-    // if (font == nullptr)
-    // {
-    //     cout << "Failed to load DejaVuSansCondensed.ttf! SDL_TTF Error: " << TTF_GetError() << endl;
-    //     SDL_Quit();
-    //     exit(1);
-    // }
+    // Initialize font with fallback paths
+    font = TTF_OpenFont("assets/DejaVuSansCondensed.ttf", 24); // Check in assets folder
+    if (font == nullptr) {
+        font = TTF_OpenFont("DejaVuSansCondensed.ttf", 24); // Check in root folder
+    }
+    if (font == nullptr) {
+        cout << "Failed to load font! SDL_TTF Error: " << TTF_GetError() << endl;
+        SDL_Quit();
+        exit(1);
+    }
 
     // // SONS
     // if (withSound)
@@ -132,6 +133,7 @@ SDLGame::~SDLGame() {
     im_boss.~SDLSprite();
     im_knight.~SDLSprite();
     im_skeleton.~SDLSprite();
+    im_guide.~SDLSprite();
 
     // Puis les autres ressources SDL
     if (font) {
@@ -162,6 +164,7 @@ void SDLGame::sdlDisplay()
     //const Boss &boss = jeu.getConstBoss();
     const Mob &knight = jeu.getConstKnight();
     const Mob &skeleton = jeu.getConstSkeleton();
+    const Mob &guide = jeu.getConstGuide();
 
     int dimx = (map.getDimX()-1) * SPRITE_SIZE; //ici si on remet 31 dans map.h alors on doit faire -1
     int dimy = map.getDimY() * SPRITE_SIZE;
@@ -247,14 +250,47 @@ void SDLGame::sdlDisplay()
         im_heartd.draw(renderer, coreX, coreY, SPRITE_SIZE, SPRITE_SIZE);
     }
 
-    // Render le boss
+    // Render les mobs
     if (jeu.getIndex() == 3){
-    SDL_Rect rectknight = { knight.getX()* SPRITE_SIZE, knight.getY() * SPRITE_SIZE, SPRITE_SIZE, SPRITE_SIZE };
-    SDL_RenderCopy(renderer, im_knight.getTexture(), nullptr, &rectknight);
+        SDL_Rect rectknight = { knight.getX()* SPRITE_SIZE, knight.getY() * SPRITE_SIZE, SPRITE_SIZE, SPRITE_SIZE };
+        SDL_RenderCopy(renderer, im_knight.getTexture(), nullptr, &rectknight);
 
-    SDL_Rect rectSkeleton = { skeleton.getX()* SPRITE_SIZE, skeleton.getY() * SPRITE_SIZE, SPRITE_SIZE, SPRITE_SIZE };
-    SDL_RenderCopy(renderer, im_skeleton.getTexture(), nullptr, &rectSkeleton);
+        SDL_Rect rectSkeleton = { skeleton.getX()* SPRITE_SIZE, skeleton.getY() * SPRITE_SIZE, SPRITE_SIZE, SPRITE_SIZE };
+        SDL_RenderCopy(renderer, im_skeleton.getTexture(), nullptr, &rectSkeleton);
     }
+
+    // DIALOGUEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE
+    if (jeu.getIndex() == 0 && jeu.getDialogue().getDialogueCount() > 0) {
+        SDL_Rect rectDialogue = {50, 500, 860, 100}; // Black rectangle for dialogue
+        SDL_SetRenderDrawColor(renderer, 0, 0, 0, 255); // Black color
+        SDL_RenderFillRect(renderer, &rectDialogue);
+
+        // recupere le dialogue
+        std::string dialogueText = jeu.getDialogue().getDialogue(0);
+
+        // gere le blanc
+        if (font) { // c le font
+            SDL_Color textColor = {255, 255, 255};
+            SDL_Surface *textSurface = TTF_RenderText_Solid(font, dialogueText.c_str(), textColor);
+            if (textSurface) {
+                SDL_Texture *textTexture = SDL_CreateTextureFromSurface(renderer, textSurface);
+                SDL_Rect textRect = {60, 520, textSurface->w, textSurface->h}; // centre le dialogue
+                SDL_RenderCopy(renderer, textTexture, nullptr, &textRect);
+
+                // enlevez dialogue
+                SDL_FreeSurface(textSurface);
+                SDL_DestroyTexture(textTexture);
+            } else {
+                cerr << "Failed to render text surface! SDL_TTF Error: " << TTF_GetError() << endl;
+            }
+        } else {
+            cerr << "Font not initialized!" << endl;
+        }
+    }
+
+
+    SDL_Rect rectGuide = { guide.getX()* SPRITE_SIZE, guide.getY() * SPRITE_SIZE, SPRITE_SIZE, SPRITE_SIZE };
+    SDL_RenderCopy(renderer, im_guide.getTexture(), nullptr, &rectGuide);
     // Afficher les coeurs du boss
 
     int coreBoss = jeu.getConstBoss().getLife();
@@ -320,23 +356,21 @@ void SDLGame::sdlLoop()
 
     sdlMenu();
 
-    // tant que ce n'est pas la fin ...
+    // Main game loop
     while (!jeu.getQuit())
     {
-
         nt = SDL_GetTicks();
-    if (nt - t > 10)
-    {
-        jeu.automaticActions();
-        t = nt;
-    }
-        
+        if (nt - t > 10)
+        {
+            jeu.automaticActions();
+            t = nt;
+        }
 
-        // tant qu'il y a des évenements à traiter (cette boucle n'est pas bloquante)
+        // Handle events
         while (SDL_PollEvent(&events))
         {
             if (events.type == SDL_QUIT)
-                jeu.setQuit(true); // Si l'utilisateur a cliqué sur la croix de fermeture
+                jeu.setQuit(true); // If the user clicks the close button
             else if (events.type == SDL_KEYDOWN)
             {
                 switch (events.key.keysym.sym)
@@ -345,21 +379,26 @@ void SDLGame::sdlLoop()
                     jeu.keyboardAction('z');
                     break;
                 case SDLK_s:
-                    jeu.keyboardAction('s'); 
+                    jeu.keyboardAction('s');
                     break;
                 case SDLK_q:
-                    jeu.keyboardAction('q'); 
+                    jeu.keyboardAction('q');
                     break;
                 case SDLK_d:
-                    jeu.keyboardAction('d'); 
+                    jeu.keyboardAction('d');
                     break;
                 case SDLK_r:
-                    jeu.keyboardAction('r'); 
+                    jeu.keyboardAction('r');
                     break;
                 case SDLK_x:
                     jeu.keyboardAction('x');
                     break;
-                case SDL_SCANCODE_ESCAPE: 
+                case SDLK_RETURN: // Handle Enter key for dialogues
+                    if (jeu.getIndex() == 0 && jeu.getDialogue().getDialogueCount() > 0) {
+                        jeu.getDialogue().removeDialogue(0); // Remove the current dialogue
+                    }
+                    break;
+                case SDL_SCANCODE_ESCAPE:
                     jeu.keyboardAction('x');
                     break;
                 default:
@@ -368,14 +407,14 @@ void SDLGame::sdlLoop()
             }
         }
 
-        // on affiche le jeu sur le buffer caché
+        // Render the game
         sdlDisplay();
 
-        // on permute les deux buffers (cette fonction ne doit se faire qu'une seule fois dans la boucle)
+        // Swap buffers
         SDL_RenderPresent(renderer);
 
-        // Ajout d'un délai pour limiter la fréquence de mise à jour
-        SDL_Delay(16); // Environ 60 FPS
+        // Add a delay to limit the update frequency
+        SDL_Delay(16); // ~60 FPS
     }
 }
 

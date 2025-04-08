@@ -3,8 +3,13 @@
 #include <ctime>
 using namespace std;
 
-Game::Game() {
+Game::Game() : mapIndex(0), dialogue() {
     reset();
+
+    // Add dialogues for map index 0
+    dialogue.addDialogue("Welcome to the game!");
+    dialogue.addDialogue("Be careful, danger is ahead.");
+    dialogue.addDialogue("You found a hidden treasure!");
 }
 
 void Game::setQuit(bool p){
@@ -63,7 +68,13 @@ void Game::automaticActions()
         start = current_time;
         temp = true;
     }
-    //téléportation des po
+    if (last_x_ply!=ply.getX() || last_y_ply!=ply.getY()){
+        guide.setX(last_x_ply);
+        guide.setY(last_y_ply);
+        last_x_ply = ply.getX();
+        last_y_ply = ply.getY();
+    }
+
     if (map.isOnDoor(ply.getX(), ply.getY())) {
         ply.teleportToOppositeDoor(map);  // TP aux bonnes coordonnées
         switchMap();  // Change la carte
@@ -183,10 +194,8 @@ void Game::switchMap()
     }
 }
 
-
-
-void Game::setLifeBoss(int l) {
-    boss.setLife(l);
+void Game::setLifeBoss(int L) {
+    boss.setLife(L);
 }
 int Game::getLifeBoss() const {
     return boss.getLife();
@@ -199,7 +208,7 @@ bool Game::getBossDefeated() const {
     return boss.isDefeated();
 }
 
-Player& Game::getPly() {
+Player& Game::getPly(){
     return ply;
 }
 

@@ -7,6 +7,9 @@
 #include "Mob.h"
 #include <vector>
 #include <ctime>
+#include "Dialogue.h"
+
+
 
 
 /** 
@@ -28,8 +31,12 @@ private:
     time_t time_between_life_lose = time(NULL);
     Mob knight;
     Mob skeleton;
+    Mob guide;
     Boss boss;
     bool bossCleared = false; //peut etre pas utile de carrément le mettre ds le h
+    int last_x_ply = 1;
+    int last_y_ply = 1;
+    Dialogue dialogue; // Add a Dialogue object to manage dialogues
 public:
     /**
      * @brief Constructeur du Jeu
@@ -37,7 +44,7 @@ public:
      */
     Game();
 
-    void setLifeBoss(int l);
+    void setLifeBoss(int L);
     int getLifeBoss() const;
     void setBossDefeated();
     bool getBossDefeated() const;
@@ -90,14 +97,16 @@ public:
     Player &getPly();
     Boss &getBoss();
     Mob &getKnight(); 
-    Mob &getSkeleton(); 
+    Mob &getSkeleton();
+    Mob &getGuide();
     /**
      * @brief Fonction pour accéder à une référence de Boss
      * @return Référence de Boss
      */
     const Boss &getConstBoss() const;
     const Mob &getConstKnight() const;
-    const Mob &getConstSkeleton() const; 
+    const Mob &getConstSkeleton() const;
+    const Mob &getConstGuide() const;
     void reset();
 
     /**
@@ -108,13 +117,17 @@ public:
     void resetItemsCollected(); // Réinitialise le compteur d'objets récupérés
 
     void Level3(time_t start); // Méthode pour suivre le niveau du boss
+
+    Dialogue &getDialogue(); // Add a method to access the Dialogue object
 };
 
 inline const Player &Game::getConstPly() const {return ply;}
-inline const Boss &Game::getConstBoss() const { return boss; } // Correction de la méthode inline
-inline const Mob &Game::getConstKnight() const { return knight; } // Correction de la méthode inline
-inline const Mob &Game::getConstSkeleton() const { return skeleton; } // Correction de la méthode inline
+inline const Boss &Game::getConstBoss() const { return boss;}
+inline const Mob &Game::getConstKnight() const { return knight; }
+inline const Mob &Game::getConstSkeleton() const { return skeleton;}
+inline const Mob &Game::getConstGuide() const { return guide;}
 inline int Game::getIndex() const {return mapIndex;}
+inline Dialogue &Game::getDialogue() { return dialogue; }
 
 #endif
 

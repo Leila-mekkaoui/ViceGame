@@ -33,6 +33,9 @@ public:
     int getX() const;
     int getY() const;
 
+    void setX(int x);
+    void setY(int y);
+
     void moveToPlayer(const Map &map, const Player &player);
     void moveAuto(const Map &map);
 };
