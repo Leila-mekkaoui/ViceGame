@@ -53,10 +53,15 @@ bool Game::keyboardAction(const char key)
 
 void Game::reset(){
     ply.reset();
-    mapIndex = 1;
+    srand(time(NULL));
+    mapIndex = 0;
     int numberOfMaps = Map::getNumberOfMaps();
     for (int i = 1; i <= numberOfMaps; ++i) {
         maps.emplace_back(i);
+    }
+
+    for (auto& map : maps) {
+        map.resetTraps();
     }
 }
 
@@ -79,10 +84,6 @@ void Game::automaticActions()
         ply.teleportToOppositeDoor(map);  // TP aux bonnes coordonnées
         switchMap();  // Change la carte
         start = current_time;
-        last_x_ply = 1;
-        last_y_ply = 9;
-        guide.setX(last_x_ply);
-        guide.setY(last_y_ply);
     }
 
     else if (map.isOnTrap(ply.getX(), ply.getY()) && (current_time - time_between_life_lose) > 1) {
@@ -179,24 +180,11 @@ void Game::Level3(time_t start) {
 
 void Game::switchMap()
 {
-    static bool alreadyTrans = false;
-    static int nextMap = 1; // la map de départ est la map 1
-
-    if (mapIndex != 0 && !alreadyTrans) {
-        // On met à jour nextMap uniquement quand on passe une porte (on est pas à la map 0)
-        nextMap = mapIndex;  
-    }
-
-    if (!alreadyTrans) {
-        mapIndex = 0;  // on va à la map de transition
-        alreadyTrans = true;
-    } else {
-        if (nextMap < static_cast<int>(maps.size()) - 1) {
-            mapIndex = nextMap + 1; // on va à la map suivante
-        }
-        alreadyTrans = false;
+    if (mapIndex < static_cast<int>(maps.size()) - 1) {  
+        mapIndex++;
     }
 }
+
 
 void Game::setLifeBoss(int L) {
     boss.setLife(L);
