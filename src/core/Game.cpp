@@ -48,7 +48,7 @@ bool Game::keyboardAction(const char key)
 
 void Game::reset(){
     ply.reset();
-    mapIndex = 3;
+    mapIndex = 1;
     int numberOfMaps = Map::getNumberOfMaps();
     for (int i = 1; i <= numberOfMaps; ++i) {
         maps.emplace_back(i);
@@ -63,7 +63,7 @@ void Game::automaticActions()
         start = current_time;
         temp = true;
     }
-
+    //téléportation des po
     if (map.isOnDoor(ply.getX(), ply.getY())) {
         ply.teleportToOppositeDoor(map);  // TP aux bonnes coordonnées
         switchMap();  // Change la carte
@@ -164,10 +164,26 @@ void Game::Level3(time_t start) {
 
 void Game::switchMap()
 {
-    if (mapIndex < static_cast<int>(maps.size()) - 1) {  
-        mapIndex++;
+    static bool alreadyTrans = false;
+    static int nextMap = 1; // la map de départ est la map 1
+
+    if (mapIndex != 0 && !alreadyTrans) {
+        // On met à jour nextMap uniquement quand on passe une porte (on est pas à la map 0)
+        nextMap = mapIndex;  
+    }
+
+    if (!alreadyTrans) {
+        mapIndex = 0;  // on va à la map de transition
+        alreadyTrans = true;
+    } else {
+        if (nextMap < static_cast<int>(maps.size()) - 1) {
+            mapIndex = nextMap + 1; // on va à la map suivante
+        }
+        alreadyTrans = false;
     }
 }
+
+
 
 void Game::setLifeBoss(int l) {
     boss.setLife(l);
