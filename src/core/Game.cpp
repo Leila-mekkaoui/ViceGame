@@ -3,7 +3,7 @@
 #include <ctime>
 using namespace std;
 
-Game::Game() : mapIndex(0), dialogue() {
+Game::Game() : dialogue() {
     reset();
     if (mapIndex==0){
         // Add dialogues for map index 0
@@ -66,10 +66,6 @@ void Game::reset(){
     int numberOfMaps = Map::getNumberOfMaps();
     for (int i = 1; i <= numberOfMaps; ++i) {
         maps.emplace_back(i);
-    }
-
-    for (auto& map : maps) {
-        map.resetTraps();
     }
 }
 
