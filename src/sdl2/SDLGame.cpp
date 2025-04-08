@@ -87,6 +87,7 @@ SDLGame::SDLGame() : jeu()
     im_vin.loadFromFile("piece.png", renderer);
     im_knight.loadFromFile("boss1.png", renderer);
     im_skeleton.loadFromFile("andrew.png", renderer);
+    im_guide.loadFromFile("prime.png", renderer);
 
     im_heartb.loadFromFile("heartb.png", renderer);
     im_heartd.loadFromFile("heartd.png", renderer);
@@ -132,6 +133,7 @@ SDLGame::~SDLGame() {
     im_boss.~SDLSprite();
     im_knight.~SDLSprite();
     im_skeleton.~SDLSprite();
+    im_guide.~SDLSprite();
 
     // Puis les autres ressources SDL
     if (font) {
@@ -162,6 +164,7 @@ void SDLGame::sdlDisplay()
     //const Boss &boss = jeu.getConstBoss();
     const Mob &knight = jeu.getConstKnight();
     const Mob &skeleton = jeu.getConstSkeleton();
+    const Mob &guide = jeu.getConstGuide();
 
     int dimx = (map.getDimX()-1) * SPRITE_SIZE; //ici si on remet 31 dans map.h alors on doit faire -1
     int dimy = map.getDimY() * SPRITE_SIZE;
@@ -247,14 +250,17 @@ void SDLGame::sdlDisplay()
         im_heartd.draw(renderer, coreX, coreY, SPRITE_SIZE, SPRITE_SIZE);
     }
 
-    // Render le boss
+    // Render les mobs
     if (jeu.getIndex() == 3){
-    SDL_Rect rectknight = { knight.getX()* SPRITE_SIZE, knight.getY() * SPRITE_SIZE, SPRITE_SIZE, SPRITE_SIZE };
-    SDL_RenderCopy(renderer, im_knight.getTexture(), nullptr, &rectknight);
+        SDL_Rect rectknight = { knight.getX()* SPRITE_SIZE, knight.getY() * SPRITE_SIZE, SPRITE_SIZE, SPRITE_SIZE };
+        SDL_RenderCopy(renderer, im_knight.getTexture(), nullptr, &rectknight);
 
-    SDL_Rect rectSkeleton = { skeleton.getX()* SPRITE_SIZE, skeleton.getY() * SPRITE_SIZE, SPRITE_SIZE, SPRITE_SIZE };
-    SDL_RenderCopy(renderer, im_skeleton.getTexture(), nullptr, &rectSkeleton);
+        SDL_Rect rectSkeleton = { skeleton.getX()* SPRITE_SIZE, skeleton.getY() * SPRITE_SIZE, SPRITE_SIZE, SPRITE_SIZE };
+        SDL_RenderCopy(renderer, im_skeleton.getTexture(), nullptr, &rectSkeleton);
     }
+
+    SDL_Rect rectGuide = { guide.getX()* SPRITE_SIZE, guide.getY() * SPRITE_SIZE, SPRITE_SIZE, SPRITE_SIZE };
+    SDL_RenderCopy(renderer, im_guide.getTexture(), nullptr, &rectGuide);
     // Afficher les coeurs du boss
 
     int coreBoss = jeu.getConstBoss().getLife();
