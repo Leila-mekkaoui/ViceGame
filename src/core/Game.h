@@ -7,6 +7,9 @@
 #include "Mob.h"
 #include <vector>
 #include <ctime>
+#include "Dialogue.h"
+
+
 
 
 /** 
@@ -33,6 +36,7 @@ private:
     bool bossCleared = false; //peut etre pas utile de carrément le mettre ds le h
     int last_x_ply = 1;
     int last_y_ply = 1;
+    Dialogue dialogue; // Add a Dialogue object to manage dialogues
 public:
     /**
      * @brief Constructeur du Jeu
@@ -113,6 +117,8 @@ public:
     void resetItemsCollected(); // Réinitialise le compteur d'objets récupérés
 
     void Level3(time_t start); // Méthode pour suivre le niveau du boss
+
+    Dialogue &getDialogue(); // Add a method to access the Dialogue object
 };
 
 inline const Player &Game::getConstPly() const {return ply;}
@@ -121,6 +127,7 @@ inline const Mob &Game::getConstKnight() const { return knight; }
 inline const Mob &Game::getConstSkeleton() const { return skeleton;}
 inline const Mob &Game::getConstGuide() const { return guide;}
 inline int Game::getIndex() const {return mapIndex;}
+inline Dialogue &Game::getDialogue() { return dialogue; }
 
 #endif
 

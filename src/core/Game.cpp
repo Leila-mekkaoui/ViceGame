@@ -3,8 +3,13 @@
 #include <ctime>
 using namespace std;
 
-Game::Game() {
+Game::Game() : mapIndex(0), dialogue() {
     reset();
+
+    // Add dialogues for map index 0
+    dialogue.addDialogue("Welcome to the game!");
+    dialogue.addDialogue("Be careful, danger is ahead.");
+    dialogue.addDialogue("You found a hidden treasure!");
 }
 
 void Game::setQuit(bool p){
@@ -48,7 +53,7 @@ bool Game::keyboardAction(const char key)
 
 void Game::reset(){
     ply.reset();
-    mapIndex = 3;
+    mapIndex = 0;
     int numberOfMaps = Map::getNumberOfMaps();
     for (int i = 1; i <= numberOfMaps; ++i) {
         maps.emplace_back(i);
