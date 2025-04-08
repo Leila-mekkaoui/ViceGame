@@ -12,6 +12,7 @@ void txtDisplay(WinTXT &window, const Game &game, const Map &map)
 {  
     const Player &player = game.getConstPly();
     const Mob &knight = game.getConstKnight();
+    const Mob &skeleton = game.getConstSkeleton();
 
     window.clear();
     //Display la vie
@@ -26,7 +27,11 @@ void txtDisplay(WinTXT &window, const Game &game, const Map &map)
             window.print(x, y+1, map.getXYasChar(x, y));
 
     window.print(player.getX(), player.getY()+1, 'P'); 
-    window.print(knight.getX(), knight.getY() + 1, 'B');
+
+    if (game.getIndex() == 3){
+        window.print(knight.getX(), knight.getY() + 1, 'B');
+        window.print(skeleton.getX(), skeleton.getY() + 1, 'B');
+    }
 
     window.draw();
 }

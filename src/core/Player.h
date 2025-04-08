@@ -19,7 +19,7 @@ class Player {
      */
     Player();
 
-
+    void reset();
 
     /**
      * @brief Déplace le joueur vers la gauche si possible.

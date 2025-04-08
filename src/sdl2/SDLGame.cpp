@@ -248,13 +248,13 @@ void SDLGame::sdlDisplay()
     }
 
     // Render le boss
-
+    if (jeu.getIndex() == 3){
     SDL_Rect rectknight = { knight.getX()* SPRITE_SIZE, knight.getY() * SPRITE_SIZE, SPRITE_SIZE, SPRITE_SIZE };
     SDL_RenderCopy(renderer, im_knight.getTexture(), nullptr, &rectknight);
 
     SDL_Rect rectSkeleton = { skeleton.getX()* SPRITE_SIZE, skeleton.getY() * SPRITE_SIZE, SPRITE_SIZE, SPRITE_SIZE };
     SDL_RenderCopy(renderer, im_skeleton.getTexture(), nullptr, &rectSkeleton);
-
+    }
     // Afficher les coeurs du boss
 
     int coreBoss = jeu.getConstBoss().getLife();

@@ -12,7 +12,7 @@
 #include <stdlib.h>
 
 /**
-@brief Un Mob = sa position 2D
+@brief Un Mob = sa position 2D et sa direction
 */
 class Mob
 {

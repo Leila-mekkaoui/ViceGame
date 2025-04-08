@@ -3,11 +3,8 @@
 #include <ctime>
 using namespace std;
 
-Game::Game() : ply(), mapIndex(0) {
-    int numberOfMaps = Map::getNumberOfMaps();
-    for (int i = 1; i <= numberOfMaps; ++i) {
-        maps.emplace_back(i);
-    }
+Game::Game() {
+    reset();
 }
 
 void Game::setQuit(bool p){
@@ -50,14 +47,18 @@ bool Game::keyboardAction(const char key)
 }
 
 void Game::reset(){
-    *this = Game();
+    ply.reset();
+    mapIndex = 3;
+    int numberOfMaps = Map::getNumberOfMaps();
+    for (int i = 1; i <= numberOfMaps; ++i) {
+        maps.emplace_back(i);
+    }
 }
 
 void Game::automaticActions()
 {
     time_t current_time = time(NULL);
     Map& map = maps[mapIndex]; // modifier directement la carte active
-
     if (temp == false) {
         start = current_time;
         temp = true;
@@ -121,6 +122,7 @@ void Game::automaticActions()
     else if (mapIndex == 4) {
         Level3(start);
     }
+
 }
 
 void Game::Level3(time_t start) {

@@ -41,7 +41,7 @@ public:
     int getLifeBoss() const;
     void setBossDefeated();
     bool getBossDefeated() const;
-
+    int getIndex() const;
 
     /**
      * @brief Permet de changer à la variable quit
@@ -114,6 +114,7 @@ inline const Player &Game::getConstPly() const {return ply;}
 inline const Boss &Game::getConstBoss() const { return boss; } // Correction de la méthode inline
 inline const Mob &Game::getConstKnight() const { return knight; } // Correction de la méthode inline
 inline const Mob &Game::getConstSkeleton() const { return skeleton; } // Correction de la méthode inline
+inline int Game::getIndex() const {return mapIndex;}
 
 #endif
 

@@ -4,8 +4,12 @@
 using namespace std;
 #include <iostream>
 
-Player::Player() { x=1; y=9;}
+Player::Player() { reset();}
 
+void Player::reset(){
+    x=1; 
+    y=9;
+}
 void Player::left(const Map &m)
 {
 	if (m.isPlayerPositionValid(x - 1, y))
