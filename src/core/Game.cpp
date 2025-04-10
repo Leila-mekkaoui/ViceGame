@@ -73,7 +73,7 @@ bool Game::keyboardAction(const char key)
 void Game::reset(){
     ply.reset();
     srand(time(NULL));
-    mapIndex = 7;
+    mapIndex = 0;
     int numberOfMaps = Map::getNumberOfMaps();
     for (int i = 1; i <= numberOfMaps; ++i) {
         maps.emplace_back(i);
@@ -207,11 +207,11 @@ void Game::switchMap()
             dialogue.addDialogue("Welcome to the game!");
             dialogue.addDialogue("Be careful, danger is ahead.");
             dialogue.addDialogue("You found a hidden treasure!");
-        } else if (mapIndex == 2) {
+        } else if (mapIndex == 1) {
             dialogue.addDialogue("The next enemy is big and strong.");
-        } else if (mapIndex == 4) {
+        } else if (mapIndex == 3) {
             dialogue.addDialogue("Big black knight ahead.");
-        } else if (mapIndex == 6) {
+        } else if (mapIndex == 5) {
             dialogue.addDialogue("The chinois awaits.");
         }
     }

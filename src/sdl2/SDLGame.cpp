@@ -266,16 +266,16 @@ void SDLGame::sdlDisplay()
         SDL_RenderCopy(renderer, im_skeleton.getTexture(), nullptr, &rectSkeleton);
     }
 
-    // Display dialogue if available
+    // DIALOGUEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE
     if (jeu.getDialogue().getDialogueCount() > 0) {
-        SDL_Rect rectDialogue = {50, 500, 860, 100}; // Black rectangle for dialogue
-        SDL_SetRenderDrawColor(renderer, 0, 0, 0, 255); // Black color
+        SDL_Rect rectDialogue = {50, 500, 860, 100}; 
+        SDL_SetRenderDrawColor(renderer, 0, 0, 0, 255); 
         SDL_RenderFillRect(renderer, &rectDialogue);
 
-        // Get the current dialogue
+        
         std::string dialogueText = jeu.getDialogue().getDialogue(0);
 
-        // Render the dialogue text
+        
         if (font) {
             SDL_Color textColor = {255, 255, 255};
             SDL_Surface *textSurface = TTF_RenderText_Solid(font, dialogueText.c_str(), textColor);
