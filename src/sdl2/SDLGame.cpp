@@ -251,7 +251,7 @@ void SDLGame::sdlDisplay()
     }
 
     // Render les mobs
-    if (jeu.getIndex() == 3){
+    if (jeu.getIndex() == 4){
         SDL_Rect rectknight = { knight.getX()* SPRITE_SIZE, knight.getY() * SPRITE_SIZE, SPRITE_SIZE, SPRITE_SIZE };
         SDL_RenderCopy(renderer, im_knight.getTexture(), nullptr, &rectknight);
 

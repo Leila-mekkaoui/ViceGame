@@ -39,16 +39,23 @@ void Player::teleportToOppositeDoor(const Map &m) {
     int X = getX();
     int Y = getY();
 
-
-    //code ne marche plus si y'a des portes en haut/bas
-    if(X == 0){
-            x = 28;
-            y = Y;
+    
+    if(Y == 0){
+            x = X;
+            y = 19;
         }
-        else {
+    else {
             x = 1;
             y = Y;
         }
+}
+
+void Player::setX(int nx){
+    x = nx;
+}
+
+void Player::setY(int ny){
+    y = ny;
 }
 
 bool Player::isDeadPlayer() const {

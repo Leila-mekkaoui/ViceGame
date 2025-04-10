@@ -62,7 +62,7 @@ bool Game::keyboardAction(const char key)
 void Game::reset(){
     ply.reset();
     srand(time(NULL));
-    mapIndex = 0;
+    mapIndex = 7;
     int numberOfMaps = Map::getNumberOfMaps();
     for (int i = 1; i <= numberOfMaps; ++i) {
         maps.emplace_back(i);
@@ -107,7 +107,7 @@ void Game::automaticActions()
     }
 
     if (ply.isDeadPlayer()) {
-        mapIndex = 6;
+        mapIndex = 10;
         ply.teleportToOppositeDoor(map);
         ply.setIsDead(false);
     }
@@ -116,7 +116,7 @@ void Game::automaticActions()
     if (mapIndex == 2) {
         map.Level1(start);
     }
-    else if (mapIndex == 3) {
+    else if (mapIndex == 4) {
         static bool sbireInit = false;
 
         if (!sbireInit) {
@@ -142,7 +142,7 @@ void Game::automaticActions()
             map.setDoor(29, 9);
         }
     }
-    else if (mapIndex == 4) {
+    else if (mapIndex == 6) {
         Level3(start);
     }
 

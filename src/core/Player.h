@@ -45,7 +45,8 @@ class Player {
      */
     void down(const Map &m);
 
-
+    void setX(int nx);
+    void setY(int ny);
 
     /**
      * @brief Obtient la coordonnée x du joueur.
