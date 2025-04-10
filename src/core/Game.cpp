@@ -16,6 +16,17 @@ Game::Game() : dialogue() {
         dialogue.addDialogue("the next ennemy is big and strong");
         
     }
+    if (mapIndex==4){
+        // Add dialogues for map index 0
+        dialogue.addDialogue("big blac k knight");
+        
+    }
+    if (mapIndex==6){
+        // Add dialogues for map index 0
+        dialogue.addDialogue("the chinois");
+        
+    }
+
 
     
 }
@@ -189,6 +200,20 @@ void Game::switchMap()
 {
     if (mapIndex < static_cast<int>(maps.size()) - 1) {  
         mapIndex++;
+        dialogue.clearDialogues(); // Clear previous dialogues
+
+        // Add dialogues for the new map
+        if (mapIndex == 0) {
+            dialogue.addDialogue("Welcome to the game!");
+            dialogue.addDialogue("Be careful, danger is ahead.");
+            dialogue.addDialogue("You found a hidden treasure!");
+        } else if (mapIndex == 2) {
+            dialogue.addDialogue("The next enemy is big and strong.");
+        } else if (mapIndex == 4) {
+            dialogue.addDialogue("Big black knight ahead.");
+        } else if (mapIndex == 6) {
+            dialogue.addDialogue("The chinois awaits.");
+        }
     }
 }
 

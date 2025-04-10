@@ -266,25 +266,24 @@ void SDLGame::sdlDisplay()
         SDL_RenderCopy(renderer, im_skeleton.getTexture(), nullptr, &rectSkeleton);
     }
 
-    // DIALOGUEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE
-    if (jeu.getIndex() == 0 && jeu.getDialogue().getDialogueCount() > 0) {
+    // Display dialogue if available
+    if (jeu.getDialogue().getDialogueCount() > 0) {
         SDL_Rect rectDialogue = {50, 500, 860, 100}; // Black rectangle for dialogue
         SDL_SetRenderDrawColor(renderer, 0, 0, 0, 255); // Black color
         SDL_RenderFillRect(renderer, &rectDialogue);
 
-        // recupere le dialogue
+        // Get the current dialogue
         std::string dialogueText = jeu.getDialogue().getDialogue(0);
 
-        // gere le blanc
-        if (font) { // c le font
+        // Render the dialogue text
+        if (font) {
             SDL_Color textColor = {255, 255, 255};
             SDL_Surface *textSurface = TTF_RenderText_Solid(font, dialogueText.c_str(), textColor);
             if (textSurface) {
                 SDL_Texture *textTexture = SDL_CreateTextureFromSurface(renderer, textSurface);
-                SDL_Rect textRect = {60, 520, textSurface->w, textSurface->h}; // centre le dialogue
+                SDL_Rect textRect = {60, 520, textSurface->w, textSurface->h};
                 SDL_RenderCopy(renderer, textTexture, nullptr, &textRect);
 
-                // enlevez dialogue
                 SDL_FreeSurface(textSurface);
                 SDL_DestroyTexture(textTexture);
             } else {
@@ -294,7 +293,6 @@ void SDLGame::sdlDisplay()
             cerr << "Font not initialized!" << endl;
         }
     }
-
 
     SDL_Rect rectGuide = { guide.getX()* SPRITE_SIZE, guide.getY() * SPRITE_SIZE, SPRITE_SIZE, SPRITE_SIZE };
     SDL_RenderCopy(renderer, im_guide.getTexture(), nullptr, &rectGuide);
@@ -401,7 +399,7 @@ void SDLGame::sdlLoop()
                     jeu.keyboardAction('x');
                     break;
                 case SDLK_RETURN: // Handle Enter key for dialogues
-                    if (jeu.getIndex() == 0 && jeu.getDialogue().getDialogueCount() > 0) {
+                    if (jeu.getDialogue().getDialogueCount() > 0) {
                         jeu.getDialogue().removeDialogue(0); // Remove the current dialogue
                     }
                     break;
