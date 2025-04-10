@@ -65,7 +65,7 @@ public:
     void sdlLoop();
     void sdlDisplay();
     void sdlMenu(); 
-    static void testRegressionJeuSDL(); 
+    static void testRegressionJeuSDL();
 };
 
 #endif
