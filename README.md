@@ -23,7 +23,6 @@ Notre jeu
 `make clean` :
     nettoie la documentation et tous les .o
 
-
 ## Explication des formats
 "Fichiers des données : format clair et approprié, bien spécifié dans la documentation"
 
