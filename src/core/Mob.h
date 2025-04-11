@@ -37,6 +37,7 @@ public:
     void setY(int y);
 
     void moveToPlayer(const Map &map, const Player &player);
+    void moveToPosition(const Map &map, int x, int y);
     void moveAuto(const Map &map);
 };
 

@@ -91,7 +91,7 @@ class Player {
      * @brief Téléporte le joueur vers la porte suivante de la carte.
      * @param m Référence constante à la carte actuelle.
      */
-    void teleportToOppositeDoor(const Map &m); 
+    void teleportToOppositeDoor(); 
 
     /**
      * @brief Teste les fonctionnalités de la classe Player.

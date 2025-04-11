@@ -47,7 +47,8 @@ private:
     
     SDLSprite im_knight;
     SDLSprite im_skeleton;
-    SDLSprite im_guide;
+    SDLSprite im_guideb;
+    SDLSprite im_guidem;
 
     SDLSprite im_heartp; 
     SDLSprite im_heartd; 

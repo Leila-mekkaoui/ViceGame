@@ -87,7 +87,9 @@ SDLGame::SDLGame() : jeu()
     im_vin.loadFromFile("piece.png", renderer);
     im_knight.loadFromFile("boss1.png", renderer);
     im_skeleton.loadFromFile("andrew.png", renderer);
-    im_guide.loadFromFile("prime.png", renderer);
+
+        im_guideb.loadFromFile("guideb.png", renderer);
+        im_guidem.loadFromFile("guidem.png", renderer);
 
     im_heartb.loadFromFile("heartb.png", renderer);
     im_heartd.loadFromFile("heartd.png", renderer);
@@ -136,7 +138,8 @@ SDLGame::~SDLGame() {
 
     im_knight.~SDLSprite();
     im_skeleton.~SDLSprite();
-    im_guide.~SDLSprite();
+    im_guideb.~SDLSprite();
+    im_guidem.~SDLSprite();
 
     im_heartp.~SDLSprite();
     im_heartd.~SDLSprite();
@@ -296,7 +299,12 @@ void SDLGame::sdlDisplay()
     }
 
     SDL_Rect rectGuide = { guide.getX()* SPRITE_SIZE, guide.getY() * SPRITE_SIZE, SPRITE_SIZE, SPRITE_SIZE };
-    SDL_RenderCopy(renderer, im_guide.getTexture(), nullptr, &rectGuide);
+
+    if (jeu.getIndex() < 8) {
+        SDL_RenderCopy(renderer, im_guideb.getTexture(), nullptr, &rectGuide);
+    } else {
+        SDL_RenderCopy(renderer, im_guidem.getTexture(), nullptr, &rectGuide);
+    }
     // Afficher les coeurs du boss
 
     int coreBoss = jeu.getConstBoss().getLife();

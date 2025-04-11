@@ -34,7 +34,7 @@ void Player::up(const Map &m)
 		y--;
 }
 
-void Player::teleportToOppositeDoor(const Map &m) {   
+void Player::teleportToOppositeDoor() {   
 
     int X = getX();
     int Y = getY();
@@ -105,7 +105,7 @@ void Player::testRegressionPlayer() {
     cout<<"Test déplacement haut : OK"<<endl;
 
     cout<<"Test téléportation"<<endl;
-    p.teleportToOppositeDoor(m);
+    p.teleportToOppositeDoor();
     assert((p.getX() == 28 || p.getX() == 1) && p.getY() == 9);
     cout<<"Test téléportation : OK"<<endl;
 

@@ -50,6 +50,10 @@ public:
     bool getBossDefeated() const;
     int getIndex() const;
 
+    void guideToPlayer();
+    void playerLifeManagement();
+    void guideVillager();
+
     /**
      * @brief Permet de changer à la variable quit
      * @param q Nouvelle valeur de quit (true pour quitter, false pour continuer)

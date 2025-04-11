@@ -73,12 +73,13 @@ bool Game::keyboardAction(const char key)
 void Game::reset(){
     ply.reset();
     srand(time(NULL));
-    mapIndex = 0;
+    mapIndex = 7;
     int numberOfMaps = Map::getNumberOfMaps();
     for (int i = 1; i <= numberOfMaps; ++i) {
         maps.emplace_back(i);
     }
 }
+
 
 void Game::automaticActions()
 {
@@ -89,16 +90,16 @@ void Game::automaticActions()
         temp = true;
     }
     
+    if (mapIndex < 8) {
+        guideToPlayer();
+    }
 
-    if (last_x_ply!=ply.getX() || last_y_ply!=ply.getY()){
-        guide.setX(last_x_ply);
-        guide.setY(last_y_ply);
-        last_x_ply = ply.getX();
-        last_y_ply = ply.getY();
+    if (mapIndex == 8){
+        guideVillager();
     }
 
     if (map.isOnDoor(ply.getX(), ply.getY())) {
-        ply.teleportToOppositeDoor(map);  // TP aux bonnes coordonnées
+        ply.teleportToOppositeDoor();  // TP aux bonnes coordonnées
         switchMap();  // Change la carte
         start = current_time;
     }
@@ -113,16 +114,7 @@ void Game::automaticActions()
         itemsCollected++; // Incrémente le compteur d'objets récupérés
     }
 
-    if (ply.getLives() <= 0) {
-        ply.setIsDead(true);
-    }
-
-    if (ply.isDeadPlayer()) {
-        mapIndex = 10;
-        ply.teleportToOppositeDoor(map);
-        ply.setIsDead(false);
-    }
-
+    playerLifeManagement();
 
     if (mapIndex == 2) {
         map.Level1(start);
@@ -157,6 +149,41 @@ void Game::automaticActions()
         Level3(start);
     }
 
+}
+
+void Game::playerLifeManagement() {
+   
+    if (ply.getLives() <= 0) {
+        ply.setIsDead(true);
+    }
+
+    if (ply.isDeadPlayer()) {
+        mapIndex = 10;
+        ply.teleportToOppositeDoor();
+        ply.setIsDead(false);
+    }
+}
+
+
+void Game::guideToPlayer(){
+    if (last_x_ply!=ply.getX() || last_y_ply!=ply.getY()){
+        guide.setX(last_x_ply);
+        guide.setY(last_y_ply);
+        last_x_ply = ply.getX();
+        last_y_ply = ply.getY();
+    }
+}
+
+void Game::guideVillager(){
+    int x = 15;
+    int y = 10;
+    static bool guideReplaced = false;
+    if(!guideReplaced){
+        guide.setX(x);
+        guide.setY(y);
+        guideReplaced = true;
+    }
+    guide.moveToPosition(maps[mapIndex], 0, 9);
 }
 
 void Game::Level3(time_t start) {

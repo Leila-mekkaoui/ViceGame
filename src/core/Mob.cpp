@@ -1,5 +1,7 @@
 #include "Mob.h"
 #include <stdlib.h>
+#include <iostream>
+using namespace std;
 
 
 Mob::Mob() : m_x(1), m_y(1), m_dir(0), m_moveCounter(0){}
@@ -73,6 +75,38 @@ void Mob::moveToPlayer(const Map &map, const Player &player)
         }
     }
 }
+
+void Mob::moveToPosition(const Map &map, int x, int y)
+{
+    if (m_moveCounter < MOVE_DELAY)
+    {
+        m_moveCounter++;
+        return;
+    }
+    m_moveCounter = 0;
+
+    int dx = x - m_x;
+    int dy = y - m_y;
+
+    if (dx != 0 || dy != 0)
+    {
+        if (dx > 0) {
+            m_x++;
+        }
+        else if (dx < 0) {
+            m_x--; 
+        }
+
+        if (dy > 0) {
+            m_y++;  // bas
+        }
+        else if (dy < 0) {
+            m_y--;  // haut
+        }
+    }
+}
+
+
 
 void Mob::moveAuto(const Map &map)
 {
