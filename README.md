@@ -3,24 +3,24 @@ Notre jeu
 
 ## Commande Makefile
 <!-- potentioellement ajouté des commande pour créer les executable en commun des deux versions -->
-make docu :
+`make docu` :
     créer la documentation doxygen du projet sous forme de site
 
-make bin/txt:
+`make bin/txt`:
     créer l'executable de la version console
-make bin/sdl :
+`make bin/sdl` :
     créer l'executable de la version graphique
-make bin/test :
+`make bin/test` :
     créer l'executable des test de regression
 
-make run-test :
+`make run-test` :
     lance les test de regressions
-make run-sdl :
+`make run-sdl` :
     compile et lance le jeu version graphique
-make run-txt :
+`make run-txt` :
     compile et lance le jeu version console
 
-make clean :
+`make clean` :
     nettoie la documentation et tous les .o
 
 
