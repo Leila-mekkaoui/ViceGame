@@ -73,7 +73,7 @@ bool Game::keyboardAction(const char key)
 void Game::reset(){
     ply.reset();
     srand(time(NULL));
-    mapIndex = 7;
+    mapIndex = 0;
     int numberOfMaps = Map::getNumberOfMaps();
     for (int i = 1; i <= numberOfMaps; ++i) {
         maps.emplace_back(i);
