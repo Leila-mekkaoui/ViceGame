@@ -1,30 +1,54 @@
 # ViceGameLIFAPCD
 Notre jeu 
 
-## Commande Makefile
-<!-- potentioellement ajouté des commande pour créer les executable en commun des deux versions -->
-`make docu` :
-    créer la documentation doxygen du projet sous forme de site
-
-`make bin/txt`:
-    créer l'executable de la version console
-`make bin/sdl` :
-    créer l'executable de la version graphique
-`make bin/test` :
-    créer l'executable des test de regression
-
-`make run-test` :
-    lance les test de regressions
-`make run-sdl` :
-    compile et lance le jeu version graphique
-`make run-txt` :
-    compile et lance le jeu version console
-
-`make clean` :
-    nettoie la documentation et tous les .o
-
 ## Explication des formats
 "Fichiers des données : format clair et approprié, bien spécifié dans la documentation"
 
 ## Manuel d'utilisation de l'application
-"Manuel d'utilisation de l'application (organisation des dossiers, compilation et exécution, utilisation et but de l'application, fonctionnalités, etc.)"
+### Organisation des dossiers
+- `src/` : Contient le code source du projet.
+- `bin/` : Contient les exécutables générés.
+- `doc/` : Contient la documentation générée par Doxygen.
+- `data/` : Contient les fichiers de données nécessaires au jeu.
+- `test/` : Contient les fichiers pour les tests de régression.
+
+### Compilation et exécution
+1. **Générer les exécutables :**
+   - Pour la version console : `make bin/txt`
+   - Pour la version graphique : `make bin/sdl`
+   - Pour les tests de régression : `make bin/test`
+
+2. **Lancer le jeu :**
+   - Version console : `make run-txt`
+   - Version graphique : `make run-sdl`
+
+3. **Lancer les tests de régression :**
+   - `make run-test`
+
+4. **Nettoyer le projet :**
+   - Supprimer les fichiers temporaires et la documentation : `make clean`
+
+5. **Générer la documentation :**
+   - `make docu`
+
+### Utilisation et but de l'application
+Le jeu **ViceGameLIFAPCD** est un projet éducatif visant à démontrer les concepts de programmation avancée. Il propose deux versions :
+- Une version console pour une expérience textuelle.
+- Une version graphique utilisant SDL pour une expérience visuelle.
+
+### Fonctionnalités
+- **Version console :**
+- Interface textuelle simple.
+- Support des interactions avec le clavier pour jouer.
+
+- **Version graphique :**
+- Interface utilisateur avec des graphismes.
+- Support des interactions avec le clavier pour jouer. (touche supplémentaire par rapport à la version console)
+
+- **Tests de régression :**
+- flm
+
+### Prérequis
+- on doit voir toutes les librairies installées ici
+- La bibliothèque SDL2 pour la version graphique.
+- L'outil `make` pour la gestion des commandes.
