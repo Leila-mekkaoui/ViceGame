@@ -7,10 +7,12 @@ Notre jeu
 ## Manuel d'utilisation de l'application
 ### Organisation des dossiers
 - `src/` : Contient le code source du projet.
-- `bin/` : Contient les exécutables générés.
+- `src/core/` : Contient les fichiers sources du coeur du jeu.
+- `src/txt/` : Contient les fichiers spécifiques à la version console.
+- `src/sdl/` : Contient les fichiers spécifiques à la version graphique utilisant SDL.
+- `bin/` : Contient les exécutables générés par le make.
 - `doc/` : Contient la documentation générée par Doxygen.
-- `data/` : Contient les fichiers de données nécessaires au jeu.
-- `test/` : Contient les fichiers pour les tests de régression.
+- `assets/` : Contient les assets nécessaires au jeu.
 
 ### Compilation et exécution
 1. **Générer les exécutables :**
