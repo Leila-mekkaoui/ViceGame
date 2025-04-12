@@ -123,6 +123,8 @@ public:
     void Level3(time_t start); // Méthode pour suivre le niveau du boss
 
     Dialogue &getDialogue(); // Add a method to access the Dialogue object
+
+    void loadDialoguesForMap(int mapIndex); // Load dialogues for the current map
 };
 
 inline const Player &Game::getConstPly() const {return ply;}

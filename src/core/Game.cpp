@@ -5,50 +5,7 @@ using namespace std;
 
 Game::Game() : dialogue() {
     reset();
-    if (mapIndex==0){
-        dialogue.addDialogue("Oh tu es reveillé !");
-        dialogue.addDialogue("Je me presente, je suis le guide");
-        dialogue.addDialogue("Tu es dans un monde de magie et de mystère");
-        dialogue.addDialogue("Tu dois te battre contre des monstres et des ennemis pour proteger notre mondu du terrible Vice");
-        dialogue.addDialogue("Tu es le seul espoir de ce monde, mais je suis la pour t'aider");
-        dialogue.addDialogue("Je vais te montrer le chemin et à chaque Boss vaincu je capturerai le vice en moi");
-    }
-    if (mapIndex==1){      
-        dialogue.addDialogue("Des que tu passera la prochaine porte Le Gourmand Paresseux activera ces pieges ");
-        dialogue.addDialogue("Des que la porte apparetre passe vite et je capturerai le vice en moi");
-        
-    }
-    if (mapIndex==3){       
-        dialogue.addDialogue("Bien jouer, tu as vaincu le Gourmand Paresseux");
-        dialogue.addDialogue("Je vais capturer le vice en moi et je vais te montrer le chemin");
-        dialogue.addDialogue("Aie... sa me fait mal a la tete de capturer le vice");
-        dialogue.addDialogue("Le prochain Boss est le trio de l'avarice,la luxure et l'orgeuil");
-        dialogue.addDialogue("Recuperer les 3 objets et grace a eux je renfermerai le vice en moi");
-        
-    }
-    if (mapIndex==5){     
-        dialogue.addDialogue("Bravo on avance bien dans l'aventure");
-        dialogue.addDialogue("Le prochain Boss est le Demon de la colere et de l'orgeuil");
-        dialogue.addDialogue("J'ai entendu dire qu'il est tres puissant, mais si tu reussi à toucher les cranes...");
-        dialogue.addDialogue("Des precedents combats, tu lui infligeras des degats");
-        
-    }
-    if(mapIndex==7){
-        dialogue.addDialogue("Tu l'as fais, tu as vaincu le Demon de la colere et de l'orgeuil");
-        dialogue.addDialogue("On a reussi à capturer tout le vice en moi");
-        dialogue.addDialogue("J'ai très mal à la tete je pense que je dois me reposer");
-        dialogue.addDialogue("Part en direction du village, je te recompensserai");
-    }
-    if(mapIndex==8){
-        dialogue.addDialogue("AAAAAAAAAAAAAAAAAAAAAAAAAAAH LE VIIIIIICE EST EN MOI");
-        dialogue.addDialogue("Je suis le guide mais je suis aussi le VIIIIIIIIIIIIIICEEEEE HAHAHAHAHAHHAHAHAHA");
-        dialogue.addDialogue("JE VAIS NOIRCIR CE MONDE DE L'ENFER");
-        dialogue.addDialogue("VIENS ME TROUVER SI TU ES LE REEL SAUVEUR DE CE MONDE");
-    }
-    
-
-
-    
+    loadDialoguesForMap(mapIndex); // Charge les dialogues pour la carte initiale
 }
 
 void Game::setQuit(bool p){
@@ -243,53 +200,48 @@ void Game::Level3(time_t start) {
     }
 }
 
-void Game::switchMap()
-{
-    if (mapIndex < static_cast<int>(maps.size()) - 1) {  
-        mapIndex++;
-        dialogue.clearDialogues(); // Clear previous dialogues
 
-        // Add dialogues for the new map
-        if (mapIndex==0){
-            dialogue.addDialogue("Oh tu es reveillé !");
-            dialogue.addDialogue("Je me presente, je suis le guide");
-            dialogue.addDialogue("Tu es dans un monde de magie et de mystère");
-            dialogue.addDialogue("Tu dois te battre contre des monstres et des ennemis pour proteger notre mondu du terrible Vice");
-            dialogue.addDialogue("Tu es le seul espoir de ce monde, mais je suis la pour t'aider");
-            dialogue.addDialogue("Je vais te montrer le chemin et à chaque Boss vaincu je capturerai le vice en moi");
-        }
-        if (mapIndex==1){      
-            dialogue.addDialogue("Des que tu passera la prochaine porte Le Gourmand Paresseux activera ces pieges ");
-            dialogue.addDialogue("Des que la porte apparetre passe vite et je capturerai le vice en moi");
-            
-        }
-        if (mapIndex==3){       
-            dialogue.addDialogue("Bien jouer, tu as vaincu le Gourmand Paresseux");
-            dialogue.addDialogue("Je vais capturer le vice en moi et je vais te montrer le chemin");
-            dialogue.addDialogue("Aie... sa me fait mal a la tete de capturer le vice");
-            dialogue.addDialogue("Le prochain Boss est le trio de l'avarice,la luxure et l'orgeuil");
-            dialogue.addDialogue("Recuperer les 3 objets et grace a eux je renfermerai le vice en moi");
-            
-        }
-        if (mapIndex==5){     
-            dialogue.addDialogue("Bravo on avance bien dans l'aventure");
-            dialogue.addDialogue("Le prochain Boss est le Demon de la colere et de l'orgeuil");
-            dialogue.addDialogue("J'ai entendu dire qu'il est tres puissant, mais si tu reussi à toucher les cranes...");
-            dialogue.addDialogue("Des precedents combats, tu lui infligeras des degats");
-            
-        }
-        if(mapIndex==7){
-            dialogue.addDialogue("Tu l'as fais, tu as vaincu le Demon de la colere et de l'orgeuil");
-            dialogue.addDialogue("On a reussi à capturer tout le vice en moi");
-            dialogue.addDialogue("J'ai très mal à la tete je pense que je dois me reposer");
-            dialogue.addDialogue("Part en direction du village, je te recompensserai");
-        }
-        if(mapIndex==8){
-            dialogue.addDialogue("AAAAAAAAAAAAAAAAAAAAAAAAAAAH LE VIIIIIICE EST EN MOI");
-            dialogue.addDialogue("Je suis le guide mais je suis aussi le VIIIIIIIIIIIIIICEEEEE HAHAHAHAHAHHAHAHAHA");
-            dialogue.addDialogue("JE VAIS NOIRCIR CE MONDE DE L'ENFER");
-            dialogue.addDialogue("VIENS ME TROUVER SI TU ES LE REEL SAUVEUR DE CE MONDE");
-        }
+void Game::loadDialoguesForMap(int mapIndex) {
+    dialogue.clearDialogues(); // Efface les dialogues précédents
+
+    if (mapIndex == 0) {
+        dialogue.addDialogue("Oh tu es reveillé !");
+        dialogue.addDialogue("Je me presente, je suis le guide");
+        dialogue.addDialogue("Tu es dans un monde de magie et de mystère");
+        dialogue.addDialogue("Tu dois te battre contre des monstres et des ennemis pour proteger notre mondu du terrible Vice");
+        dialogue.addDialogue("Tu es le seul espoir de ce monde, mais je suis la pour t'aider");
+        dialogue.addDialogue("Je vais te montrer le chemin et à chaque Boss vaincu je capturerai le vice en moi");
+    } else if (mapIndex == 1) {
+        dialogue.addDialogue("Des que tu passera la prochaine porte Le Gourmand Paresseux activera ces pieges ");
+        dialogue.addDialogue("Des que la porte apparetre passe vite et je capturerai le vice en moi");
+    } else if (mapIndex == 3) {
+        dialogue.addDialogue("Bien jouer, tu as vaincu le Gourmand Paresseux");
+        dialogue.addDialogue("Je vais capturer le vice en moi et je vais te montrer le chemin");
+        dialogue.addDialogue("Aie... sa me fait mal a la tete de capturer le vice");
+        dialogue.addDialogue("Le prochain Boss est le trio de l'avarice,la luxure et l'orgeuil");
+        dialogue.addDialogue("Recuperer les 3 objets et grace a eux je renfermerai le vice en moi");
+    } else if (mapIndex == 5) {
+        dialogue.addDialogue("Bravo on avance bien dans l'aventure");
+        dialogue.addDialogue("Le prochain Boss est le Demon de la colere et de l'orgeuil");
+        dialogue.addDialogue("J'ai entendu dire qu'il est tres puissant, mais si tu reussi à toucher les cranes...");
+        dialogue.addDialogue("Des precedents combats, tu lui infligeras des degats");
+    } else if (mapIndex == 7) {
+        dialogue.addDialogue("Tu l'as fais, tu as vaincu le Demon de la colere et de l'orgeuil");
+        dialogue.addDialogue("On a reussi à capturer tout le vice en moi");
+        dialogue.addDialogue("J'ai très mal à la tete je pense que je dois me reposer");
+        dialogue.addDialogue("Part en direction du village, je te recompensserai");
+    } else if (mapIndex == 8) {
+        dialogue.addDialogue("AAAAAAAAAAAAAAAAAAAAAAAAAAAH LE VIIIIIICE EST EN MOI");
+        dialogue.addDialogue("Je suis le guide mais je suis aussi le VIIIIIIIIIIIIIICEEEEE HAHAHAHAHAHHAHAHAHA");
+        dialogue.addDialogue("JE VAIS NOIRCIR CE MONDE DE L'ENFER");
+        dialogue.addDialogue("VIENS ME TROUVER SI TU ES LE REEL SAUVEUR DE CE MONDE");
+    }
+}
+
+void Game::switchMap() {
+    if (mapIndex < static_cast<int>(maps.size()) - 1) {
+        mapIndex++;
+        loadDialoguesForMap(mapIndex); // Charge les dialogues pour la nouvelle carte
     }
 }
 
