@@ -54,8 +54,16 @@ private:
     SDLSprite im_heartd; 
     SDLSprite im_heartb;
 
+    SDLSprite im_arbalet;
+    SDLSprite im_arch;
+    SDLSprite im_cavalier;
+    SDLSprite im_monster;
+
     std::set<std::pair<int, int>> collectedObjects;
     std::map<std::pair<int, int>, int> objectTypes;  
+
+    std::map<std::pair<int, int>, int> villagerTypes;
+    
 
     // bool mouse;
     // bool key;

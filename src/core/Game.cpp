@@ -66,6 +66,10 @@ void Game::automaticActions()
         start = current_time;
         temp = true;
     }
+
+    if(mapIndex == 7) {
+        
+    }
     
     if (mapIndex < 8) {
         guideToPlayer();
@@ -73,6 +77,10 @@ void Game::automaticActions()
 
     if (mapIndex == 8){
         guideVillager();
+    }
+
+    if (mapIndex == 9) {
+        guideFinal();
     }
 
     if (map.isOnDoor(ply.getX(), ply.getY())) {
@@ -167,6 +175,16 @@ void Game::guideVillager(){
     }
 }
 
+void Game::guideFinal(){
+    guideExit = false;
+    static bool guideReplaced = false;
+    if(!guideReplaced){
+        guide.setX(15);
+        guide.setY(10);
+        guideReplaced = true;
+    }
+}
+
 bool Game::getGuideExit() const {
     return guideExit;
 }
@@ -243,6 +261,8 @@ void Game::loadDialoguesForMap(int mapIndex) {
         dialogue.addDialogue("Je suis le guide mais je suis aussi le VIIIIIIIIIIIIIICEEEEE HAHAHAHAHAHHAHAHAHA");
         dialogue.addDialogue("JE VAIS NOIRCIR CE MONDE DE L'ENFER");
         dialogue.addDialogue("VIENS ME TROUVER SI TU ES LE RÉEL SAUVEUR DE CE MONDE");
+    } else if (mapIndex == 9) {
+        dialogue.addDialogue("I AM THE GUIDE. BLADE OF ICI. AND I HAVE NEVER KNOWN DEFEAT");
     }
 }
 

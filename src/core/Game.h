@@ -32,6 +32,7 @@ private:
     Mob knight;
     Mob skeleton;
     Mob guide;
+
     bool guideExit = false;
     Boss boss;
     bool bossCleared = false; //peut etre pas utile de carrément le mettre ds le h
@@ -54,6 +55,7 @@ public:
     void guideToPlayer();
     void playerLifeManagement();
     void guideVillager();
+    void guideFinal();
     bool getGuideExit() const; // Accesseur pour guideExit
 
     /**
