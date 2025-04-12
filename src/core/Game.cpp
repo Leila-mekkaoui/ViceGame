@@ -50,7 +50,7 @@ bool Game::keyboardAction(const char key)
 void Game::reset(){
     ply.reset();
     srand(time(NULL));
-    mapIndex = 0;
+    mapIndex = 7;
     int numberOfMaps = Map::getNumberOfMaps();
     for (int i = 1; i <= numberOfMaps; ++i) {
         maps.emplace_back(i);
@@ -152,15 +152,23 @@ void Game::guideToPlayer(){
 }
 
 void Game::guideVillager(){
-    int x = 15;
-    int y = 10;
     static bool guideReplaced = false;
     if(!guideReplaced){
-        guide.setX(x);
-        guide.setY(y);
+        guide.setX(20);
+        guide.setY(18);
         guideReplaced = true;
     }
+    
+    guide.moveToPosition(maps[mapIndex], 15, 10);
     guide.moveToPosition(maps[mapIndex], 0, 9);
+
+    if (guide.getX() == 0 && guide.getY() == 9) {
+        guideExit = true;
+    }
+}
+
+bool Game::getGuideExit() const {
+    return guideExit;
 }
 
 void Game::Level3(time_t start) {

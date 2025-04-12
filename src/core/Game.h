@@ -32,6 +32,7 @@ private:
     Mob knight;
     Mob skeleton;
     Mob guide;
+    bool guideExit = false;
     Boss boss;
     bool bossCleared = false; //peut etre pas utile de carrément le mettre ds le h
     int last_x_ply = 1;
@@ -53,6 +54,7 @@ public:
     void guideToPlayer();
     void playerLifeManagement();
     void guideVillager();
+    bool getGuideExit() const; // Accesseur pour guideExit
 
     /**
      * @brief Permet de changer à la variable quit

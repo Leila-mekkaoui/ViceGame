@@ -303,7 +303,10 @@ void SDLGame::sdlDisplay()
     if (jeu.getIndex() < 8) {
         SDL_RenderCopy(renderer, im_guideb.getTexture(), nullptr, &rectGuide);
     } else {
-        SDL_RenderCopy(renderer, im_guidem.getTexture(), nullptr, &rectGuide);
+        if(jeu.getGuideExit() == false) {
+            SDL_RenderCopy(renderer, im_guidem.getTexture(), nullptr, &rectGuide);
+        }
+
     }
     // Afficher les coeurs du boss
 
