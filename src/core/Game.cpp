@@ -208,7 +208,7 @@ void Game::loadDialoguesForMap(int mapIndex) {
         dialogue.addDialogue("Oh tu es reveillé !");
         dialogue.addDialogue("Je me presente, je suis le guide");
         dialogue.addDialogue("Tu es dans un monde de magie et de mystère");
-        dialogue.addDialogue("Tu dois te battre contre des monstres et des ennemis pour proteger notre mondu du terrible Vice");
+        dialogue.addDialogue("Tu dois te battre contre des monstres et des ennemis pour proteger notre monde du terrible Vice");
         dialogue.addDialogue("Tu es le seul espoir de ce monde, mais je suis la pour t'aider");
         dialogue.addDialogue("Je vais te montrer le chemin et à chaque Boss vaincu je capturerai le vice en moi");
     } else if (mapIndex == 1) {
