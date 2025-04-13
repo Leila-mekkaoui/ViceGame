@@ -50,7 +50,7 @@ bool Game::keyboardAction(const char key)
 void Game::reset(){
     ply.reset();
     srand(time(NULL));
-    mapIndex = 0;
+    mapIndex = 7;
     int numberOfMaps = Map::getNumberOfMaps();
     for (int i = 1; i <= numberOfMaps; ++i) {
         maps.emplace_back(i);
@@ -66,6 +66,10 @@ void Game::automaticActions()
         start = current_time;
         temp = true;
     }
+
+    if(mapIndex == 7) {
+        
+    }
     
     if (mapIndex < 8) {
         guideToPlayer();
@@ -73,6 +77,10 @@ void Game::automaticActions()
 
     if (mapIndex == 8){
         guideVillager();
+    }
+
+    if (mapIndex == 9) {
+        guideFinal();
     }
 
     if (map.isOnDoor(ply.getX(), ply.getY())) {
@@ -152,15 +160,33 @@ void Game::guideToPlayer(){
 }
 
 void Game::guideVillager(){
-    int x = 15;
-    int y = 10;
     static bool guideReplaced = false;
     if(!guideReplaced){
-        guide.setX(x);
-        guide.setY(y);
+        guide.setX(20);
+        guide.setY(18);
         guideReplaced = true;
     }
+    
+    guide.moveToPosition(maps[mapIndex], 15, 10);
     guide.moveToPosition(maps[mapIndex], 0, 9);
+
+    if (guide.getX() == 0 && guide.getY() == 9) {
+        guideExit = true;
+    }
+}
+
+void Game::guideFinal(){
+    guideExit = false;
+    static bool guideReplaced = false;
+    if(!guideReplaced){
+        guide.setX(15);
+        guide.setY(10);
+        guideReplaced = true;
+    }
+}
+
+bool Game::getGuideExit() const {
+    return guideExit;
 }
 
 void Game::Level3(time_t start) {
@@ -205,36 +231,38 @@ void Game::loadDialoguesForMap(int mapIndex) {
     dialogue.clearDialogues(); // Efface les dialogues précédents
 
     if (mapIndex == 0) {
-        dialogue.addDialogue("Oh tu es reveillé !");
-        dialogue.addDialogue("Je me presente, je suis le guide");
-        dialogue.addDialogue("Tu es dans un monde de magie et de mystère");
-        dialogue.addDialogue("Tu dois te battre contre des monstres et des ennemis pour proteger notre monde du terrible Vice");
-        dialogue.addDialogue("Tu es le seul espoir de ce monde, mais je suis la pour t'aider");
-        dialogue.addDialogue("Je vais te montrer le chemin et à chaque Boss vaincu je capturerai le vice en moi");
+        dialogue.addDialogue("Oh tu es réveillé !");
+        dialogue.addDialogue("Je me présente, je suis le guide");
+        dialogue.addDialogue("Tu es dans un monde de magie et de mystères");
+        dialogue.addDialogue("Tu dois te battre contre des monstres et des ennemis pour protéger notre monde du terrible Vice");
+        dialogue.addDialogue("Tu es le seul espoir de ce monde, mais je suis là pour t'aider");
+        dialogue.addDialogue("Je vais te montrer le chemin et à chaque Boss vaincu, je capturerai le vice en moi");
     } else if (mapIndex == 1) {
-        dialogue.addDialogue("Des que tu passera la prochaine porte Le Gourmand Paresseux activera ces pieges ");
-        dialogue.addDialogue("Des que la porte apparetre passe vite et je capturerai le vice en moi");
+        dialogue.addDialogue("Dès que tu passeras la prochaine porte le Gourmand Paresseux activera ses pièges ");
+        dialogue.addDialogue("Dès que la porte apparaîtra passe vite et je capturerai le vice en moi");
     } else if (mapIndex == 3) {
-        dialogue.addDialogue("Bien jouer, tu as vaincu le Gourmand Paresseux");
+        dialogue.addDialogue("Bien joué, tu as vaincu le Gourmand Paresseux");
         dialogue.addDialogue("Je vais capturer le vice en moi et je vais te montrer le chemin");
-        dialogue.addDialogue("Aie... sa me fait mal a la tete de capturer le vice");
-        dialogue.addDialogue("Le prochain Boss est le trio de l'avarice,la luxure et l'orgeuil");
-        dialogue.addDialogue("Recuperer les 3 objets et grace a eux je renfermerai le vice en moi");
+        dialogue.addDialogue("Aie... ça me fait mal à la tête de capturer le vice");
+        dialogue.addDialogue("Le prochain Boss est le trio de l'avarice, la luxure et l'orgeuil");
+        dialogue.addDialogue("Recupérer les 3 objets et grâce à eux je renfermerai le vice en moi");
     } else if (mapIndex == 5) {
         dialogue.addDialogue("Bravo on avance bien dans l'aventure");
-        dialogue.addDialogue("Le prochain Boss est le Demon de la colere et de l'orgeuil");
-        dialogue.addDialogue("J'ai entendu dire qu'il est tres puissant, mais si tu reussi à toucher les cranes...");
-        dialogue.addDialogue("Des precedents combats, tu lui infligeras des degats");
+        dialogue.addDialogue("Le prochain Boss est le Démon de la colère et de l'orgueil");
+        dialogue.addDialogue("J'ai entendu dire qu'il est très puissant, mais si tu réussis à toucher les crânes...");
+        dialogue.addDialogue("Des précédents combats, tu lui infligeras des dégats");
     } else if (mapIndex == 7) {
-        dialogue.addDialogue("Tu l'as fais, tu as vaincu le Demon de la colere et de l'orgeuil");
-        dialogue.addDialogue("On a reussi à capturer tout le vice en moi");
-        dialogue.addDialogue("J'ai très mal à la tete je pense que je dois me reposer");
-        dialogue.addDialogue("Part en direction du village, je te recompensserai");
+        dialogue.addDialogue("Tu l'as fait, tu as vaincu le Démon de la colère et de l'orgueil");
+        dialogue.addDialogue("On a réussi à capturer tout le vice en moi");
+        dialogue.addDialogue("J'ai très mal à la tête je pense que je dois me reposer");
+        dialogue.addDialogue("Part en direction du village, je te récompenserai");
     } else if (mapIndex == 8) {
         dialogue.addDialogue("AAAAAAAAAAAAAAAAAAAAAAAAAAAH LE VIIIIIICE EST EN MOI");
         dialogue.addDialogue("Je suis le guide mais je suis aussi le VIIIIIIIIIIIIIICEEEEE HAHAHAHAHAHHAHAHAHA");
         dialogue.addDialogue("JE VAIS NOIRCIR CE MONDE DE L'ENFER");
-        dialogue.addDialogue("VIENS ME TROUVER SI TU ES LE REEL SAUVEUR DE CE MONDE");
+        dialogue.addDialogue("VIENS ME TROUVER SI TU ES LE RÉEL SAUVEUR DE CE MONDE");
+    } else if (mapIndex == 9) {
+        dialogue.addDialogue("I AM THE GUIDE. BLADE OF ICI. AND I HAVE NEVER KNOWN DEFEAT");
     }
 }
 

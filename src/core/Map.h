@@ -28,6 +28,7 @@ private:
         TP ='?',
         OBJET = 'o',
         SKELET = 'S',
+        VILLAGER = 'V',
     };
     int m_dimx = 31; //largeur de la carte
     int m_dimy = 20; // hauteur de la carte

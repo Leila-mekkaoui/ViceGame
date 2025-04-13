@@ -188,10 +188,10 @@ char m_maps[11][20][31] = {
     {   // Map transi  village [8]
         "##############################",
         "#                            #",
+        "# ###                  V     #",
+        "# ###                    V   #",
         "# ###                        #",
-        "# ###                        #",
-        "# ###                        #",
-        "#                            #",
+        "#       V                    #",
         "#                            #",
         "#                            #",
         "#                            #",
@@ -201,7 +201,7 @@ char m_maps[11][20][31] = {
         "#                            #",
         "#                            #",
         "#                            #",
-        "#                            #",
+        "#     V                      #",
         "#                            #",
         "#                            #",
         "#                            #",
@@ -294,6 +294,7 @@ Map::Map(int num) {
                 case '!':m_map[x][y] = WARNING; break;
                 case 'X':m_map[x][y] = TRAP; break;
                 case 'o': m_map[x][y] = OBJET; break;
+                case 'V': m_map[x][y] = VILLAGER; break;
             }
         }
     

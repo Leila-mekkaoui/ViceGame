@@ -88,12 +88,17 @@ SDLGame::SDLGame() : jeu()
     im_knight.loadFromFile("boss1.png", renderer);
     im_skeleton.loadFromFile("andrew.png", renderer);
 
-        im_guideb.loadFromFile("guideb.png", renderer);
-        im_guidem.loadFromFile("guidem.png", renderer);
+    im_guideb.loadFromFile("guideb.png", renderer);
+    im_guidem.loadFromFile("guidem.png", renderer);
 
     im_heartb.loadFromFile("heartb.png", renderer);
     im_heartd.loadFromFile("heartd.png", renderer);
     im_heartp.loadFromFile("heartp.png", renderer);
+
+    im_arbalet.loadFromFile("arbalet.png", renderer);
+    im_arch.loadFromFile("arch.png", renderer);
+    im_cavalier.loadFromFile("cavalier.png", renderer);
+    im_monster.loadFromFile("monster.png", renderer);
 
     // Initialize font with fallback paths
     font = TTF_OpenFont("assets/DejaVuSansCondensed.ttf", 24); // Check in assets folder
@@ -144,6 +149,11 @@ SDLGame::~SDLGame() {
     im_heartp.~SDLSprite();
     im_heartd.~SDLSprite();
     im_heartb.~SDLSprite();
+
+    im_arbalet.~SDLSprite();
+    im_arch.~SDLSprite();
+    im_cavalier.~SDLSprite();
+    im_monster.~SDLSprite();
 
     // Puis les autres ressources SDL
     if (font) {
@@ -226,6 +236,32 @@ void SDLGame::sdlDisplay()
             
                 collectedObjects.insert(position);
             }
+            else if (map.getXY(x, y) == 'V') {
+                std::pair<int, int> position = {x, y};
+
+                if (villagerTypes.find(position) == villagerTypes.end()) {
+                    villagerTypes[position] = currentObjectType;
+                    currentObjectType++;
+                    if (currentObjectType > 4) currentObjectType = 1; // Limitez à 2 types pour les villageois
+                }
+
+                int villagerType = villagerTypes[position];
+
+                switch (villagerType) {
+                    case 1:
+                        im_arbalet.draw(renderer, x * SPRITE_SIZE, y * SPRITE_SIZE, SPRITE_SIZE, SPRITE_SIZE);
+                        break;
+                    case 2:
+                        im_arch.draw(renderer, x * SPRITE_SIZE, y * SPRITE_SIZE, SPRITE_SIZE, SPRITE_SIZE);
+                        break;
+                    case 3:
+                        im_cavalier.draw(renderer, x * SPRITE_SIZE, y * SPRITE_SIZE, SPRITE_SIZE, SPRITE_SIZE);
+                        break;
+                    case 4:
+                        im_monster.draw(renderer, x * SPRITE_SIZE, y * SPRITE_SIZE, SPRITE_SIZE, SPRITE_SIZE);
+                        break;
+                }
+            }
                         
             
         }
@@ -303,7 +339,10 @@ void SDLGame::sdlDisplay()
     if (jeu.getIndex() < 8) {
         SDL_RenderCopy(renderer, im_guideb.getTexture(), nullptr, &rectGuide);
     } else {
-        SDL_RenderCopy(renderer, im_guidem.getTexture(), nullptr, &rectGuide);
+        if(jeu.getGuideExit() == false) {
+            SDL_RenderCopy(renderer, im_guidem.getTexture(), nullptr, &rectGuide);
+        }
+
     }
     // Afficher les coeurs du boss
 
