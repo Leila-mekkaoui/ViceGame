@@ -51,6 +51,30 @@ Map::Map(int num) {
 }
 
 
+// void Map::reset(int num) { 
+//     m_map.resize(m_dimx); //définit les dimensions du tableau de veccteurs
+//     for (int i = 0; i < m_dimx; ++i) {
+//         m_map[i].resize(m_dimy);
+//     } 
+//     const char (*selected_map)[31] = m_maps[num - 1];
+//     for (int x = 0; x < m_dimx; ++x)
+//         for (int y = 0; y < m_dimy; ++y)
+//         {
+//             switch (selected_map[y][x]) // remplit le tableau de vecteurs en fonction du caractere 
+//             {
+//                 case '#': m_map[x][y] = WALL; break;
+//                 case '.': m_map[x][y] = DOT; break;
+//                 case ' ': m_map[x][y] = SPACE; break;
+//                 case '|': m_map[x][y] = DOOR; break;
+//                 case '!':m_map[x][y] = WARNING; break;
+//                 case 'X':m_map[x][y] = TRAP; break;
+//                 case 'o': m_map[x][y] = OBJET; break;
+//                 case 'V': m_map[x][y] = VILLAGER; break;
+//             }
+//         }
+// }
+
+
 int Map::getIdentifiant() const{
     return identifiant;
 }
@@ -392,7 +416,7 @@ void Map::ClearBossNiveau3() {
 void Map::finalboss_traps(time_t start){
     for (int i = 0; i<31; i++){
         for(int j = 0; j< 20; j++){
-            if (!(i>10 && j>5 && i<20 && j<13)){
+            if (!(i>12 && j>7 && i<18 && j<13)){
                 setWarning(i,j);
             }
         }
