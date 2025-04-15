@@ -47,16 +47,29 @@ bool Game::keyboardAction(const char key)
     return true;
 }
 
-void Game::reset(){
+void Game::reset() {
     ply.reset();
     srand(time(NULL));
-    mapIndex = 9;
+    mapIndex = 0;
+    itemsCollected = 0;
+    temp = false;
+    guideExit = false;
+    bossCleared = false;
+
+    maps.clear();
+
     int numberOfMaps = Map::getNumberOfMaps();
     for (int i = 1; i <= numberOfMaps; ++i) {
         maps.emplace_back(i);
     }
-}
 
+    last_x_ply = ply.getX();
+    last_y_ply = ply.getY();
+    guide.setX(last_x_ply);
+    guide.setY(last_y_ply);
+
+    loadDialoguesForMap(mapIndex);
+}
 
 void Game::automaticActions()
 {
