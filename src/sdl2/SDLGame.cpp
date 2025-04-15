@@ -348,11 +348,12 @@ void SDLGame::sdlDisplay()
 
     int coreBoss = jeu.getConstBoss().getLife();
     int allCoreBoss = jeu.getConstBoss().getMaxLife();
-
-    for (int i = 0; i < coreBoss; ++i) {
-        int coreX = 960 - (i + 1) * (SPRITE_SIZE + 10); // Position en haut à droite
-        int coreY = 10; 
-        im_heartb.draw(renderer, coreX, coreY, SPRITE_SIZE, SPRITE_SIZE);
+    if (jeu.getIndex()==6){
+        for (int i = 0; i < coreBoss; ++i) {
+            int coreX = 960 - (i + 1) * (SPRITE_SIZE + 10); // Position en haut à droite
+            int coreY = 10;
+            im_heartb.draw(renderer, coreX, coreY, SPRITE_SIZE, SPRITE_SIZE);
+        }
     }
     // Afficher les coeurs perdus du boss
     for (int i = coreBoss; i < allCoreBoss; ++i) {

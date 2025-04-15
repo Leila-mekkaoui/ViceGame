@@ -9,6 +9,8 @@ Player::Player() { reset();}
 void Player::reset(){
     x=1; 
     y=9;
+    lives = 3;
+    isDead = false;
 }
 void Player::left(const Map &m)
 {

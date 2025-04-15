@@ -55,6 +55,7 @@ void Game::reset() {
     temp = false;
     guideExit = false;
     bossCleared = false;
+    
 
     maps.clear();
 
@@ -247,8 +248,46 @@ void Game::Level3(time_t start) {
 
 
 void Game::loadDialoguesForMap(int mapIndex) {
+<<<<<<< Updated upstream
     if (!dialogue.loadFromJson("assets/dialogues/dialogues.json", mapIndex)) { // Chemin corrigé
         std::cerr << "Erreur lors du chargement des dialogues pour la map " << mapIndex << std::endl;
+=======
+    dialogue.clearDialogues(); // Efface les dialogues précédents
+
+    if (mapIndex == 0) {
+        dialogue.addDialogue("Oh tu es réveillé !");
+        dialogue.addDialogue("Je me présente, je suis le guide");
+        dialogue.addDialogue("Tu es dans un monde de magie et de mystères");
+        dialogue.addDialogue("Tu dois te battre contre des monstres et des ennemis pour protéger notre monde du terrible Vice");
+        dialogue.addDialogue("Tu es le seul espoir de ce monde, mais je suis là pour t'aider");
+        dialogue.addDialogue("Je vais te montrer le chemin et à chaque Boss vaincu, je capturerai le vice en moi");
+    } else if (mapIndex == 1) {
+        dialogue.addDialogue("Dès que tu passeras la prochaine porte le Gourmand Paresseux activera ses pièges ");
+        dialogue.addDialogue("Dès que la porte apparaîtra passe vite et je capturerai le vice en moi");
+    } else if (mapIndex == 3) {
+        dialogue.addDialogue("Bien joué, tu as vaincu le Gourmand Paresseux");
+        dialogue.addDialogue("Je vais capturer le vice en moi et je vais te montrer le chemin");
+        dialogue.addDialogue("Aie... ça me fait mal à la tête de capturer le vice");
+        dialogue.addDialogue("Le prochain Boss est le trio de l'avarice, la luxure et l'orgeuil");
+        dialogue.addDialogue("Recupérer les 3 objets et grâce à eux je renfermerai le vice en moi");
+    } else if (mapIndex == 5) {
+        dialogue.addDialogue("Bravo on avance bien dans l'aventure");
+        dialogue.addDialogue("Le prochain Boss est le Démon de la colère et de l'orgueil");
+        dialogue.addDialogue("J'ai entendu dire qu'il est très puissant, mais si tu réussis à toucher les crânes...");
+        dialogue.addDialogue("Des précédents combats, tu lui infligeras des dégats");
+    } else if (mapIndex == 7) {
+        dialogue.addDialogue("Tu l'as fait, tu as vaincu le Démon de la colère et de l'orgueil");
+        dialogue.addDialogue("On a réussi à capturer tout le vice en moi");
+        dialogue.addDialogue("J'ai très mal à la tête je pense que je dois me reposer");
+        dialogue.addDialogue("Part en direction du village, je te récompenserai");
+    } else if (mapIndex == 8) { 
+        dialogue.addDialogue("AAAAAAAAAAAAAAAAAAAAAAAAAAAH LE VIIIIIICE EST EN MOI");
+        dialogue.addDialogue("Je suis le guide mais je suis aussi le VIIIIIIIIIIIIIICEEEEE HAHAHAHAHAHHAHAHAHA");
+        dialogue.addDialogue("JE VAIS NOIRCIR CE MONDE DE L'ENFER");
+        dialogue.addDialogue("VIENS ME TROUVER SI TU ES LE RÉEL SAUVEUR DE CE MONDE");
+    } else if (mapIndex == 9) {
+        dialogue.addDialogue("I AM THE GUIDE. BLADE OF VICE. AND I HAVE NEVER KNOWN DEFEAT");
+>>>>>>> Stashed changes
     }
 }
 
