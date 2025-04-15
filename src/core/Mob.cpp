@@ -98,10 +98,10 @@ void Mob::moveToPosition(const Map &map, int x, int y)
         }
 
         if (dy > 0) {
-            m_y++;  // bas
+            m_y++;
         }
         else if (dy < 0) {
-            m_y--;  // haut
+            m_y--;
         }
     }
 }
@@ -139,3 +139,5 @@ void Mob::moveAuto(const Map &map)
         m_dir = rand() % 4;
     }
 }
+
+

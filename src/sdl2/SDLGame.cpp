@@ -318,7 +318,7 @@ void SDLGame::sdlDisplay()
         
         if (font) {
             SDL_Color textColor = {255, 255, 255};
-            SDL_Surface *textSurface = TTF_RenderUTF8_Solid(font, dialogueText.c_str(), textColor); // Utiliser UTF-8
+            SDL_Surface *textSurface = TTF_RenderUTF8_Solid(font, dialogueText.c_str(), textColor);
             if (textSurface) {
                 SDL_Texture *textTexture = SDL_CreateTextureFromSurface(renderer, textSurface);
                 SDL_Rect textRect = {60, 520, textSurface->w, textSurface->h};

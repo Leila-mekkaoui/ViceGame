@@ -389,6 +389,16 @@ void Map::ClearBossNiveau3() {
 }
 
 
+void Map::finalboss_traps(time_t start){
+    for (int i = 0; i<31; i++){
+        for(int j = 0; j< 20; j++){
+            if (!(i>10 && j>5 && i<20 && j<13)){
+                setWarning(i,j);
+            }
+        }
+    }
+}
+
 
 void Map::testRegressionMap(){
     cout << "---------- Début des tests de régression pour Map ----------" << endl;

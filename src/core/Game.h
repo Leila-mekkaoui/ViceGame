@@ -125,6 +125,7 @@ public:
     void resetItemsCollected(); // Réinitialise le compteur d'objets récupérés
 
     void Level3(time_t start); // Méthode pour suivre le niveau du boss
+    void finalboss(time_t start); // Méthode pour suivre le niveau du boss
 
     Dialogue &getDialogue(); // Add a method to access the Dialogue object
 
