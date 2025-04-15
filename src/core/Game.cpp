@@ -51,6 +51,7 @@ void Game::reset() {
     ply.reset();
     srand(time(NULL));
     mapIndex = 0;
+<<<<<<< Updated upstream
     itemsCollected = 0;
     temp = false;
     guideExit = false;
@@ -58,6 +59,8 @@ void Game::reset() {
 
     maps.clear();
 
+=======
+>>>>>>> Stashed changes
     int numberOfMaps = Map::getNumberOfMaps();
     for (int i = 1; i <= numberOfMaps; ++i) {
         maps.emplace_back(i);
@@ -247,6 +250,7 @@ void Game::Level3(time_t start) {
 
 
 void Game::loadDialoguesForMap(int mapIndex) {
+<<<<<<< Updated upstream
     dialogue.clearDialogues(); // Efface les dialogues précédents
 
     if (mapIndex == 0) {
@@ -282,6 +286,10 @@ void Game::loadDialoguesForMap(int mapIndex) {
         dialogue.addDialogue("VIENS ME TROUVER SI TU ES LE RÉEL SAUVEUR DE CE MONDE");
     } else if (mapIndex == 9) {
         dialogue.addDialogue("I AM THE GUIDE. BLADE OF VICE. AND I HAVE NEVER KNOWN DEFEAT");
+=======
+    if (!dialogue.loadFromJson("assets/dialogues/dialogues.json", mapIndex)) { // Chemin corrigé
+        std::cerr << "Erreur lors du chargement des dialogues pour la map " << mapIndex << std::endl;
+>>>>>>> Stashed changes
     }
 }
 

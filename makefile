@@ -2,8 +2,8 @@
 CC = g++
 
 # options de compilation
-CFLAGStxt = -std=c++11 -Wall -Iinclude -Isrc/txt
-CFLAGSsdl = -Wall -I/usr/include/SDL2 -D_REENTRANT
+CFLAGStxt = -std=c++11 -Wall -Iinclude -Isrc/txt -Iassets/external/rapidjson/include
+CFLAGSsdl = -Wall -I/usr/include/SDL2 -D_REENTRANT -Iassets/external/rapidjson/include
 LDFLAGSsdl = -lSDL2 -lSDL2_image -lSDL2_ttf -lSDL2_mixer
 
 # fichiers sources

@@ -26,6 +26,9 @@ public:
 
     // Clear all dialogues
     void clearDialogues();
+
+    // Load dialogues from a JSON file for a specific map index
+    bool loadFromJson(const std::string &filename, int mapIndex);
 };
 
 #endif
