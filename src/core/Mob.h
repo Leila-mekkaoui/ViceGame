@@ -22,7 +22,7 @@ private:
     int m_y;
     int m_dir;
     int m_moveCounter;
-    bool isThere = false ;
+    bool isThere = false;
     static const int MOVE_DELAY = 3;
 
 public:
