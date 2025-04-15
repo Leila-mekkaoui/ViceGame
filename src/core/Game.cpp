@@ -50,7 +50,7 @@ bool Game::keyboardAction(const char key)
 void Game::reset(){
     ply.reset();
     srand(time(NULL));
-    mapIndex = 7;
+    mapIndex = 9;
     int numberOfMaps = Map::getNumberOfMaps();
     for (int i = 1; i <= numberOfMaps; ++i) {
         maps.emplace_back(i);
@@ -81,6 +81,8 @@ void Game::automaticActions()
 
     if (mapIndex == 9) {
         guideFinal();
+        finalboss(current_time);
+        map.finalboss_traps(current_time);
     }
 
     if (map.isOnDoor(ply.getX(), ply.getY())) {
@@ -150,6 +152,10 @@ void Game::playerLifeManagement() {
 }
 
 
+void Game::finalboss(time_t start){
+    return;
+}
+
 void Game::guideToPlayer(){
     if (last_x_ply!=ply.getX() || last_y_ply!=ply.getY()){
         guide.setX(last_x_ply);
@@ -168,9 +174,9 @@ void Game::guideVillager(){
     }
     
     guide.moveToPosition(maps[mapIndex], 15, 10);
-    guide.moveToPosition(maps[mapIndex], 0, 9);
+    guide.moveToPosition(maps[mapIndex], 30, 9);
 
-    if (guide.getX() == 0 && guide.getY() == 9) {
+    if (guide.getX() == 30 && guide.getY() == 9) {
         guideExit = true;
     }
 }
@@ -180,7 +186,7 @@ void Game::guideFinal(){
     static bool guideReplaced = false;
     if(!guideReplaced){
         guide.setX(15);
-        guide.setY(10);
+        guide.setY(9);
         guideReplaced = true;
     }
 }
@@ -296,6 +302,8 @@ Map Game::getActive() const
 {
     return maps[mapIndex];
 }
+
+
 
 void Game::testRegressionJeu() {
     cout << "=== Début des tests de régression du jeu ===" << endl;
