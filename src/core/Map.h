@@ -70,7 +70,7 @@ public:
 
     void finalboss_traps(time_t start);
 
-    void setTrapLvl3(time_t start, int nb_piege);
+    void setTrapLvl3(time_t start);
     void ClearBossNiveau3();
     /**
      * @brief Vérifie si la position spécifiée est valide pour le personnage.
