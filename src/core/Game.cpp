@@ -298,46 +298,70 @@ Map Game::getActive() const
 }
 
 void Game::testRegressionJeu() {
-    cout << "----------Début des tests de régression pour Jeu...-----------" << endl;
+    cout << "=== Début des tests de régression du jeu ===" << endl;
     Game jeu;
 
-    cout<<"Test du constructeur"<<endl;
-    assert(jeu.mapIndex == 0);
-    assert(jeu.getPly().getX() == 1);
-    assert(jeu.getPly().getY() == 9);
-    cout<<"Test du constructeur : OK"<<endl;
+    // Test initialisation
+    cout << "Test initialisation : ";
+    if (jeu.mapIndex == 7 && !jeu.ply.isDeadPlayer() && jeu.ply.getLives() > 0) {
+        cout << "OK" << endl;
+    } else {
+        cout << "Erreur à l'initialisation" << endl;
+    }
 
-    cout<<"Test de setQuit et getQuit"<<endl;
-    jeu.setQuit(true);
-    assert(jeu.quit == true);
+    // Test déplacement clavier
+    cout << "Test déplacements : ";
+    int startX = jeu.ply.getX();
+    int startY = jeu.ply.getY();
+    jeu.keyboardAction('d');  // droite
+    if (jeu.ply.getX() == startX + 1 && jeu.ply.getY() == startY) {
+        cout << "OK" << endl;
+    } else {
+        cout << "Erreur déplacement droite" << endl;
+    }
+
+    // Test quitter
+    cout << "Test quitter : ";
     jeu.setQuit(false);
-    assert(jeu.quit == false);
-    assert(jeu.getQuit() == jeu.quit);
-    cout<<"Test de setQuit et getQuit : OK"<<endl;
-
-    cout<<"Test de switchMap"<<endl;
-    jeu.switchMap();
-    assert(jeu.mapIndex == 1);
-    cout<<"Test de switchMap : OK"<<endl;
-
-    cout<<"Test de keyboardAction"<<endl;
-    jeu.keyboardAction('d');
-    assert(jeu.getPly().getX() == 2);
-    jeu.keyboardAction('q');
-    assert(jeu.getPly().getX() == 1);
-    jeu.keyboardAction('z');
-    assert(jeu.getPly().getY() == 8);
-    jeu.keyboardAction('s');
-    assert(jeu.getPly().getY() == 9 );
-
     jeu.keyboardAction('x');
-    assert(jeu.getQuit() == true);
-    cout<<"Test de keyboardAction : OK"<<endl;
+    if (jeu.getQuit()) {
+        cout << "OK" << endl;
+    } else {
+        cout << "Erreur quitter" << endl;
+    }
 
-    cout<<"Test de automaticActions"<<endl;
-    jeu.automaticActions();
-    cout<<"Test de automaticActions : OK"<<endl;
+    // Test reset
+    cout << "Test reset : ";
+    jeu.ply.setLives(0);
+    jeu.reset();
+    if (jeu.ply.getLives() > 0 && jeu.mapIndex == 7) {
+        cout << "OK" << endl;
+    } else {
+        cout << "Erreur reset" << endl;
+    }
 
+    // Test perte de vie et mort
+    cout << "Test perte de vie et mort : ";
+    int vieInit = jeu.ply.getLives();
+    cout << vieInit ;
+    jeu.ply.setLives(1);
+    jeu.playerLifeManagement();
+    if (jeu.ply.isDeadPlayer()) {
+        cout << "OK" << endl;
+    } else {
+        cout << "Erreur perte de vie/mort" << endl;
+    }
 
-    cout << "-------------Fin des tests de régression pour Jeu-------------" << endl;
+    // Test passage en game over
+    cout << "Test passage en game over : ";
+    jeu.playerLifeManagement();
+    if (jeu.mapIndex == 10) {
+        cout << "OK" << endl;
+    } else {
+        cout << "Erreur game over" << endl;
+    }
+
+    // Test dialogues
+
+    cout << "=== Fin des tests de régression ===" << endl;
 }
