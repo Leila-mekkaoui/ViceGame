@@ -143,7 +143,6 @@ void Mob::moveAuto(const Map &map)
 void Mob::setIsThere(bool val)
 {
     isThere = val;
-    return isThere;
 }
 
 bool Mob::getIsThere() const
