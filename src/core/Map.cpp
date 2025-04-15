@@ -336,7 +336,7 @@ void Map::Pattern4Lvl1(time_t start) {
 
 //---------------------NIVEAU 3 (boss colere)-----------------------
 
-void Map::setTrapLvl3(time_t start, int) {
+void Map::setTrapLvl3(time_t start) {
     time_t current_time = time(NULL) - start;
     int xrand;
     int yrand;

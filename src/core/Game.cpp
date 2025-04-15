@@ -221,7 +221,7 @@ void Game::Level3(time_t start) {
     Map& activeMap = maps[mapIndex];
 
     //if (!trapOn){
-        activeMap.setTrapLvl3(start, 5);
+        activeMap.setTrapLvl3(start);
       //  trapOn = true;
     //}
 
