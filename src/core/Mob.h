@@ -22,13 +22,12 @@ private:
     int m_y;
     int m_dir;
     int m_moveCounter;
-    static const int MOVE_DELAY = 3; 
-
+    bool isThere = false ;
+    static const int MOVE_DELAY = 3;
 
 public:
     Mob();
     Mob(int x, int y); 
-
     
     int getX() const;
     int getY() const;
@@ -39,6 +38,9 @@ public:
     void moveToPlayer(const Map &map, const Player &player);
     void moveToPosition(const Map &map, int x, int y);
     void moveAuto(const Map &map);
+    void setIsThere(bool val);
+    bool getIsThere() const;
+
 };
 
 #endif
