@@ -5,6 +5,8 @@
 #include <string>
 #include <cassert>
 #include <ctime>
+#include "MapsData.h"
+
 using namespace std;
 /**
  * @class Map
