@@ -186,7 +186,7 @@ void Game::guideFinal(){
     static bool guideReplaced = false;
     if(!guideReplaced){
         guide.setX(15);
-        guide.setY(9);
+        guide.setY(10);
         guideReplaced = true;
     }
 }
@@ -268,7 +268,7 @@ void Game::loadDialoguesForMap(int mapIndex) {
         dialogue.addDialogue("JE VAIS NOIRCIR CE MONDE DE L'ENFER");
         dialogue.addDialogue("VIENS ME TROUVER SI TU ES LE RÉEL SAUVEUR DE CE MONDE");
     } else if (mapIndex == 9) {
-        dialogue.addDialogue("I AM THE GUIDE. BLADE OF ICI. AND I HAVE NEVER KNOWN DEFEAT");
+        dialogue.addDialogue("I AM THE GUIDE. BLADE OF VICE. AND I HAVE NEVER KNOWN DEFEAT");
     }
 }
 
