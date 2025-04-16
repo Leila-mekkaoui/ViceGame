@@ -101,6 +101,8 @@ SDLGame::SDLGame() : jeu()
     im_cavalier.loadFromFile("cavalier.png", renderer);
     im_farmer.loadFromFile("farmer.png", renderer);
 
+    im_panda.loadFromFile("panda.png", renderer);
+
     // Initialize font with fallback paths
     font = TTF_OpenFont("assets/DejaVuSansCondensed.ttf", 24); // Check in assets folder
     if (font == nullptr) {
@@ -156,6 +158,8 @@ SDLGame::~SDLGame() {
     im_arch.~SDLSprite();
     im_cavalier.~SDLSprite();
     im_farmer.~SDLSprite();
+
+    im_panda.~SDLSprite();
 
     // Puis les autres ressources SDL
     if (font) {
@@ -221,6 +225,8 @@ void SDLGame::sdlDisplay()
             im_crane.draw(renderer, x * SPRITE_SIZE, y * SPRITE_SIZE, SPRITE_SIZE, SPRITE_SIZE);
             else if (map.getXY(x, y) == '|')
             im_door.draw(renderer, x * SPRITE_SIZE, y * SPRITE_SIZE, SPRITE_SIZE, SPRITE_SIZE);
+            else if (map.getXY(x, y) == 'V' && jeu.getIndex() == 2)
+            im_panda.draw(renderer, x * SPRITE_SIZE, y * SPRITE_SIZE, SPRITE_SIZE, SPRITE_SIZE);
             else if (map.getXY(x, y) == 'o') {
                 std::pair<int, int> position = {x, y};
             
@@ -318,6 +324,7 @@ void SDLGame::sdlDisplay()
         SDL_Rect rectMonster = { monster.getX()* SPRITE_SIZE, monster.getY() * SPRITE_SIZE, SPRITE_SIZE, SPRITE_SIZE };
         SDL_RenderCopy(renderer, im_monster.getTexture(), nullptr, &rectMonster);
     }
+
 
     // DIALOGUEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE
     if (jeu.getDialogue().getDialogueCount() > 0) {

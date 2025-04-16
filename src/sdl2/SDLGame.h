@@ -44,6 +44,7 @@ private:
     SDLSprite im_vin;
 
     SDLSprite im_boss;
+    SDLSprite im_panda;
     
     SDLSprite im_knight;
     SDLSprite im_skeleton;
