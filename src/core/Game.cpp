@@ -124,18 +124,21 @@ void Game::automaticActions()
         static bool sbireInit = false;
 
         if (!sbireInit) {
-            knight = Mob(8,8);
-            skeleton = Mob(10,12);
+            knight = Mob(5,5);
+            skeleton = Mob(10,15);
+            monster = Mob(20, 5);
             sbireInit = true;
         }
 
         knight.moveAuto(map);
         skeleton.moveAuto(map);
+        monster.moveAuto(map);
         
         // si le boss touche le joueur
         bool estTouche = false;
         estTouche = estTouche || (knight.getX() == ply.getX() && knight.getY() == ply.getY());
         estTouche = estTouche || (skeleton.getX() == ply.getX() && skeleton.getY() == ply.getY());
+        estTouche = estTouche || (monster.getX() == ply.getX() && monster.getY() == ply.getY());
         if (estTouche && (current_time - time_between_life_lose) > 1) {
             cout << "Vous avez été touché par le boss !" << endl;
             ply.setLives(ply.getLives() - 1);

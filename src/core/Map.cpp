@@ -492,6 +492,8 @@ void Map::testRegressionMap() {
     // bool pattern1_ok = false;
     // for (int i = 1; i < mapTest.getDimX()-2; i += 2) {
     //     if (mapTest.isOnWarning(i, 8) || mapTest.isOnWarning(i+1, 9)) {
+
+
     //         pattern1_ok = true;
     //         break;
     //     }
