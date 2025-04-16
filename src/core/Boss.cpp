@@ -10,7 +10,7 @@ Boss::Boss(){
     defeated = false;
 }
 
-Boss::Boss(int L) : maxLife(L) {}
+Boss::Boss(int L) : life(0), maxLife(L), defeated(false) {}
 
 void Boss::setLife(int L)
 {

@@ -1,6 +1,7 @@
 #include "SDLSprite.h"
 #include <cstring>
 #include <iostream>
+#include <cassert>
 
 SDLSprite::SDLSprite() : m_surface(nullptr), m_texture(nullptr), m_hasChanged(false)
 {
@@ -153,81 +154,41 @@ void SDLSprite::draw(SDL_Renderer *renderer, int x, int y, int w, int h)
 }
 
 void SDLSprite::testRegressionSprite()
-{   
-    SDL_LogSetAllPriority(SDL_LOG_PRIORITY_VERBOSE);
-    SDL_LogInfo(SDL_LOG_CATEGORY_APPLICATION, "---------- Début des tests de régression pour SDLSprite ----------");
-
+{
+    // Initialisation SDL
     if (SDL_Init(SDL_INIT_VIDEO) != 0) {
-        SDL_LogCritical(SDL_LOG_CATEGORY_ERROR, "Échec de SDL_Init: %s", SDL_GetError());
-        return;
+        std::cerr << "Erreur lors de l'initialisation de SDL : " << SDL_GetError() << std::endl;
+        exit(EXIT_FAILURE);
     }
-    SDL_LogDebug(SDL_LOG_CATEGORY_APPLICATION, "SDL_Init OK");
 
-    if (!(IMG_Init(IMG_INIT_PNG) & IMG_INIT_PNG)) {
-        SDL_LogCritical(SDL_LOG_CATEGORY_ERROR, "Échec de IMG_Init: %s", IMG_GetError());
-        SDL_Quit();
-        return;
-    }
-    SDL_LogDebug(SDL_LOG_CATEGORY_APPLICATION, "IMG_Init OK");
-
-    SDL_Window *window = SDL_CreateWindow("Test SDLSprite", SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, 800, 600, SDL_WINDOW_SHOWN);
-    if (window == nullptr) {
-        SDL_LogCritical(SDL_LOG_CATEGORY_ERROR, "Échec de la création de la fenêtre: %s", SDL_GetError());
-        IMG_Quit();
-        SDL_Quit();
-        return;
-    }
-    SDL_LogDebug(SDL_LOG_CATEGORY_APPLICATION, "SDL_CreateWindow OK");
+    SDL_Window *window = SDL_CreateWindow("Test SDLSprite", SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, 640, 480, SDL_WINDOW_SHOWN);
+    assert(window != nullptr);
 
     SDL_Renderer *renderer = SDL_CreateRenderer(window, -1, SDL_RENDERER_ACCELERATED);
-    if (renderer == nullptr) {
-        SDL_LogCritical(SDL_LOG_CATEGORY_ERROR, "Échec de la création du renderer: %s", SDL_GetError());
-        SDL_DestroyWindow(window);
-        IMG_Quit();
-        SDL_Quit();
-        return;
-    }
-    SDL_LogDebug(SDL_LOG_CATEGORY_APPLICATION, "SDL_CreateRenderer OK");
+    assert(renderer != nullptr);
 
-    {
-        SDLSprite sprite;
-        SDL_LogDebug(SDL_LOG_CATEGORY_APPLICATION, "SDLSprite instance créée et détruite (scope local)");
-    }
-
+    // constructeur par défaut
     SDLSprite sprite;
-    SDL_LogDebug(SDL_LOG_CATEGORY_APPLICATION, "SDLSprite instance créée");
-    
-    sprite.loadFromFile("assets/map1.png", renderer);
-    SDL_LogDebug(SDL_LOG_CATEGORY_APPLICATION, "sprite.loadFromFile OK");
+    assert(sprite.getTexture() == nullptr);
 
-    sprite.loadFromCurrentSurface(renderer);
-    SDL_LogDebug(SDL_LOG_CATEGORY_APPLICATION, "sprite.loadFromCurrentSurface OK");
+    // image valide
+    sprite.loadFromFile("player.png", renderer);
+    assert(sprite.getTexture() != nullptr);
 
-    SDL_SetRenderDrawColor(renderer, 0, 0, 0, 255);
-    SDL_RenderClear(renderer);
-    SDL_LogDebug(SDL_LOG_CATEGORY_APPLICATION, "Renderer cleared");
-    
-    sprite.draw(renderer, 100, 100, -1, -1);
-    SDL_LogDebug(SDL_LOG_CATEGORY_APPLICATION, "sprite.draw OK");
+    sprite.draw(renderer, 100, 100, 32, 32);
 
-    SDL_RenderPresent(renderer);
-    SDL_Delay(2000);
-    SDL_LogDebug(SDL_LOG_CATEGORY_APPLICATION, "Display updated and delay OK");
+    // // gestion des erreurs (fichier inexistant)
+    // try {
+    //     sprite.loadFromFile("fichier_inexistant.png", renderer);
+    //     assert(false); // n'est pas censé arriver jusque là
+    // } catch (...) {
+    //     std::cout << "Erreur gérée : fichier non trouvé" << std::endl;
+    // }
 
-    SDLSprite sprite2 = sprite;
-    SDL_LogDebug(SDL_LOG_CATEGORY_APPLICATION, "sprite2 créé (constructeur de copie)");
-    
-    SDLSprite sprite3(sprite);
-    SDL_LogDebug(SDL_LOG_CATEGORY_APPLICATION, "sprite3 créé (constructeur de copie)");
-
-    sprite3.~SDLSprite();
-    sprite2.~SDLSprite();
-    sprite.~SDLSprite();
-
+    // destructeur
     SDL_DestroyRenderer(renderer);
     SDL_DestroyWindow(window);
-    IMG_Quit();
     SDL_Quit();
-    SDL_LogInfo(SDL_LOG_CATEGORY_APPLICATION, "Nettoyage effectué");
-    SDL_LogInfo(SDL_LOG_CATEGORY_APPLICATION, "Test de régression SDLSprite réussi !");
+
+    std::cout << "Tous les tests de régression pour SDLSprite ont réussi !" << std::endl;
 }

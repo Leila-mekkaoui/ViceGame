@@ -48,7 +48,6 @@ bool Game::keyboardAction(const char key)
 }
 
 
-
 void Game::automaticActions()
 {
     time_t current_time = time(NULL);
@@ -127,12 +126,14 @@ void Game::reset() {
 }
 
 void Game::playerLifeManagement() {
-   
-    if (ply.getLives() <= 0) {
+    if (ply.getLives() <= 0 && !ply.isDeadPlayer()) {
         ply.setIsDead(true);
+        mapIndex = 10; 
+        ply.teleportToOppositeDoor();
     }
 
-    if (ply.isDeadPlayer()) {
+    if (ply.isDeadPlayer() && ply.getLives() > 0) {
+
         mapIndex = 10;
         ply.reset();
         ply.setIsDead(false);
@@ -313,7 +314,7 @@ void Game::testRegressionJeu() {
 
     // Test initialisation
     cout << "Test initialisation : ";
-    if (jeu.mapIndex == 7 && !jeu.ply.isDeadPlayer() && jeu.ply.getLives() > 0) {
+    if (jeu.mapIndex == 0 && !jeu.ply.isDeadPlayer() && jeu.ply.getLives() > 0) {
         cout << "OK" << endl;
     } else {
         cout << "Erreur à l'initialisation" << endl;
@@ -344,7 +345,7 @@ void Game::testRegressionJeu() {
     cout << "Test reset : ";
     jeu.ply.setLives(0);
     jeu.reset();
-    if (jeu.ply.getLives() > 0 && jeu.mapIndex == 7) {
+    if (jeu.ply.getLives() > 0 && jeu.mapIndex == 0) {
         cout << "OK" << endl;
     } else {
         cout << "Erreur reset" << endl;
@@ -352,9 +353,10 @@ void Game::testRegressionJeu() {
 
     // Test perte de vie et mort
     cout << "Test perte de vie et mort : ";
-    int vieInit = jeu.ply.getLives();
-    cout << vieInit ;
     jeu.ply.setLives(1);
+    jeu.ply.setLives(jeu.ply.getLives() - 1);
+    int vieply = jeu.ply.getLives();
+    cout << "Vie du joueur : " << vieply << endl;
     jeu.playerLifeManagement();
     if (jeu.ply.isDeadPlayer()) {
         cout << "OK" << endl;

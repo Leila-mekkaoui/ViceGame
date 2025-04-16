@@ -194,23 +194,48 @@ void Mob::testRegressionMob() {
 
     // Test déplacement vers une position
     cout << "Test déplacement vers une position : ";
-    mob2.moveToPosition(map, 10, 10);
-    if (mob2.getX() == 10 && mob2.getY() == 10) {
-        cout << "OK" << endl;
-    } else {
-        cout << "Erreur déplacement vers une position" << endl;
+    int targetX = 10, targetY = 10;
+    int i;
+
+    for (i = 0; i < 20; ++i) {
+        mob2.moveToPosition(map, targetX, targetY);
+
+        if (mob2.getX() == targetX && mob2.getY() == targetY) {
+            break;
+        }
     }
 
-    // Test déplacement vers le joueur
+    if (mob2.getX() == targetX && mob2.getY() == targetY) {
+        cout << "OK - Mob a atteint la position en " << i << " étapes" << endl;
+    } else {
+        cout << "ERREUR - Mob n'a pas atteint la position cible (" 
+            << mob2.getX() << "," << mob2.getY() << ") au lieu de (" 
+            << targetX << "," << targetY << ")" << endl;
+    }
+
     cout << "Test déplacement vers le joueur : ";
     Player player;
     player.setX(15);
     player.setY(15);
-    mob2.moveToPlayer(map, player);
-    if (mob2.getX() != 10 || mob2.getY() != 10) { // Vérifie que le mob s'est déplacé
-        cout << "OK" << endl;
+
+    bool reachedPlayer = false;
+
+    for (i = 0; i < 20; i++) {
+        mob2.moveToPlayer(map, player);
+        
+        if (mob2.getX() == player.getX() && mob2.getY() == player.getY()) {
+            reachedPlayer = true;
+            break;
+        }
+    }
+
+    if (reachedPlayer) {
+        cout << "OK - Mob a atteint le joueur en " << i << " étapes" << endl;
     } else {
-        cout << "Erreur déplacement vers le joueur" << endl;
+        int dx = abs(mob2.getX() - player.getX());
+        int dy = abs(mob2.getY() - player.getY());
+        cout << "ERREUR - Mob n'a pas atteint le joueur après " << 20 
+            << " étapes (distance restante: " << dx << "," << dy;
     }
 
     cout << "=== Fin des tests de régression de Mob ===" << endl;

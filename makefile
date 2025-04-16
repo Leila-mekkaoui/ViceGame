@@ -56,7 +56,7 @@ docu:
 clean:
 	rm -f $(OBJtxt) $(OBJsdl) $(OBJtest) $(BINtxt) $(BINsdl) $(BINtest) 
 	rm -rf doc/html/
-	rm -f obj/*.o  # Supprime uniquement les fichiers .o dans obj/
+	rm -f obj/*.o
 
 # exécution
 run-txt: $(BINtxt)
@@ -66,6 +66,13 @@ run-sdl: $(BINsdl)
 	./$(BINsdl)
 
 run-test: $(BINtest)
+	./$(BINtest)
+
+# temporaire si run-val marche pr vous
+valgrind : $(BINtest) 
+	valgrind --leak-check=full --suppressions=suppress_gallium.supp ./$(BINtest)
+
+run-val : $(BINtest)
 	valgrind --leak-check=full ./$(BINtest)
 
 # règle principale
