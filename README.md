@@ -40,17 +40,42 @@ Le jeu **ViceGameLIFAPCD** est un projet éducatif visant à démontrer les conc
 
 ### Fonctionnalités
 - **Version console :**
-- Interface textuelle simple.
-- Support des interactions avec le clavier pour jouer.
+  - Interface textuelle simple.
+  - Support des interactions avec le clavier pour jouer.
 
 - **Version graphique :**
-- Interface utilisateur avec des graphismes.
-- Support des interactions avec le clavier pour jouer. (touche supplémentaire par rapport à la version console)
+  - Interface utilisateur avec des graphismes.
+  - Support des interactions avec le clavier pour jouer. (touche supplémentaire par rapport à la version console)
 
 - **Tests de régression :**
-- flm
+  - Vérification des fonctionnalités du jeu.
 
 ### Prérequis
-- on doit voir toutes les librairies installées ici
-- La bibliothèque SDL2 pour la version graphique.
-- L'outil `make` pour la gestion des commandes.
+Pour compiler et exécuter le projet, assurez-vous d'avoir les bibliothèques et outils suivants installés :
+
+1. **Outils de compilation :**
+   - `g++` (compilateur C++).
+   - `make` (outil de gestion de compilation).
+
+2. **Bibliothèques pour la version graphique :**
+   - `libsdl2-dev` : Bibliothèque SDL2.
+   - `libsdl2-image-dev` : Gestion des images avec SDL2.
+   - `libsdl2-ttf-dev` : Gestion des polices avec SDL2.
+   - `libsdl2-mixer-dev` : Gestion du son avec SDL2.
+
+3. **Bibliothèques pour le parsing JSON :**
+   - `rapidjson` : Bibliothèque pour manipuler des fichiers JSON.
+
+4. **Documentation :**
+   - `doxygen` : Génération de documentation.
+   - `graphviz` : Génération de graphes pour la documentation.
+
+5. **Autres outils :**
+   - `git` : Gestion de version (optionnel pour cloner le projet).
+   - `cmake` : Optionnel si vous souhaitez utiliser un autre système de build.
+
+### Installation des dépendances sous Ubuntu
+Pour installer les dépendances nécessaires, exécutez les commandes suivantes dans un terminal :
+```bash
+sudo apt update
+sudo apt install g++ make libsdl2-dev libsdl2-image-dev libsdl2-ttf-dev libsdl2-mixer-dev doxygen graphviz
