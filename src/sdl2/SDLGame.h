@@ -44,9 +44,11 @@ private:
     SDLSprite im_vin;
 
     SDLSprite im_boss;
+    SDLSprite im_panda;
     
     SDLSprite im_knight;
     SDLSprite im_skeleton;
+    SDLSprite im_monster;
     SDLSprite im_guideb;
     SDLSprite im_guidem;
 
@@ -57,7 +59,7 @@ private:
     SDLSprite im_arbalet;
     SDLSprite im_arch;
     SDLSprite im_cavalier;
-    SDLSprite im_monster;
+    SDLSprite im_farmer;
 
     std::set<std::pair<int, int>> collectedObjects;
     std::map<std::pair<int, int>, int> objectTypes;  

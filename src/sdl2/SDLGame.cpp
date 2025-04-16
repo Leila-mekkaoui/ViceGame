@@ -87,6 +87,7 @@ SDLGame::SDLGame() : jeu()
     im_vin.loadFromFile("piece.png", renderer);
     im_knight.loadFromFile("boss1.png", renderer);
     im_skeleton.loadFromFile("andrew.png", renderer);
+    im_monster.loadFromFile("monster.png", renderer);
 
     im_guideb.loadFromFile("guideb.png", renderer);
     im_guidem.loadFromFile("guidem.png", renderer);
@@ -98,7 +99,9 @@ SDLGame::SDLGame() : jeu()
     im_arbalet.loadFromFile("arbalet.png", renderer);
     im_arch.loadFromFile("arch.png", renderer);
     im_cavalier.loadFromFile("cavalier.png", renderer);
-    im_monster.loadFromFile("monster.png", renderer);
+    im_farmer.loadFromFile("farmer.png", renderer);
+
+    im_panda.loadFromFile("panda.png", renderer);
 
     // Initialize font with fallback paths
     font = TTF_OpenFont("assets/DejaVuSansCondensed.ttf", 24); // Check in assets folder
@@ -143,6 +146,7 @@ SDLGame::~SDLGame() {
 
     im_knight.~SDLSprite();
     im_skeleton.~SDLSprite();
+    im_monster.~SDLSprite();
     im_guideb.~SDLSprite();
     im_guidem.~SDLSprite();
 
@@ -153,7 +157,9 @@ SDLGame::~SDLGame() {
     im_arbalet.~SDLSprite();
     im_arch.~SDLSprite();
     im_cavalier.~SDLSprite();
-    im_monster.~SDLSprite();
+    im_farmer.~SDLSprite();
+
+    im_panda.~SDLSprite();
 
     // Puis les autres ressources SDL
     if (font) {
@@ -184,6 +190,7 @@ void SDLGame::sdlDisplay()
     //const Boss &boss = jeu.getConstBoss();
     const Mob &knight = jeu.getConstKnight();
     const Mob &skeleton = jeu.getConstSkeleton();
+    const Mob &monster = jeu.getConstMonster();
     const Mob &guide = jeu.getConstGuide();
 
     int dimx = (map.getDimX()-1) * SPRITE_SIZE; //ici si on remet 31 dans map.h alors on doit faire -1
@@ -218,6 +225,8 @@ void SDLGame::sdlDisplay()
             im_crane.draw(renderer, x * SPRITE_SIZE, y * SPRITE_SIZE, SPRITE_SIZE, SPRITE_SIZE);
             else if (map.getXY(x, y) == '|')
             im_door.draw(renderer, x * SPRITE_SIZE, y * SPRITE_SIZE, SPRITE_SIZE, SPRITE_SIZE);
+            else if (map.getXY(x, y) == 'V' && jeu.getIndex() == 2)
+            im_panda.draw(renderer, x * SPRITE_SIZE, y * SPRITE_SIZE, SPRITE_SIZE, SPRITE_SIZE);
             else if (map.getXY(x, y) == 'o') {
                 std::pair<int, int> position = {x, y};
             
@@ -265,7 +274,7 @@ void SDLGame::sdlDisplay()
                         im_cavalier.draw(renderer, x * SPRITE_SIZE, y * SPRITE_SIZE, SPRITE_SIZE, SPRITE_SIZE);
                         break;
                     case 4:
-                        im_monster.draw(renderer, x * SPRITE_SIZE, y * SPRITE_SIZE, SPRITE_SIZE, SPRITE_SIZE);
+                        im_farmer.draw(renderer, x * SPRITE_SIZE, y * SPRITE_SIZE, SPRITE_SIZE, SPRITE_SIZE);
                         break;
                 }
             }
@@ -311,7 +320,11 @@ void SDLGame::sdlDisplay()
 
         SDL_Rect rectSkeleton = { skeleton.getX()* SPRITE_SIZE, skeleton.getY() * SPRITE_SIZE, SPRITE_SIZE, SPRITE_SIZE };
         SDL_RenderCopy(renderer, im_skeleton.getTexture(), nullptr, &rectSkeleton);
+
+        SDL_Rect rectMonster = { monster.getX()* SPRITE_SIZE, monster.getY() * SPRITE_SIZE, SPRITE_SIZE, SPRITE_SIZE };
+        SDL_RenderCopy(renderer, im_monster.getTexture(), nullptr, &rectMonster);
     }
+
 
     // DIALOGUEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE
     if (jeu.getDialogue().getDialogueCount() > 0) {

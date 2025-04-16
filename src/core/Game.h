@@ -31,6 +31,7 @@ private:
     time_t time_between_life_lose = time(NULL);
     Mob knight;
     Mob skeleton;
+    Mob monster;
     Mob guide;
 
     bool guideExit = false;
@@ -106,6 +107,7 @@ public:
     Boss &getBoss();
     Mob &getKnight(); 
     Mob &getSkeleton();
+    Mob &getMonster();
     Mob &getGuide();
     /**
      * @brief Fonction pour accéder à une référence de Boss
@@ -115,6 +117,7 @@ public:
     const Mob &getConstKnight() const;
     const Mob &getConstSkeleton() const;
     const Mob &getConstGuide() const;
+    const Mob &getConstMonster() const;
     void reset();
 
     /**
@@ -137,6 +140,7 @@ inline const Boss &Game::getConstBoss() const { return boss;}
 inline const Mob &Game::getConstKnight() const { return knight; }
 inline const Mob &Game::getConstSkeleton() const { return skeleton;}
 inline const Mob &Game::getConstGuide() const { return guide;}
+inline const Mob &Game::getConstMonster() const { return monster;}
 inline int Game::getIndex() const {return mapIndex;}
 inline Dialogue &Game::getDialogue() { return dialogue; }
 
