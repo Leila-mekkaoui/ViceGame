@@ -364,7 +364,7 @@ void Map::setTrapLvl3(time_t start) {
             setTrap(xrand, yrand);
             break;
         }
-    } while (true);
+    } while ((!(xrand == 22 && yrand == 10) && !(xrand == 23 && (yrand == 8 || yrand == 9 || yrand == 10)) &&  !(xrand == 24 && yrand == 10)));//coordo boss
 
     if (current_time % 5 == 0) { // toutes les 5 secondes
         // prends les coordonnée pr un squelette aléatoirement
