@@ -192,8 +192,15 @@ void SDLGame::sdlDisplay()
     // Afficher l'image de fond en arrière-plan
     SDL_Rect rectBackground = { 0, 0, dimx, dimy };
 
+    string backgroundImagePathString;
+
     int mapID = jeu.getActive().getIdentifiant();
-    string backgroundImagePathString = "map" + to_string(mapID) + ".png";  
+    if (mapID == 7 && jeu.getBossDefeated()) {
+        backgroundImagePathString = "map5_win.png";
+    }
+    else {
+        backgroundImagePathString = "map" + to_string(mapID) + ".png";  
+    }
     const char* backgroundImagePath = backgroundImagePathString.c_str();
     im_background.loadFromFile(backgroundImagePath, renderer);
         

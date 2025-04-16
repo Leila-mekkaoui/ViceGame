@@ -424,72 +424,125 @@ void Map::finalboss_traps(time_t start){
 }
 
 
-void Map::testRegressionMap(){
+void Map::testRegressionMap() {
     cout << "---------- Début des tests de régression pour Map ----------" << endl;
     
-    // Création d'une instance de test
+    // 1. Test du constructeur par défaut
+    cout << "Test 1: Constructeur par défaut..." << endl;
+    Map mapDefault;
+    assert(mapDefault.getDimX() == 31);
+    assert(mapDefault.getDimY() == 20);
+    assert(mapDefault.getIdentifiant() == 0); // L'identifiant devrait être 0 par défaut
+    cout << "Test 1 réussi" << endl;
+    
+    // 2. Test du constructeur avec numéro de map
+    cout << "Test 2: Constructeur avec numéro de map..." << endl;
+    Map map1(1);
+    assert(map1.getIdentifiant() == 1);
+    // Vérifier que certaines cases sont bien initialisées
+    assert(map1.isOnWall(0, 0)); // Coin supérieur gauche devrait être un mur
+    cout << "Test 2 réussi" << endl;
+    
+    // 3. Test des méthodes isOn*
+    cout << "Test 3: Méthodes de vérification de type de case..." << endl;
     Map mapTest;
     
-    // Test des dimensions
-    cout << "Test des dimensions..." << endl;
-    assert(mapTest.getDimX() == 30);
-    assert(mapTest.getDimY() == 20);
-    cout << "Test des dimensions : OK" << endl;
+    // Tester chaque type de case
+    mapTest.setWall(1, 1);
+    assert(mapTest.isOnWall(1, 1));
+    assert(!mapTest.isPlayerPositionValid(1, 1));
     
-    // Test de validité des positions
-    cout << "Test des positions valides..." << endl;
-    for (int x = 0; x < mapTest.getDimX(); ++x) {
-        for (int y = 0; y < mapTest.getDimY(); ++y) {
-            if (mapTest.isOnWall(x, y)) {
-                assert(!mapTest.isPlayerPositionValid(x, y));
-            } else {
-                assert(mapTest.isPlayerPositionValid(x, y));
+    mapTest.setSpace(2, 2);
+    assert(mapTest.isOnSpace(2, 2));
+    assert(mapTest.isPlayerPositionValid(2, 2));
+    
+    mapTest.setDot(3, 3);
+    assert(mapTest.isOnDot(3, 3));
+    
+    mapTest.setDoor(4, 4);
+    assert(mapTest.isOnDoor(4, 4));
+    
+    mapTest.setWarning(5, 5);
+    assert(mapTest.isOnWarning(5, 5));
+    
+    mapTest.setTrap(6, 6);
+    assert(mapTest.isOnTrap(6, 6));
+    
+    mapTest.setObjet(7, 7);
+    assert(mapTest.isOnObjet(7, 7));
+    
+    mapTest.setSkelet(8, 8);
+    assert(mapTest.isOnSkelet(8, 8));
+    cout << "Test 3 réussi" << endl;
+    
+    // 4. Test des limites de la carte
+    cout << "Test 4: Vérification des limites..." << endl;
+    assert(!mapTest.isPlayerPositionValid(-1, 0));
+    assert(!mapTest.isPlayerPositionValid(0, -1));
+    assert(!mapTest.isPlayerPositionValid(mapTest.getDimX(), 0));
+    assert(!mapTest.isPlayerPositionValid(0, mapTest.getDimY()));
+    cout << "Test 4 réussi" << endl;
+    
+    // 5. Test des patterns de pièges (niveau 1)
+    cout << "Test 5: Patterns de pièges (niveau 1)..." << endl;
+    time_t start = time(NULL);
+    
+    // Test Pattern1Lvl1
+    mapTest.Pattern1Lvl1(start);
+    // Vérifier que les warnings sont bien positionnés
+    assert(mapTest.isOnWarning(1, 8) || mapTest.isOnWarning(1, 9));
+    
+    // Test Pattern2Lvl1
+    mapTest.Pattern2Lvl1(start);
+    // Vérifier le motif alterné
+    assert(mapTest.isOnWarning(1, 8) || mapTest.isOnWarning(2, 8));
+    
+    // Test Pattern3Lvl1
+    mapTest.Pattern3Lvl1(start);
+    // Vérifier le motif en colonnes
+    assert(mapTest.isOnWarning(1, 8) || mapTest.isOnWarning(1, 9));
+    
+    // Test Pattern4Lvl1
+    mapTest.Pattern4Lvl1(start);
+    // Vérifier le motif spécifique
+    assert(mapTest.isOnWarning(1, 8) || mapTest.isOnWarning(1, 11));
+    cout << "Test 5 réussi" << endl;
+    
+    // 6. Test des pièges du niveau 3
+    cout << "Test 6: Pièges du niveau 3..." << endl;
+    mapTest.setTrapLvl3(start);
+    // Vérifier qu'un piège a bien été placé
+    bool trapFound = false;
+    for (int x = 1; x < mapTest.getDimX()-1; x++) {
+        for (int y = 1; y < mapTest.getDimY()-1; y++) {
+            if (mapTest.isOnTrap(x, y)) {
+                trapFound = true;
+                // Vérifier que les cases autour sont bien des espaces
+                for (int dx = -1; dx <= 1; dx++) {
+                    for (int dy = -1; dy <= 1; dy++) {
+                        if (dx == 0 && dy == 0) continue;
+                        assert(mapTest.isOnSpace(x+dx, y+dy));
+                    }
+                }
             }
         }
     }
-    cout << "Test des positions valides : OK" << endl;
+    assert(trapFound);
+    cout << "Test 6 réussi" << endl;
     
-    // Vérification de chaque type de tuile
-    cout << "Vérification des tuiles..." << endl;
-    for (int x = 0; x < mapTest.getDimX(); ++x) {
-        for (int y = 0; y < mapTest.getDimY(); ++y) {
-            if (mapTest.isOnDoor(x, y)) assert(mapTest.isOnDoor(x, y));
-            if (mapTest.isOnTrap(x, y)) assert(mapTest.isOnTrap(x, y));
-            if (mapTest.isOnSpace(x, y)) assert(mapTest.isOnSpace(x, y));
-            if (mapTest.isOnDot(x, y)) assert(mapTest.isOnDot(x, y));
-            if (mapTest.isOnWarning(x, y)) assert(mapTest.isOnWarning(x, y));
-            if (mapTest.isOnWall(x, y)) assert(mapTest.isOnWall(x, y));
+    // 7. Test de nettoyage du boss niveau 3
+    cout << "Test 7: Nettoyage après boss niveau 3..." << endl;
+    mapTest.ClearBossNiveau3();
+    // Vérifier que la zone centrale est bien vide
+    for (int x = 13; x < 18; x++) {
+        for (int y = 8; y < 13; y++) {
+            assert(mapTest.isOnSpace(x, y));
         }
     }
-    cout << "Vérification des tuiles : OK" << endl;
+    // Vérifier que les portes sont bien placées
+    assert(mapTest.isOnDoor(29, 9));
+    assert(mapTest.isOnDoor(29, 10));
+    cout << "Test 7 réussi" << endl;
     
-    // Test de modification des tuiles
-    cout << "Test de modification des tuiles..." << endl;
-    mapTest.setWarning(2, 2);
-    assert(mapTest.isOnWarning(2, 2));
-    
-    mapTest.setTrap(3, 3);
-    assert(mapTest.isOnTrap(3, 3));
-
-    mapTest.setWall(4, 4);
-    assert(mapTest.isOnWall(4, 4));
-
-    mapTest.setSpace(5, 5);
-    assert(mapTest.isOnSpace(5, 5));
-    
-    mapTest.setDot(6, 6);
-    assert(mapTest.isOnDot(6, 6));
-
-    mapTest.setDoor(7, 7);
-    assert(mapTest.isOnDoor(7, 7));
-    cout << "Test de modification des tuiles : OK" << endl;
-
-    
-    // Test de récupération de l'identifiant de la carte
-    cout << "Test de récupération de l'identifiant..." << endl;
-    Map mapTest2(2);
-    assert(mapTest2.getIdentifiant() == 2);
-    cout << "Test de récupération de l'identifiant : OK" << endl;
-    
-    cout << "-------------- Test de régression de Map terminé. --------------" << endl;
+    cout << "---------- Tous les tests de régression ont réussi ----------" << endl;
 }

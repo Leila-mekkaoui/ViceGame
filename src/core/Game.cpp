@@ -50,7 +50,7 @@ bool Game::keyboardAction(const char key)
 void Game::reset() {
     ply.reset();
     srand(time(NULL));
-    mapIndex = 0;
+    mapIndex = 4;
     itemsCollected = 0;
     temp = false;
     guideExit = false;
@@ -214,16 +214,15 @@ void Game::Level3(time_t start) {
     //ss le static il revient à false à chaque fois
 
     if (!bossInitialized) {
-        setLifeBoss(3); // init la vie du boss une seule fois
+        setLifeBoss(1); // init la vie du boss une seule fois
         bossInitialized = true;
     }
 
     Map& activeMap = maps[mapIndex];
 
-    //if (!trapOn){
+    if (!getBossDefeated()){
         activeMap.setTrapLvl3(start);
-      //  trapOn = true;
-    //}
+    }
 
     if (activeMap.isOnSkelet(ply.getX(), ply.getY())) {
         cout << "dégats mis" << endl;
@@ -234,7 +233,6 @@ void Game::Level3(time_t start) {
 
         if (getLifeBoss() <= 0) {
             cout << "nah, i'd win" << endl;
-            switchMap();
             setBossDefeated();
         }
     }
