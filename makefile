@@ -62,6 +62,13 @@ run-sdl: $(BINsdl)
 	./$(BINsdl)
 
 run-test: $(BINtest)
+	./$(BINtest)
+
+# temporaire si run-val marche pr vous
+valgrind : $(BINtest) 
+	valgrind --leak-check=full --suppressions=suppress_gallium.supp ./$(BINtest)
+
+run-val : $(BINtest)
 	valgrind --leak-check=full ./$(BINtest)
 
 # règle principale
