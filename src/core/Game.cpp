@@ -50,7 +50,7 @@ bool Game::keyboardAction(const char key)
 void Game::reset() {
     ply.reset();
     srand(time(NULL));
-    mapIndex = 1;
+    mapIndex = 9;
     itemsCollected = 0;
     temp = false;
     guideExit = false;
@@ -95,8 +95,8 @@ void Game::automaticActions()
 
     if (mapIndex == 9) {
         guideFinal();
-        finalboss(current_time);
-        map.finalboss_traps(current_time);
+        finalboss(start);
+        map.finalboss_traps(start);
     }
 
     if (map.isOnDoor(ply.getX(), ply.getY())) {
