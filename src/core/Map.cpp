@@ -414,12 +414,23 @@ void Map::ClearBossNiveau3() {
 
 
 void Map::finalboss_traps(time_t start){
-    for (int i = 0; i<31; i++){
-        for(int j = 0; j< 20; j++){
-            if (!(i>12 && j>7 && i<18 && j<13)){
-                setWarning(i,j);
-            }
+    time_t current_time = time(NULL) - start;
+    int time_mod = current_time % 3;
+    if (temp_final){
+        for (int i = 0; i<10; i++){
+            int x;
+            int y;
+            do{
+                x = rand()%29+1;
+                y = rand()%19+1;
+            }while (x>12 && y>7 && x<18 && y<13);
+            tab_traps_final[i][0] = x;
+            tab_traps_final[i][1] = y;
         }
+        temp_final = false;
+    }
+    for (int i = 0; i<10; i++){
+        setWarning(tab_traps_final[i][0], tab_traps_final[i][1]);
     }
 }
 
