@@ -5,7 +5,7 @@ Le jeu mêle exploration, combat et résolution d’énigmes.
 
 ## Informations sur le projet
 
-- **Nom du projet** : ViceGameLIFAPCD  
+- **Nom du projet** : ViceGame
 - **Participants** :
   - **LAANANI ILYAS** : p2308145  
   - **MEKKAOUI LEILA** : p2301688   
