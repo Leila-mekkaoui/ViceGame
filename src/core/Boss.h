@@ -30,6 +30,7 @@ public:
     int getMaxLife() const;
     bool isDefeated() const;
     void setDefeated(bool d);
+    void testRegressionBoss();
 
 };
 
