@@ -1,5 +1,7 @@
 # ViceGameLIFAPCD
-Notre jeu 
+Le joueur incarne Leonardo, un personnage qui se réveille dans un monde ravagé par un virus mystérieux : Le Vice. Pour découvrir la vérité, il devra affronter différentes incarnations des 7 péchés capitaux, chacune proposant une épreuve unique inspirée de son vice.
+Le jeu mêle exploration, combat et résolution d’énigmes. 
+
 
 ## Explication des formats
 "Fichiers des données : format clair et approprié, bien spécifié dans la documentation"
