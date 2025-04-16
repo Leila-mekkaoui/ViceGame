@@ -50,7 +50,7 @@ bool Game::keyboardAction(const char key)
 void Game::reset() {
     ply.reset();
     srand(time(NULL));
-    mapIndex = 9;
+    mapIndex = 1;
     itemsCollected = 0;
     temp = false;
     guideExit = false;

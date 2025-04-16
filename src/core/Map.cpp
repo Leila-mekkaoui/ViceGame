@@ -417,19 +417,19 @@ void Map::finalboss_traps(time_t start){
     time_t current_time = time(NULL) - start;
     int time_mod = current_time % 3;
     if (temp_final){
-        for (int i = 0; i<10; i++){
+        for (int i = 0; i<30; i++){
             int x;
             int y;
             do{
-                x = rand()%29+1;
-                y = rand()%19+1;
+                x = rand()%28+1;
+                y = rand()%17+2;
             }while (x>12 && y>7 && x<18 && y<13);
             tab_traps_final[i][0] = x;
             tab_traps_final[i][1] = y;
         }
         temp_final = false;
     }
-    for (int i = 0; i<10; i++){
+    for (int i = 0; i<30; i++){
         setWarning(tab_traps_final[i][0], tab_traps_final[i][1]);
     }
 }
