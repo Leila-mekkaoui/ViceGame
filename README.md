@@ -1,15 +1,25 @@
 # ViceGameLIFAPCD
-Notre jeu 
 
-## Explication des formats
-"Fichiers des données : format clair et approprié, bien spécifié dans la documentation"
+Le joueur incarne Leonardo, un personnage qui se réveille dans un monde ravagé par un virus mystérieux : Le Vice. Pour découvrir la vérité, il devra affronter différentes incarnations des 7 péchés capitaux, chacune proposant une épreuve unique inspirée de son vice.  
+Le jeu mêle exploration, combat et résolution d’énigmes.
+
+## Informations sur le projet
+
+- **Nom du projet** : ViceGame
+- **Participants** :
+  - **LAANANI ILYAS** : p2308145  
+  - **MEKKAOUI LEILA** : p2301688   
+  - **STROOBANT ELIE** : p2306468  
+
+---
 
 ## Manuel d'utilisation de l'application
+
 ### Organisation des dossiers
 - `src/` : Contient le code source du projet.
-- `src/core/` : Contient les fichiers sources du coeur du jeu.
-- `src/txt/` : Contient les fichiers spécifiques à la version console.
-- `src/sdl/` : Contient les fichiers spécifiques à la version graphique utilisant SDL.
+  - `src/core/` : Contient les fichiers sources du cœur du jeu.
+  - `src/txt/` : Contient les fichiers spécifiques à la version console.
+  - `src/sdl/` : Contient les fichiers spécifiques à la version graphique utilisant SDL.
 - `bin/` : Contient les exécutables générés par le make.
 - `doc/` : Contient la documentation générée par Doxygen.
 - `assets/` : Contient les assets nécessaires au jeu.
@@ -33,24 +43,58 @@ Notre jeu
 5. **Générer la documentation :**
    - `make docu`
 
-### Utilisation et but de l'application
+---
+
+## Utilisation et but de l'application
+
 Le jeu **ViceGameLIFAPCD** est un projet éducatif visant à démontrer les concepts de programmation avancée. Il propose deux versions :
 - Une version console pour une expérience textuelle.
 - Une version graphique utilisant SDL pour une expérience visuelle.
 
 ### Fonctionnalités
 - **Version console :**
-- Interface textuelle simple.
-- Support des interactions avec le clavier pour jouer.
+  - Interface textuelle simple.
+  - Support des interactions avec le clavier pour jouer.
 
 - **Version graphique :**
-- Interface utilisateur avec des graphismes.
-- Support des interactions avec le clavier pour jouer. (touche supplémentaire par rapport à la version console)
+  - Interface utilisateur avec des graphismes.
+  - Support des interactions avec le clavier pour jouer (touche supplémentaire par rapport à la version console).
 
 - **Tests de régression :**
-- flm
+  - Vérification des fonctionnalités du jeu.
 
-### Prérequis
-- on doit voir toutes les librairies installées ici
-- La bibliothèque SDL2 pour la version graphique.
-- L'outil `make` pour la gestion des commandes.
+---
+
+## Prérequis
+
+Pour compiler et exécuter le projet, assurez-vous d'avoir les bibliothèques et outils suivants installés :
+
+1. **Outils de compilation :**
+   - `g++` (compilateur C++).
+   - `make` (outil de gestion de compilation).
+
+2. **Bibliothèques pour la version graphique :**
+   - `libsdl2-dev` : Bibliothèque SDL2.
+   - `libsdl2-image-dev` : Gestion des images avec SDL2.
+   - `libsdl2-ttf-dev` : Gestion des polices avec SDL2.
+   - `libsdl2-mixer-dev` : Gestion du son avec SDL2.
+
+3. **Bibliothèques pour le parsing JSON :**
+   - `rapidjson` : Bibliothèque pour manipuler des fichiers JSON.
+
+4. **Documentation :**
+   - `doxygen` : Génération de documentation.
+   - `graphviz` : Génération de graphes pour la documentation.
+
+5. **Autres outils :**
+   - `git` : Gestion de version (optionnel pour cloner le projet).
+   - `cmake` : Optionnel si vous souhaitez utiliser un autre système de build.
+
+---
+
+### Installation des dépendances sous Ubuntu
+
+Pour installer les dépendances nécessaires, exécutez les commandes suivantes dans un terminal :
+```bash
+sudo apt update
+sudo apt install g++ make libsdl2-dev libsdl2-image-dev libsdl2-ttf-dev libsdl2-mixer-dev doxygen graphviz
