@@ -49,6 +49,9 @@ private:
     SDLSprite im_knight;
     SDLSprite im_skeleton;
     SDLSprite im_monster;
+    SDLSprite im_monsterFinal1;
+    SDLSprite im_monsterFinal2;
+    SDLSprite im_monsterFinal3;
     SDLSprite im_guideb;
     SDLSprite im_guidem;
 

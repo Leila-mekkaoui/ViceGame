@@ -29,7 +29,11 @@ private:
     Mob knight;
     Mob skeleton;
     Mob monster;
+    Mob monsterFinal1;
+    Mob monsterFinal2;
+    Mob monsterFinal3;
     Mob guide;
+
 
     bool guideExit = false;
     Boss boss;
@@ -171,6 +175,24 @@ public:
     Mob &getMonster();
 
     /**
+     * @brief Fonction pour accéder à une référence de Mob Monster Final 1
+     * @return Référence de Mob Monster Final 1
+     */
+    Mob &getMonsterFinal1();
+
+    /**
+     * @brief Fonction pour accéder à une référence de Mob Monster Final 2
+     * @return Référence de Mob Monster Final 2
+     */
+    Mob &getMonsterFinal2();
+
+    /**
+     * @brief Fonction pour accéder à une référence de Mob Monster Final 3
+     * @return Référence de Mob Monster Final 3
+     */
+    Mob &getMonsterFinal3();
+
+    /**
      * @brief Fonction pour accéder à une référence de Mob Guide
      * @return Référence de Mob Guide
      */
@@ -207,6 +229,24 @@ public:
     const Mob &getConstMonster() const;
 
     /**
+     * @brief Fonction pour accéder à une référence constante de Mob Monster Final 1
+     * @return Référence constante de Mob Monster Final 1
+     */
+    const Mob &getConstMonsterFinal1() const;
+
+    /**
+     * @brief Fonction pour accéder à une référence constante de Mob Monster Final 2
+     * @return Référence constante de Mob Monster Final 2
+     */
+    const Mob &getConstMonsterFinal2() const;
+
+    /**
+     * @brief Fonction pour accéder à une référence constante de Mob Monster Final 3
+     * @return Référence constante de Mob Monster Final 3
+     */
+    const Mob &getConstMonsterFinal3() const;
+
+    /**
      * @brief Réinitialise le jeu
      */
     void reset();
@@ -234,7 +274,7 @@ public:
      * @brief Suit le niveau final avec le Boss
      * @param start Temps de début du niveau
      */
-    void finalboss(time_t start);
+    void final(time_t current_time, Map& map);
 
     /**
      * @brief Fonction pour accéder à l'objet Dialogue
@@ -255,6 +295,9 @@ inline const Mob &Game::getConstKnight() const { return knight; }
 inline const Mob &Game::getConstSkeleton() const { return skeleton;}
 inline const Mob &Game::getConstGuide() const { return guide;}
 inline const Mob &Game::getConstMonster() const { return monster;}
+inline const Mob &Game::getConstMonsterFinal1() const { return monsterFinal1;}
+inline const Mob &Game::getConstMonsterFinal2() const { return monsterFinal2;}
+inline const Mob &Game::getConstMonsterFinal3() const { return monsterFinal3;}
 inline int Game::getIndex() const {return mapIndex;}
 inline Dialogue &Game::getDialogue() { return dialogue; }
 
