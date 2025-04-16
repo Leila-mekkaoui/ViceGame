@@ -149,9 +149,9 @@ void Game::final(time_t current_time, Map& map){
         monsterInit = true;
     }
 
-    monsterFinal1.moveAuto(map);
-    monsterFinal2.moveAuto(map);
-    monsterFinal3.moveAuto(map);
+    monsterFinal1.moveToPlayer(map, ply);
+    monsterFinal2.moveToPlayer(map, ply);
+    monsterFinal3.moveToPlayer(map, ply);
 
     bool estTouche = false;
     estTouche = estTouche || (monsterFinal1.getX() == ply.getX() && monsterFinal1.getY() == ply.getY());

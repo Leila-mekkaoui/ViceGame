@@ -36,7 +36,7 @@ void Mob::moveToPlayer(const Map &map, const Player &player)
         m_moveCounter++;
         return; 
     }
-    m_moveCounter = 0;
+    m_moveCounter = -6;
 
     int dx = player.getX() - m_x;
     int dy = player.getY() - m_y;
