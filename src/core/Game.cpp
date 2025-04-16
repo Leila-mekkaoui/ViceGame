@@ -47,30 +47,7 @@ bool Game::keyboardAction(const char key)
     return true;
 }
 
-void Game::reset() {
-    ply.reset();
-    srand(time(NULL));
-    mapIndex = 5;
-    itemsCollected = 0;
-    temp = false;
-    guideExit = false;
-    bossCleared = false;
-    
 
-    maps.clear();
-
-    int numberOfMaps = Map::getNumberOfMaps();
-    for (int i = 1; i <= numberOfMaps; ++i) {
-        maps.emplace_back(i);
-    }
-
-    last_x_ply = ply.getX();
-    last_y_ply = ply.getY();
-    guide.setX(last_x_ply);
-    guide.setY(last_y_ply);
-
-    loadDialoguesForMap(mapIndex);
-}
 
 void Game::automaticActions()
 {
@@ -81,22 +58,8 @@ void Game::automaticActions()
         temp = true;
     }
 
-    if(mapIndex == 7) {
-        
-    }
-    
     if (mapIndex < 8) {
         guideToPlayer();
-    }
-
-    if (mapIndex == 8){
-        guideVillager();
-    }
-
-    if (mapIndex == 9) {
-        guideFinal();
-        finalboss(start);
-        map.finalboss_traps(start);
     }
 
     if (map.isOnDoor(ply.getX(), ply.getY())) {
@@ -121,38 +84,46 @@ void Game::automaticActions()
         map.Level1(start);
     }
     else if (mapIndex == 4) {
-        static bool sbireInit = false;
-
-        if (!sbireInit) {
-            knight = Mob(5,5);
-            skeleton = Mob(10,15);
-            monster = Mob(20, 5);
-            sbireInit = true;
-        }
-
-        knight.moveAuto(map);
-        skeleton.moveAuto(map);
-        monster.moveAuto(map);
-        
-        // si le boss touche le joueur
-        bool estTouche = false;
-        estTouche = estTouche || (knight.getX() == ply.getX() && knight.getY() == ply.getY());
-        estTouche = estTouche || (skeleton.getX() == ply.getX() && skeleton.getY() == ply.getY());
-        estTouche = estTouche || (monster.getX() == ply.getX() && monster.getY() == ply.getY());
-        if (estTouche && (current_time - time_between_life_lose) > 1) {
-            cout << "Vous avez été touché par le boss !" << endl;
-            ply.setLives(ply.getLives() - 1);
-            time_between_life_lose = current_time;
-        }
-
-        if (itemsCollected == 3) {
-            map.setDoor(29, 9);
-        }
+        Level2(current_time, map);
     }
     else if (mapIndex == 6) {
         Level3(start);
     }
+    else if (mapIndex == 8){
+        guideVillage();
+    }
+    else if (mapIndex == 9) {
+        guideFinal();
+        finalboss(start);
+        map.finalboss_traps(start);
+    }
 
+}
+
+
+void Game::reset() {
+    ply.reset();
+    srand(time(NULL));
+    mapIndex = 0;
+    itemsCollected = 0;
+    temp = false;
+    guideExit = false;
+    bossCleared = false;
+    
+
+    maps.clear();
+
+    int numberOfMaps = Map::getNumberOfMaps();
+    for (int i = 1; i <= numberOfMaps; ++i) {
+        maps.emplace_back(i);
+    }
+
+    last_x_ply = ply.getX();
+    last_y_ply = ply.getY();
+    guide.setX(last_x_ply);
+    guide.setY(last_y_ply);
+
+    loadDialoguesForMap(mapIndex);
 }
 
 void Game::playerLifeManagement() {
@@ -163,7 +134,7 @@ void Game::playerLifeManagement() {
 
     if (ply.isDeadPlayer()) {
         mapIndex = 10;
-        ply.teleportToOppositeDoor();
+        ply.reset();
         ply.setIsDead(false);
     }
 }
@@ -182,7 +153,7 @@ void Game::guideToPlayer(){
     }
 }
 
-void Game::guideVillager(){
+void Game::guideVillage(){
     static bool guideReplaced = false;
     if(!guideReplaced){
         guide.setX(20);
@@ -210,6 +181,36 @@ void Game::guideFinal(){
 
 bool Game::getGuideExit() const {
     return guideExit;
+}
+
+void Game::Level2(time_t current_time, Map& map) {
+    static bool sbireInit = false;
+
+        if (!sbireInit) {
+            knight = Mob(5,5);
+            skeleton = Mob(10,15);
+            monster = Mob(20, 5);
+            sbireInit = true;
+        }
+
+        knight.moveAuto(map);
+        skeleton.moveAuto(map);
+        monster.moveAuto(map);
+        
+        // si le boss touche le joueur
+        bool estTouche = false;
+        estTouche = estTouche || (knight.getX() == ply.getX() && knight.getY() == ply.getY());
+        estTouche = estTouche || (skeleton.getX() == ply.getX() && skeleton.getY() == ply.getY());
+        estTouche = estTouche || (monster.getX() == ply.getX() && monster.getY() == ply.getY());
+        if (estTouche && (current_time - time_between_life_lose) > 1) {
+            cout << "Vous avez été touché par le boss !" << endl;
+            ply.setLives(ply.getLives() - 1);
+            time_between_life_lose = current_time;
+        }
+
+        if (itemsCollected == 3) {
+            map.setDoor(29, 9);
+        }
 }
 
 void Game::Level3(time_t start) {

@@ -384,7 +384,7 @@ void SDLGame::sdlDisplay()
 
     if (jeu.getIndex() < 8) {
         SDL_RenderCopy(renderer, im_guideb.getTexture(), nullptr, &rectGuide);
-    } else {
+    } else if (jeu.getIndex() <10) {
         if(jeu.getGuideExit() == false) {
             SDL_RenderCopy(renderer, im_guidem.getTexture(), nullptr, &rectGuide);
         }

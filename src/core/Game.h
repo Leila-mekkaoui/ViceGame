@@ -86,7 +86,7 @@ public:
     /**
      * @brief Guide les villageois
      */
-    void guideVillager();
+    void guideVillage();
 
     /**
      * @brief Guide le joueur pour l'étape finale
@@ -211,6 +211,8 @@ public:
      */
     void reset();
 
+    void Level2(time_t current_time, Map& map);
+
     /**
      * @brief Test de regression pour tester au fur et à mesure les nouvelles fonctions
      */
@@ -226,6 +228,7 @@ public:
      * @param start Temps de début du niveau
      */
     void Level3(time_t start);
+
 
     /**
      * @brief Suit le niveau final avec le Boss
