@@ -319,27 +319,53 @@ void SDLGame::sdlDisplay()
         SDL_SetRenderDrawColor(renderer, 0, 0, 0, 255); 
         SDL_RenderFillRect(renderer, &rectDialogue);
 
-        
         std::string dialogueText = jeu.getDialogue().getDialogue(0);
 
-        
         if (font) {
             SDL_Color textColor = {255, 255, 255};
-            SDL_Surface *textSurface = TTF_RenderUTF8_Solid(font, dialogueText.c_str(), textColor);
-            if (textSurface) {
-                SDL_Texture *textTexture = SDL_CreateTextureFromSurface(renderer, textSurface);
-                SDL_Rect textRect = {60, 520, textSurface->w, textSurface->h};
-                SDL_RenderCopy(renderer, textTexture, nullptr, &textRect);
-        
-                SDL_FreeSurface(textSurface);
-                SDL_DestroyTexture(textTexture);
+            size_t maxWidth = 75; // vous pouvez changer le nbr de mots max ici
+            std::string line1, line2;
+
+            // coupe le txt en fct du nbr de mots maximum
+            size_t spacePos = dialogueText.find_last_of(' ', maxWidth);
+            if (spacePos != std::string::npos && dialogueText.size() > maxWidth) {
+                line1 = dialogueText.substr(0, spacePos);
+                line2 = dialogueText.substr(spacePos + 1);
+            } else {
+                line1 = dialogueText;
+            }
+
+            SDL_Surface *textSurface1 = TTF_RenderUTF8_Blended(font, line1.c_str(), textColor);
+            if (textSurface1) {
+                SDL_Texture *textTexture1 = SDL_CreateTextureFromSurface(renderer, textSurface1);
+                SDL_Rect textRect1 = {60, 510, textSurface1->w, textSurface1->h};
+                SDL_RenderCopy(renderer, textTexture1, nullptr, &textRect1);
+
+                SDL_FreeSurface(textSurface1);
+                SDL_DestroyTexture(textTexture1);
             } else {
                 cerr << "Failed to render text surface! SDL_TTF Error: " << TTF_GetError() << endl;
+            }
+
+            if (!line2.empty()) {
+                SDL_Surface *textSurface2 = TTF_RenderUTF8_Blended(font, line2.c_str(), textColor);
+                if (textSurface2) {
+                    SDL_Texture *textTexture2 = SDL_CreateTextureFromSurface(renderer, textSurface2);
+                    SDL_Rect textRect2 = {60, 540, textSurface2->w, textSurface2->h};
+                    SDL_RenderCopy(renderer, textTexture2, nullptr, &textRect2);
+
+                    SDL_FreeSurface(textSurface2);
+                    SDL_DestroyTexture(textTexture2);
+                } else {
+                    cerr << "Failed to render text surface! SDL_TTF Error: " << TTF_GetError() << endl;
+                }
             }
         } else {
             cerr << "Font not initialized!" << endl;
         }
     }
+    // FIN  DIALOGUEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE
+
 
     SDL_Rect rectGuide = { guide.getX()* SPRITE_SIZE, guide.getY() * SPRITE_SIZE, SPRITE_SIZE, SPRITE_SIZE };
 
