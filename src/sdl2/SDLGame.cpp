@@ -88,6 +88,9 @@ SDLGame::SDLGame() : jeu()
     im_knight.loadFromFile("boss1.png", renderer);
     im_skeleton.loadFromFile("andrew.png", renderer);
     im_monster.loadFromFile("monster.png", renderer);
+    im_monsterFinal1.loadFromFile("monster.png", renderer);
+    im_monsterFinal2.loadFromFile("monster.png", renderer);
+    im_monsterFinal3.loadFromFile("monster.png", renderer);
 
     im_guideb.loadFromFile("guideb.png", renderer);
     im_guidem.loadFromFile("guidem.png", renderer);
@@ -147,6 +150,9 @@ SDLGame::~SDLGame() {
     im_knight.~SDLSprite();
     im_skeleton.~SDLSprite();
     im_monster.~SDLSprite();
+    im_monsterFinal1.~SDLSprite();
+    im_monsterFinal2.~SDLSprite();
+    im_monsterFinal3.~SDLSprite();
     im_guideb.~SDLSprite();
     im_guidem.~SDLSprite();
 
@@ -191,6 +197,9 @@ void SDLGame::sdlDisplay()
     const Mob &knight = jeu.getConstKnight();
     const Mob &skeleton = jeu.getConstSkeleton();
     const Mob &monster = jeu.getConstMonster();
+    const Mob &monsterFinal1 = jeu.getConstMonsterFinal1();
+    const Mob &monsterFinal2 = jeu.getConstMonsterFinal2();
+    const Mob &monsterFinal3 = jeu.getConstMonsterFinal3();
     const Mob &guide = jeu.getConstGuide();
 
     int dimx = (map.getDimX()-1) * SPRITE_SIZE; //ici si on remet 31 dans map.h alors on doit faire -1
@@ -325,6 +334,17 @@ void SDLGame::sdlDisplay()
         SDL_RenderCopy(renderer, im_monster.getTexture(), nullptr, &rectMonster);
     }
 
+    if (jeu.getIndex() == 9){
+        SDL_Rect rectMonsterFinal1 = { monsterFinal1.getX()* SPRITE_SIZE, monsterFinal1.getY() * SPRITE_SIZE, SPRITE_SIZE, SPRITE_SIZE };
+        SDL_RenderCopy(renderer, im_monsterFinal1.getTexture(), nullptr, &rectMonsterFinal1);
+
+        SDL_Rect rectMonsterFinal2 = { monsterFinal2.getX()* SPRITE_SIZE, monsterFinal2.getY() * SPRITE_SIZE, SPRITE_SIZE, SPRITE_SIZE };
+        SDL_RenderCopy(renderer, im_monsterFinal2.getTexture(), nullptr, &rectMonsterFinal2);
+
+        SDL_Rect rectMonsterFinal3 = { monsterFinal3.getX()* SPRITE_SIZE, monsterFinal3.getY() * SPRITE_SIZE, SPRITE_SIZE, SPRITE_SIZE };
+        SDL_RenderCopy(renderer, im_monsterFinal3.getTexture(), nullptr, &rectMonsterFinal3);
+    }
+
 
     // DIALOGUEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE
     if (jeu.getDialogue().getDialogueCount() > 0) {
@@ -384,7 +404,7 @@ void SDLGame::sdlDisplay()
 
     if (jeu.getIndex() < 8) {
         SDL_RenderCopy(renderer, im_guideb.getTexture(), nullptr, &rectGuide);
-    } else {
+    } else if (jeu.getIndex() <10) {
         if(jeu.getGuideExit() == false) {
             SDL_RenderCopy(renderer, im_guidem.getTexture(), nullptr, &rectGuide);
         }

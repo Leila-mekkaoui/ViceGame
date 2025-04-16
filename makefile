@@ -12,19 +12,22 @@ SRCtxt = $(filter-out src/core/mainCore.cpp, $(SRCCore)) $(wildcard src/txt/*.cp
 SRCsdl = $(filter-out src/core/mainCore.cpp, $(SRCCore)) $(wildcard src/sdl2/*.cpp)
 SRCtest = $(filter-out src/sdl2/main_sdl.cpp, $(SRCsdl)) $(wildcard src/core/mainCore.cpp)
 
-# fichiers objets
-OBJtxt = $(SRCtxt:.cpp=.o)
-OBJsdl = $(SRCsdl:.cpp=.o)
-OBJtest = $(SRCtest:.cpp=.o)
+# fichiers objets (dans le dossier obj)
+OBJtxt = $(addprefix obj/,$(notdir $(SRCtxt:.cpp=.o)))
+OBJsdl = $(addprefix obj/,$(notdir $(SRCsdl:.cpp=.o)))
+OBJtest = $(addprefix obj/,$(notdir $(SRCtest:.cpp=.o)))
 
 # noms des exécutables
 BINtxt = bin/txt
 BINsdl = bin/sdl
 BINtest = bin/test
 
-# création des dossiers bin si inexistants
+# création des dossiers bin et obj si inexistants
 bin:
 	mkdir -p bin
+
+obj:
+	mkdir -p obj
 
 # compilation des exécutables
 $(BINtxt): $(OBJtxt) | bin
@@ -36,14 +39,14 @@ $(BINsdl): $(OBJsdl) | bin
 $(BINtest): $(OBJtest) | bin
 	$(CC) $(OBJtest) -o $(BINtest) $(LDFLAGSsdl)
 
-# compilation des fichiers cpp en fichiers objets
-# src/core/mainCore.o: src/core/mainCore.cpp
-# 	$(CC) $(CFLAGStxt) -c $< -o $@
-
-%.o: %.cpp
+# compilation des fichiers cpp en fichiers objets dans obj/
+obj/%.o: src/core/%.cpp | obj
 	$(CC) $(CFLAGStxt) -c $< -o $@
 
-sdl2/%.o: sdl2/%.cpp
+obj/%.o: src/txt/%.cpp | obj
+	$(CC) $(CFLAGStxt) -c $< -o $@
+
+obj/%.o: src/sdl2/%.cpp | obj
 	$(CC) $(CFLAGSsdl) -c $< -o $@
 
 docu:
@@ -53,7 +56,8 @@ docu:
 clean:
 	rm -f $(OBJtxt) $(OBJsdl) $(OBJtest) $(BINtxt) $(BINsdl) $(BINtest) 
 	rm -rf doc/html/
-	
+	rm -f obj/*.o
+
 # exécution
 run-txt: $(BINtxt)
 	./$(BINtxt)

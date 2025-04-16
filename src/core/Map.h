@@ -69,6 +69,8 @@ public:
     void Pattern4Lvl1(time_t start);
 
     void finalboss_traps(time_t start);
+    int tab_traps_final[10][2];
+    bool temp_final = true;
 
     void setTrapLvl3(time_t start);
     void ClearBossNiveau3();

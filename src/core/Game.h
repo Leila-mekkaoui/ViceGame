@@ -9,9 +9,6 @@
 #include <ctime>
 #include "Dialogue.h"
 
-
-
-
 /** 
  * @class Jeu
  * @brief Classe qui gère le jeu avec le joueur et les cartes.
@@ -32,7 +29,11 @@ private:
     Mob knight;
     Mob skeleton;
     Mob monster;
+    Mob monsterFinal1;
+    Mob monsterFinal2;
+    Mob monsterFinal3;
     Mob guide;
+
 
     bool guideExit = false;
     Boss boss;
@@ -47,16 +48,59 @@ public:
      */
     Game();
 
+    /**
+     * @brief Définit la vie du Boss
+     * @param L Nouvelle valeur de la vie du Boss
+     */
     void setLifeBoss(int L);
+
+    /**
+     * @brief Récupère la vie actuelle du Boss
+     * @return La vie actuelle du Boss
+     */
     int getLifeBoss() const;
+
+    /**
+     * @brief Définit le statut du Boss comme vaincu
+     */
     void setBossDefeated();
+
+    /**
+     * @brief Vérifie si le Boss est vaincu
+     * @return true si le Boss est vaincu, false sinon
+     */
     bool getBossDefeated() const;
+
+    /**
+     * @brief Récupère l'indice de la carte active
+     * @return L'indice de la carte active
+     */
     int getIndex() const;
 
+    /**
+     * @brief Guide le guide vers le joueur
+     */
     void guideToPlayer();
+
+    /**
+     * @brief Gère la vie du joueur
+     */
     void playerLifeManagement();
-    void guideVillager();
+
+    /**
+     * @brief Guide les villageois
+     */
+    void guideVillage();
+
+    /**
+     * @brief Guide le joueur pour l'étape finale
+     */
     void guideFinal();
+
+    /**
+     * @brief Vérifie si le guide a quitté
+     * @return true si le guide a quitté, false sinon
+     */
     bool getGuideExit() const; // Accesseur pour guideExit
 
     /**
@@ -65,8 +109,9 @@ public:
      */
     void setQuit(bool q);
 
-     /**
+    /**
      * @brief Permet d'accéder à la variable quit
+     * @return true si le jeu est terminé, false sinon
      */
     bool getQuit()const;
     
@@ -104,35 +149,144 @@ public:
      * @return Référence de Player
      */
     Player &getPly();
-    Boss &getBoss();
-    Mob &getKnight(); 
-    Mob &getSkeleton();
-    Mob &getMonster();
-    Mob &getGuide();
+
     /**
      * @brief Fonction pour accéder à une référence de Boss
      * @return Référence de Boss
      */
+    Boss &getBoss();
+
+    /**
+     * @brief Fonction pour accéder à une référence de Mob Knight
+     * @return Référence de Mob Knight
+     */
+    Mob &getKnight(); 
+
+    /**
+     * @brief Fonction pour accéder à une référence de Mob Skeleton
+     * @return Référence de Mob Skeleton
+     */
+    Mob &getSkeleton();
+
+    /**
+     * @brief Fonction pour accéder à une référence de Mob Monster
+     * @return Référence de Mob Monster
+     */
+    Mob &getMonster();
+
+    /**
+     * @brief Fonction pour accéder à une référence de Mob Monster Final 1
+     * @return Référence de Mob Monster Final 1
+     */
+    Mob &getMonsterFinal1();
+
+    /**
+     * @brief Fonction pour accéder à une référence de Mob Monster Final 2
+     * @return Référence de Mob Monster Final 2
+     */
+    Mob &getMonsterFinal2();
+
+    /**
+     * @brief Fonction pour accéder à une référence de Mob Monster Final 3
+     * @return Référence de Mob Monster Final 3
+     */
+    Mob &getMonsterFinal3();
+
+    /**
+     * @brief Fonction pour accéder à une référence de Mob Guide
+     * @return Référence de Mob Guide
+     */
+    Mob &getGuide();
+
+    /**
+     * @brief Fonction pour accéder à une référence constante de Boss
+     * @return Référence constante de Boss
+     */
     const Boss &getConstBoss() const;
+
+    /**
+     * @brief Fonction pour accéder à une référence constante de Mob Knight
+     * @return Référence constante de Mob Knight
+     */
     const Mob &getConstKnight() const;
+
+    /**
+     * @brief Fonction pour accéder à une référence constante de Mob Skeleton
+     * @return Référence constante de Mob Skeleton
+     */
     const Mob &getConstSkeleton() const;
+
+    /**
+     * @brief Fonction pour accéder à une référence constante de Mob Guide
+     * @return Référence constante de Mob Guide
+     */
     const Mob &getConstGuide() const;
+
+    /**
+     * @brief Fonction pour accéder à une référence constante de Mob Monster
+     * @return Référence constante de Mob Monster
+     */
     const Mob &getConstMonster() const;
+
+    /**
+     * @brief Fonction pour accéder à une référence constante de Mob Monster Final 1
+     * @return Référence constante de Mob Monster Final 1
+     */
+    const Mob &getConstMonsterFinal1() const;
+
+    /**
+     * @brief Fonction pour accéder à une référence constante de Mob Monster Final 2
+     * @return Référence constante de Mob Monster Final 2
+     */
+    const Mob &getConstMonsterFinal2() const;
+
+    /**
+     * @brief Fonction pour accéder à une référence constante de Mob Monster Final 3
+     * @return Référence constante de Mob Monster Final 3
+     */
+    const Mob &getConstMonsterFinal3() const;
+
+    /**
+     * @brief Réinitialise le jeu
+     */
     void reset();
+
+    void Level2(time_t current_time, Map& map);
 
     /**
      * @brief Test de regression pour tester au fur et à mesure les nouvelles fonctions
      */
     void static testRegressionJeu ();
 
-    void resetItemsCollected(); // Réinitialise le compteur d'objets récupérés
+    /**
+     * @brief Réinitialise le compteur d'objets récupérés
+     */
+    void resetItemsCollected();
 
-    void Level3(time_t start); // Méthode pour suivre le niveau du boss
-    void finalboss(time_t start); // Méthode pour suivre le niveau du boss
+    /**
+     * @brief Suit le niveau 3 du jeu
+     * @param start Temps de début du niveau
+     */
+    void Level3(time_t start);
 
-    Dialogue &getDialogue(); // Add a method to access the Dialogue object
 
-    void loadDialoguesForMap(int mapIndex); // Load dialogues for the current map
+    /**
+     * @brief Suit le niveau final avec le Boss
+     * @param start Temps de début du niveau
+     */
+    void final(time_t current_time, Map& map);
+
+    /**
+     * @brief Fonction pour accéder à l'objet Dialogue
+     * @return Référence de Dialogue
+     */
+    Dialogue &getDialogue();
+
+    /**
+     * @brief Charge les dialogues pour la carte actuelle
+     * @param mapIndex L'indice de la carte pour laquelle charger les dialogues
+     */
+    void loadDialoguesForMap(int mapIndex);
 };
 
 inline const Player &Game::getConstPly() const {return ply;}
@@ -141,6 +295,9 @@ inline const Mob &Game::getConstKnight() const { return knight; }
 inline const Mob &Game::getConstSkeleton() const { return skeleton;}
 inline const Mob &Game::getConstGuide() const { return guide;}
 inline const Mob &Game::getConstMonster() const { return monster;}
+inline const Mob &Game::getConstMonsterFinal1() const { return monsterFinal1;}
+inline const Mob &Game::getConstMonsterFinal2() const { return monsterFinal2;}
+inline const Mob &Game::getConstMonsterFinal3() const { return monsterFinal3;}
 inline int Game::getIndex() const {return mapIndex;}
 inline Dialogue &Game::getDialogue() { return dialogue; }
 
