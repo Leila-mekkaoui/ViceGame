@@ -41,6 +41,7 @@ public:
     void setIsThere(bool val);
     bool getIsThere() const;
 
+    void testRegressionMob();
 };
 
 #endif

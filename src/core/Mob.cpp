@@ -149,3 +149,69 @@ bool Mob::getIsThere() const
 {
     return isThere;
 }
+
+void Mob::testRegressionMob() {
+    cout << "=== Début des tests de régression de Mob ===" << endl;
+
+    // Test initialisation
+    cout << "Test initialisation : ";
+    Mob mob1;
+    if (mob1.getX() == 1 && mob1.getY() == 1 && !mob1.getIsThere()) {
+        cout << "OK" << endl;
+    } else {
+        cout << "Erreur à l'initialisation" << endl;
+    }
+
+    // Test constructeur avec paramètres
+    cout << "Test constructeur avec paramètres : ";
+    Mob mob2(5, 10);
+    if (mob2.getX() == 5 && mob2.getY() == 10) {
+        cout << "OK" << endl;
+    } else {
+        cout << "Erreur constructeur avec paramètres" << endl;
+    }
+
+    // Test setters et getters
+    cout << "Test setters et getters : ";
+    mob2.setX(7);
+    mob2.setY(8);
+    mob2.setIsThere(true);
+    if (mob2.getX() == 7 && mob2.getY() == 8 && mob2.getIsThere()) {
+        cout << "OK" << endl;
+    } else {
+        cout << "Erreur setters/getters" << endl;
+    }
+
+    // Test déplacement automatique
+    cout << "Test déplacement automatique : ";
+    Map map; // Assurez-vous que Map est correctement initialisé
+    mob2.moveAuto(map);
+    if (map.isPlayerPositionValid(mob2.getX(), mob2.getY())) {
+        cout << "OK" << endl;
+    } else {
+        cout << "Erreur déplacement automatique" << endl;
+    }
+
+    // Test déplacement vers une position
+    cout << "Test déplacement vers une position : ";
+    mob2.moveToPosition(map, 10, 10);
+    if (mob2.getX() == 10 && mob2.getY() == 10) {
+        cout << "OK" << endl;
+    } else {
+        cout << "Erreur déplacement vers une position" << endl;
+    }
+
+    // Test déplacement vers le joueur
+    cout << "Test déplacement vers le joueur : ";
+    Player player;
+    player.setX(15);
+    player.setY(15);
+    mob2.moveToPlayer(map, player);
+    if (mob2.getX() != 10 || mob2.getY() != 10) { // Vérifie que le mob s'est déplacé
+        cout << "OK" << endl;
+    } else {
+        cout << "Erreur déplacement vers le joueur" << endl;
+    }
+
+    cout << "=== Fin des tests de régression de Mob ===" << endl;
+}
