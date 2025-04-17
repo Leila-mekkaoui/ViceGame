@@ -133,41 +133,9 @@ SDLGame::SDLGame() : jeu()
 }
 
 SDLGame::~SDLGame() {
-    // Détruire les sprites en premier
-    im_player.~SDLSprite();
-    im_background.~SDLSprite();
 
-    im_trap.~SDLSprite();
-    im_warning.~SDLSprite();
-    im_crane.~SDLSprite();
-    im_door.~SDLSprite();
-    im_miror.~SDLSprite();
-    im_piece.~SDLSprite();
-    im_vin.~SDLSprite();
+    cleanSprites(); 
 
-    im_boss.~SDLSprite();
-
-    im_knight.~SDLSprite();
-    im_skeleton.~SDLSprite();
-    im_monster.~SDLSprite();
-    im_monsterFinal1.~SDLSprite();
-    im_monsterFinal2.~SDLSprite();
-    im_monsterFinal3.~SDLSprite();
-    im_guideb.~SDLSprite();
-    im_guidem.~SDLSprite();
-
-    im_heartp.~SDLSprite();
-    im_heartd.~SDLSprite();
-    im_heartb.~SDLSprite();
-
-    im_arbalet.~SDLSprite();
-    im_arch.~SDLSprite();
-    im_cavalier.~SDLSprite();
-    im_farmer.~SDLSprite();
-
-    im_panda.~SDLSprite();
-
-    // Puis les autres ressources SDL
     if (font) {
         TTF_CloseFont(font);
         font = nullptr;
@@ -185,6 +153,97 @@ SDLGame::~SDLGame() {
     IMG_Quit();
     SDL_Quit();
 }
+
+void SDLGame::cleanSprites() {
+    im_player = SDLSprite();
+    im_background = SDLSprite();
+
+    im_trap = SDLSprite();
+    im_warning = SDLSprite();
+    im_crane = SDLSprite();
+    im_door = SDLSprite();
+    im_miror = SDLSprite();
+    im_piece = SDLSprite();
+    im_vin = SDLSprite();
+
+    im_boss = SDLSprite();
+    im_panda = SDLSprite();
+
+    im_knight = SDLSprite();
+    im_skeleton = SDLSprite();
+    im_monster = SDLSprite();
+    im_monsterFinal1 = SDLSprite();
+    im_monsterFinal2 = SDLSprite();
+    im_monsterFinal3 = SDLSprite();
+    im_guideb = SDLSprite();
+    im_guidem = SDLSprite();
+
+    im_heartp = SDLSprite();
+    im_heartd = SDLSprite();
+    im_heartb = SDLSprite();
+
+    im_arbalet = SDLSprite();
+    im_arch = SDLSprite();
+    im_cavalier = SDLSprite();
+    im_farmer = SDLSprite();
+
+}
+
+
+
+// SDLGame::~SDLGame() {
+//     // Détruire les sprites en premier
+//     im_player.~SDLSprite();
+//     im_background.~SDLSprite();
+
+//     im_trap.~SDLSprite();
+//     im_warning.~SDLSprite();
+//     im_crane.~SDLSprite();
+//     im_door.~SDLSprite();
+//     im_miror.~SDLSprite();
+//     im_piece.~SDLSprite();
+//     im_vin.~SDLSprite();
+
+//     im_boss.~SDLSprite();
+
+//     im_knight.~SDLSprite();
+//     im_skeleton.~SDLSprite();
+//     im_monster.~SDLSprite();
+//     im_monsterFinal1.~SDLSprite();
+//     im_monsterFinal2.~SDLSprite();
+//     im_monsterFinal3.~SDLSprite();
+//     im_guideb.~SDLSprite();
+//     im_guidem.~SDLSprite();
+
+//     im_heartp.~SDLSprite();
+//     im_heartd.~SDLSprite();
+//     im_heartb.~SDLSprite();
+
+//     im_arbalet.~SDLSprite();
+//     im_arch.~SDLSprite();
+//     im_cavalier.~SDLSprite();
+//     im_farmer.~SDLSprite();
+
+//     im_panda.~SDLSprite();
+
+//     // Puis les autres ressources SDL
+//     if (font) {
+//         TTF_CloseFont(font);
+//         font = nullptr;
+//     }
+//     if (renderer) {
+//         SDL_DestroyRenderer(renderer);
+//         renderer = nullptr;
+//     }
+//     if (window) {
+//         SDL_DestroyWindow(window);
+//         window = nullptr;
+//     }
+
+//     TTF_Quit();
+//     IMG_Quit();
+//     SDL_Quit();
+// }
 
 void SDLGame::sdlDisplay()
 {
@@ -338,11 +397,15 @@ void SDLGame::sdlDisplay()
         SDL_Rect rectMonsterFinal1 = { monsterFinal1.getX()* SPRITE_SIZE, monsterFinal1.getY() * SPRITE_SIZE, SPRITE_SIZE, SPRITE_SIZE };
         SDL_RenderCopy(renderer, im_monsterFinal1.getTexture(), nullptr, &rectMonsterFinal1);
 
-        SDL_Rect rectMonsterFinal2 = { monsterFinal2.getX()* SPRITE_SIZE, monsterFinal2.getY() * SPRITE_SIZE, SPRITE_SIZE, SPRITE_SIZE };
-        SDL_RenderCopy(renderer, im_monsterFinal2.getTexture(), nullptr, &rectMonsterFinal2);
+        if (jeu.getFinalPhase()>1){
+            SDL_Rect rectMonsterFinal2 = { monsterFinal2.getX()* SPRITE_SIZE, monsterFinal2.getY() * SPRITE_SIZE, SPRITE_SIZE, SPRITE_SIZE };
+            SDL_RenderCopy(renderer, im_monsterFinal2.getTexture(), nullptr, &rectMonsterFinal2);
+        }
 
-        SDL_Rect rectMonsterFinal3 = { monsterFinal3.getX()* SPRITE_SIZE, monsterFinal3.getY() * SPRITE_SIZE, SPRITE_SIZE, SPRITE_SIZE };
-        SDL_RenderCopy(renderer, im_monsterFinal3.getTexture(), nullptr, &rectMonsterFinal3);
+        if (jeu.getFinalPhase()>2){
+            SDL_Rect rectMonsterFinal3 = { monsterFinal3.getX()* SPRITE_SIZE, monsterFinal3.getY() * SPRITE_SIZE, SPRITE_SIZE, SPRITE_SIZE };
+            SDL_RenderCopy(renderer, im_monsterFinal3.getTexture(), nullptr, &rectMonsterFinal3);
+        }
     }
 
 

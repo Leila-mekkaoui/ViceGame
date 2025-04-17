@@ -186,6 +186,8 @@ void SDLSprite::testRegressionSprite()
     // }
 
     // destructeur
+    sprite = SDLSprite();
+
     SDL_DestroyRenderer(renderer);
     SDL_DestroyWindow(window);
     SDL_Quit();

@@ -67,7 +67,7 @@ public:
     /**
      * @brief Effectue un test de régression sur la classe Boss
      */
-    void testRegressionBoss();
+    void static testRegressionBoss();
 
 };
 

@@ -60,7 +60,7 @@ public:
     /**
      * @brief Effectue un test de régression sur la classe Dialogue
      */
-    void testRegressionDialogue();
+    void static testRegressionDialogue();
 
 };
 

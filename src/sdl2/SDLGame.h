@@ -76,6 +76,7 @@ private:
 public:
     SDLGame();
     ~SDLGame();
+    void cleanSprites();
     void sdlLoop();
     void sdlDisplay();
     void sdlMenu(); 

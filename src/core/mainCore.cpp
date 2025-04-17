@@ -18,14 +18,11 @@ int main(){
     SDLGame::testRegressionJeuSDL();
     SDLSprite::testRegressionSprite();
 
-    Mob mob;
-    mob.testRegressionMob();
+    Mob::testRegressionMob();
 
-    Boss boss;
-    boss.testRegressionBoss();
+    Boss::testRegressionBoss();
 
-    Dialogue dialogue;
-    dialogue.testRegressionDialogue();
+    Dialogue::testRegressionDialogue();
 
     cout << "Tous les tests de régression ont été passés avec succès." << endl;
     return 0;
