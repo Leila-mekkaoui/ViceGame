@@ -105,7 +105,7 @@ void Game::reset() {
     srand(time(NULL));
     mapIndex = 8;
     itemsCollected = 0;
-    final_phase = 1;
+    final_phase = 0;
     temp = false;
     guideExit = false;
     bossCleared = false;
@@ -144,11 +144,11 @@ void Game::playerLifeManagement() {
 
 void Game::final(time_t start, time_t current_time, Map& map){
     
-    if (!monsterInit) {
+    if (!mobPresent) {
         monsterFinal1 = Mob(20, 5);
         monsterFinal2 = Mob(10, 5);
         monsterFinal3 = Mob(15, 15);
-        monsterInit = true;
+        mobPresent = true;
     }
 
 
@@ -184,7 +184,6 @@ void Game::final(time_t start, time_t current_time, Map& map){
     }
 
     if (estTouche && (current_time - time_between_life_lose) > 1) {
-        cout << "Vous avez été touché par le boss !" << endl;
         ply.setLives(ply.getLives() - 1);
         time_between_life_lose = current_time;
     }
