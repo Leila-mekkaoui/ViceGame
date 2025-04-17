@@ -397,11 +397,15 @@ void SDLGame::sdlDisplay()
         SDL_Rect rectMonsterFinal1 = { monsterFinal1.getX()* SPRITE_SIZE, monsterFinal1.getY() * SPRITE_SIZE, SPRITE_SIZE, SPRITE_SIZE };
         SDL_RenderCopy(renderer, im_monsterFinal1.getTexture(), nullptr, &rectMonsterFinal1);
 
-        SDL_Rect rectMonsterFinal2 = { monsterFinal2.getX()* SPRITE_SIZE, monsterFinal2.getY() * SPRITE_SIZE, SPRITE_SIZE, SPRITE_SIZE };
-        SDL_RenderCopy(renderer, im_monsterFinal2.getTexture(), nullptr, &rectMonsterFinal2);
+        if (jeu.getFinalPhase()>1){
+            SDL_Rect rectMonsterFinal2 = { monsterFinal2.getX()* SPRITE_SIZE, monsterFinal2.getY() * SPRITE_SIZE, SPRITE_SIZE, SPRITE_SIZE };
+            SDL_RenderCopy(renderer, im_monsterFinal2.getTexture(), nullptr, &rectMonsterFinal2);
+        }
 
-        SDL_Rect rectMonsterFinal3 = { monsterFinal3.getX()* SPRITE_SIZE, monsterFinal3.getY() * SPRITE_SIZE, SPRITE_SIZE, SPRITE_SIZE };
-        SDL_RenderCopy(renderer, im_monsterFinal3.getTexture(), nullptr, &rectMonsterFinal3);
+        if (jeu.getFinalPhase()>2){
+            SDL_Rect rectMonsterFinal3 = { monsterFinal3.getX()* SPRITE_SIZE, monsterFinal3.getY() * SPRITE_SIZE, SPRITE_SIZE, SPRITE_SIZE };
+            SDL_RenderCopy(renderer, im_monsterFinal3.getTexture(), nullptr, &rectMonsterFinal3);
+        }
     }
 
 

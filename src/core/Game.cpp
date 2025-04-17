@@ -93,7 +93,7 @@ void Game::automaticActions()
     }
     else if (mapIndex == 9) {
         guideFinal();
-        final(current_time, map);
+        final(start, current_time, map);
         map.finalboss_traps(start);
     }
 
@@ -105,6 +105,7 @@ void Game::reset() {
     srand(time(NULL));
     mapIndex = 0;
     itemsCollected = 0;
+    final_phase = 1;
     temp = false;
     guideExit = false;
     bossCleared = false;
@@ -141,8 +142,8 @@ void Game::playerLifeManagement() {
 }
 
 
-void Game::final(time_t current_time, Map& map){
-    static bool monsterInit = false;
+void Game::final(time_t start, time_t current_time, Map& map){
+    
     if (!monsterInit) {
         monsterFinal1 = Mob(20, 5);
         monsterFinal2 = Mob(10, 5);
@@ -150,14 +151,37 @@ void Game::final(time_t current_time, Map& map){
         monsterInit = true;
     }
 
+
+    if ((current_time-start)%10 == 0) {
+        if (final_phase_added == false){
+            final_phase++;
+            final_phase_added = true;
+            monsterFinal1.setX(20);
+            monsterFinal1.setY(5);
+            monsterFinal2.setX(10);
+            monsterFinal2.setY(5);
+            monsterFinal3.setX(15);
+            monsterFinal3.setY(15);
+        }
+    }
+    else if ((current_time-start)%10 == 2) {
+        final_phase_added = false;
+    }
+
+
+    
     monsterFinal1.moveToPlayer(map, ply);
     monsterFinal2.moveToPlayer(map, ply);
     monsterFinal3.moveToPlayer(map, ply);
 
     bool estTouche = false;
     estTouche = estTouche || (monsterFinal1.getX() == ply.getX() && monsterFinal1.getY() == ply.getY());
-    estTouche = estTouche || (monsterFinal2.getX() == ply.getX() && monsterFinal2.getY() == ply.getY());
-    estTouche = estTouche || (monsterFinal3.getX() == ply.getX() && monsterFinal3.getY() == ply.getY());
+    if (final_phase>1){
+        estTouche = estTouche || (monsterFinal2.getX() == ply.getX() && monsterFinal2.getY() == ply.getY());
+    }
+    if (final_phase>2){
+        estTouche = estTouche || (monsterFinal3.getX() == ply.getX() && monsterFinal3.getY() == ply.getY());
+    }
 
     if (estTouche && (current_time - time_between_life_lose) > 1) {
         cout << "Vous avez été touché par le boss !" << endl;
@@ -201,6 +225,7 @@ void Game::guideFinal(){
 bool Game::getGuideExit() const {
     return guideExit;
 }
+
 
 void Game::Level2(time_t current_time, Map& map) {
     if (!mobPresent) {
