@@ -52,8 +52,6 @@ Map::Map() {
 Map::Map(int num) {
     identifiant = num;
 
-    // Initialize maps if not already done
-    static bool mapsInitialized = false;
     if (!mapsInitialized) {
         initializeMaps();
         mapsInitialized = true;

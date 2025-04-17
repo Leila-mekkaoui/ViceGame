@@ -40,6 +40,8 @@ private:
      */
     std::vector<std::vector<TypeCase>> m_map;
 
+    bool mapsInitialized = false;
+
 public:
 
     /**

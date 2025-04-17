@@ -39,7 +39,6 @@ private:
 
     int final_phase = 0;
     bool final_phase_added = false;
-    bool monsterInit = false;
     
     Boss boss;
     bool bossCleared = false; //peut etre pas utile de carrément le mettre ds le h

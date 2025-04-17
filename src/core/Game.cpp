@@ -256,12 +256,10 @@ void Game::Level2(time_t current_time, Map& map) {
 }
 
 void Game::Level3(time_t start) {
-    static bool bossInitialized = false; // sinn ça l'init plein 
-    //ss le static il revient à false à chaque fois
 
-    if (!bossInitialized) {
+    if (!mobPresent) {
         setLifeBoss(1); // init la vie du boss une seule fois
-        bossInitialized = true;
+        mobPresent = true;
     }
 
     Map& activeMap = maps[mapIndex];
