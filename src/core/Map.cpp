@@ -7,12 +7,11 @@
 #include <cassert>
 
 
-// Static map data
 static char m_maps[11][20][31] = {};
 
-// Initialize map data from JSON
+// Initialisation de la map grace à Json
 static void initializeMaps() {
-    std::ifstream ifs("assets/maps.json"); // Updated to match the correct relative path
+    std::ifstream ifs("assets/maps.json"); // Verifie le chemin d'accès
     if (!ifs.is_open()) {
         std::cerr << "Erreur : Impossible d'ouvrir le fichier maps.json" << std::endl;
         std::exit(EXIT_FAILURE);
