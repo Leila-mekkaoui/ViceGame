@@ -103,7 +103,7 @@ void Game::automaticActions()
 void Game::reset() {
     ply.reset();
     srand(time(NULL));
-    mapIndex = 9;
+    mapIndex = 8;
     itemsCollected = 0;
     final_phase = 1;
     temp = false;
@@ -170,9 +170,9 @@ void Game::final(time_t start, time_t current_time, Map& map){
 
 
     
-    monsterFinal1.moveToPlayer(map, ply);
-    monsterFinal2.moveToPlayer(map, ply);
-    monsterFinal3.moveToPlayer(map, ply);
+    monsterFinal1.moveToPlayer(map, ply, monsterFinal2, monsterFinal3);
+    monsterFinal2.moveToPlayer(map, ply, monsterFinal1, monsterFinal3);
+    monsterFinal3.moveToPlayer(map, ply, monsterFinal1, monsterFinal2);
 
     bool estTouche = false;
     estTouche = estTouche || (monsterFinal1.getX() == ply.getX() && monsterFinal1.getY() == ply.getY());
@@ -186,6 +186,7 @@ void Game::final(time_t start, time_t current_time, Map& map){
     if (estTouche && (current_time - time_between_life_lose) > 1) {
         cout << "Vous avez été touché par le boss !" << endl;
         ply.setLives(ply.getLives() - 1);
+        time_between_life_lose = current_time;
     }
 }
 
@@ -206,10 +207,10 @@ void Game::guideVillage(){
         guideReplaced = true;
     }
     
-    guide.moveToPosition(maps[mapIndex], 15, 10);
-    guide.moveToPosition(maps[mapIndex], 30, 9);
+    guide.moveToPosition(maps[mapIndex], 14, 9);
+    guide.moveToPosition(maps[mapIndex], 30, 7);
 
-    if (guide.getX() == 30 && guide.getY() == 9) {
+    if (guide.getX() == 30 && guide.getY() == 7) {
         guideExit = true;
     }
 }
