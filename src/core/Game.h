@@ -34,12 +34,13 @@ private:
     Mob monsterFinal3;
     Mob guide;
 
+    bool mobPresent = false;
+    bool guideExit = false;
+
     int final_phase = 0;
     bool final_phase_added = false;
     bool monsterInit = false;
-
-
-    bool guideExit = false;
+    
     Boss boss;
     bool bossCleared = false; //peut etre pas utile de carrément le mettre ds le h
     int last_x_ply = 1;
