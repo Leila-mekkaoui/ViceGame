@@ -103,7 +103,7 @@ void Game::automaticActions()
 void Game::reset() {
     ply.reset();
     srand(time(NULL));
-    mapIndex = 9;
+    mapIndex = 0;
     itemsCollected = 0;
     temp = false;
     guideExit = false;
@@ -175,11 +175,10 @@ void Game::guideToPlayer(){
 }
 
 void Game::guideVillage(){
-    static bool guideReplaced = false;
-    if(!guideReplaced){
+    if(!mobPresent){
         guide.setX(20);
         guide.setY(18);
-        guideReplaced = true;
+        mobPresent = true;
     }
     
     guide.moveToPosition(maps[mapIndex], 15, 10);
@@ -192,11 +191,10 @@ void Game::guideVillage(){
 
 void Game::guideFinal(){
     guideExit = false;
-    static bool guideReplaced = false;
-    if(!guideReplaced){
+    if(!mobPresent){
         guide.setX(15);
         guide.setY(10);
-        guideReplaced = true;
+        mobPresent = true;
     }
 }
 
@@ -205,12 +203,11 @@ bool Game::getGuideExit() const {
 }
 
 void Game::Level2(time_t current_time, Map& map) {
-    static bool sbireInitLvl2 = false;
-    if (!sbireInitLvl2) {
+    if (!mobPresent) {
         knight = Mob(5,5);
         skeleton = Mob(10,15);
         monster = Mob(20, 5);
-        sbireInitLvl2 = true;
+        mobPresent = true;
     }
 
     knight.moveAuto(map);
@@ -279,6 +276,7 @@ void Game::switchMap() {
     if (mapIndex < static_cast<int>(maps.size()) - 1) {
         mapIndex++;
         loadDialoguesForMap(mapIndex); // Charge les dialogues pour la nouvelle carte
+        mobPresent = false;
     }
 }
 
