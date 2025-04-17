@@ -93,7 +93,7 @@ public:
     /**
      * @brief Effectue un test de régression sur la classe Mob
      */
-    void testRegressionMob();
+    void static testRegressionMob();
 };
 
 #endif
