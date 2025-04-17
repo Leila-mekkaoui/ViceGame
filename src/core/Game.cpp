@@ -105,7 +105,7 @@ void Game::reset() {
     srand(time(NULL));
     mapIndex = 8;
     itemsCollected = 0;
-    final_phase = 1;
+    final_phase = 0;
     temp = false;
     guideExit = false;
     bossCleared = false;
