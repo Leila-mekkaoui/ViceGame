@@ -5,8 +5,8 @@
 #include <string>
 #include <cassert>
 #include <ctime>
-#include "MapsData.h"
-
+#include "../../assets/external/rapidjson/document.h"
+#include "../../assets/external/rapidjson/istreamwrapper.h"
 using namespace std;
 /**
  * @class Map
