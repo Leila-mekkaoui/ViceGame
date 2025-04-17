@@ -494,20 +494,32 @@ void SDLGame::sdlDisplay()
     //im_heartb.draw(renderer, 25, 25, SPRITE_SIZE, SPRITE_SIZE);
 }
 
-void SDLGame::sdlMenu() // Ensure this matches the declaration in the header file
+void SDLGame::sdlMenu() 
 {
     bool inMenu = true;
+    bool inTutorial = false; // Tuto
     SDL_Event events;
 
     SDLSprite im_menu;
+    SDLSprite im_tutorial; // Genere les sprites pour le menu et le tuto
     im_menu.loadFromFile("menu.png", renderer);
-
+    im_tutorial.loadFromFile("tuto.png", renderer); 
     while (inMenu)
     {
         SDL_SetRenderDrawColor(renderer, 0, 0, 0, 255);
         SDL_RenderClear(renderer);
-        SDL_Rect rectMenu = {0, 0, 960, 640};
-        SDL_RenderCopy(renderer, im_menu.getTexture(), nullptr, &rectMenu);
+
+        if (inTutorial)
+        {
+            SDL_Rect rectTutorial = {0, 0, 960, 640};
+            SDL_RenderCopy(renderer, im_tutorial.getTexture(), nullptr, &rectTutorial);
+        }
+        else
+        {
+            SDL_Rect rectMenu = {0, 0, 960, 640};
+            SDL_RenderCopy(renderer, im_menu.getTexture(), nullptr, &rectMenu);
+        }
+
         SDL_RenderPresent(renderer);
 
         while (SDL_PollEvent(&events))
@@ -519,9 +531,16 @@ void SDLGame::sdlMenu() // Ensure this matches the declaration in the header fil
             }
             else if (events.type == SDL_KEYDOWN)
             {
-                if (events.key.keysym.sym == SDLK_RETURN)
+                if (events.key.keysym.sym == SDLK_r)
                 {
-                    inMenu = false; 
+                    if (inTutorial)
+                    {
+                        inMenu = false;
+                    }
+                }
+                else if (events.key.keysym.sym == SDLK_t)
+                {
+                    inTutorial = true;
                 }
             }
         }
