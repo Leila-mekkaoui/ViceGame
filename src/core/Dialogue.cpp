@@ -115,7 +115,7 @@ void Dialogue::testRegressionDialogue() {
 
     // Test chargement depuis un fichier JSON
     cout << "Test chargement depuis un fichier JSON : ";
-    if (dialogue.loadFromJson("assets/dialogues/dialogues.json", 1)) {
+    if (dialogue.loadFromJson("../../assets/dialogues.json", 1)) {
         if (dialogue.getDialogueCount() > 0) {
             cout << "OK" << endl;
         } else {
