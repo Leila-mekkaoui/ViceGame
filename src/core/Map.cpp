@@ -393,7 +393,7 @@ void Map::setTrapLvl3(time_t start) {
             setTrap(xrand, yrand);
             break;
         }
-    } while (true);
+    } while ((!(xrand == 22 && yrand == 10) && !(xrand == 23 && (yrand == 8 || yrand == 9 || yrand == 10)) && !(xrand == 24 && yrand == 10))); // coordo boss
 
     if (current_time % 5 == 0) { // toutes les 5 secondes
         // prends les coordonnée pr un squelette aléatoirement
@@ -443,15 +443,34 @@ void Map::ClearBossNiveau3() {
 }
 
 
-void Map::finalboss_traps(time_t start){
-    for (int i = 0; i<31; i++){
-        for(int j = 0; j< 20; j++){
-            if (!(i>12 && j>7 && i<18 && j<13)){
-                setWarning(i,j);
+void Map::finalboss_traps(time_t start) {
+    time_t current_time = time(NULL) - start;
+    int time_mod = current_time % 3;
+    if (time_mod == 0) {
+        if (temp_final) {
+            for (int i = 0; i < 5; i++) {
+                int x;
+                int y;
+                do {
+                    x = rand() % 28 + 1;
+                    y = rand() % 17 + 2;
+                } while (x > 12 && y > 7 && x < 18 && y < 13 && !(isOnTrap(x, y)));
+                tab_traps_final[i][0] = x;
+                tab_traps_final[i][1] = y;
             }
+            temp_final = false;
+        }
+        for (int i = 0; i < 5; i++) {
+            setWarning(tab_traps_final[i][0], tab_traps_final[i][1]);
+        }
+    } else if (time_mod == 2) {
+        for (int i = 0; i < 5; i++) {
+            setTrap(tab_traps_final[i][0], tab_traps_final[i][1]);
+            temp_final = true;
         }
     }
 }
+
 
 
 void Map::testRegressionMap() {

@@ -103,7 +103,7 @@ void Game::automaticActions()
 void Game::reset() {
     ply.reset();
     srand(time(NULL));
-    mapIndex = 0;
+    mapIndex = 8;
     itemsCollected = 0;
     final_phase = 0;
     temp = false;
@@ -306,7 +306,6 @@ void Game::switchMap() {
         mapIndex++;
         loadDialoguesForMap(mapIndex);
         gainlife();
-        loadDialoguesForMap(mapIndex); // Charge les dialogues pour la nouvelle carte
         mobPresent = false;
     }
 }
