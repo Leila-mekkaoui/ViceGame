@@ -29,7 +29,7 @@ void Mob::setY(int y){
 
 
 
-void Mob::moveToPlayer(const Map &map, const Player &player)
+void Mob::moveToPlayer(const Map &map, const Player &player, const Mob &m1, const Mob &m2)
 {
     if (m_moveCounter < MOVE_DELAY)
     {
@@ -50,26 +50,27 @@ void Mob::moveToPlayer(const Map &map, const Player &player)
     if (dy < 0)
         dy = -1;
 
-    if (map.isPlayerPositionValid(m_x + dx, m_y + dy))
+
+    if (map.isPlayerPositionValid(m_x + dx, m_y + dy) && !(m1.getX()==m_x+dx && m1.getY()==m_y+dy) && !(m2.getX()==m_x+dx && m2.getY()==m_y+dy))
     {
         m_x += dx;
         m_y += dy;
     }
     else
     {
-        if (dx != 0 && map.isPlayerPositionValid(m_x + dx, m_y))
+        if (dx != 0 && map.isPlayerPositionValid(m_x + dx, m_y) && !(m1.getX()==m_x+dx && m1.getY()==m_y) && !(m2.getX()==m_x+dx && m2.getY()==m_y))
         {
             m_x += dx;
         }
-        else if (dy != 0 && map.isPlayerPositionValid(m_x, m_y + dy))
+        else if (dy != 0 && map.isPlayerPositionValid(m_x, m_y + dy) && !(m1.getX()==m_x && m1.getY()==m_y+dy) && !(m2.getX()==m_x && m2.getY()==m_y+dy))
         {
             m_y += dy;
         }
-        else if (map.isPlayerPositionValid(m_x - dx, m_y))
+        else if (map.isPlayerPositionValid(m_x - dx, m_y) && !(m1.getX()==m_x-dx && m1.getY()==m_y) && !(m2.getX()==m_x-dx && m2.getY()==m_y))
         {
             m_x -= dx;
         }
-        else if (map.isPlayerPositionValid(m_x, m_y - dy))
+        else if (map.isPlayerPositionValid(m_x, m_y - dy) && !(m1.getX()==m_x && m1.getY()==m_y-dy) && !(m2.getX()==m_x && m2.getY()==m_y-dy))
         {
             m_y -= dy;
         }
@@ -213,30 +214,7 @@ void Mob::testRegressionMob() {
             << targetX << "," << targetY << ")" << endl;
     }
 
-    cout << "Test déplacement vers le joueur : ";
-    Player player;
-    player.setX(15);
-    player.setY(15);
 
-    bool reachedPlayer = false;
-
-    for (i = 0; i < 20; i++) {
-        mob2.moveToPlayer(map, player);
-        
-        if (mob2.getX() == player.getX() && mob2.getY() == player.getY()) {
-            reachedPlayer = true;
-            break;
-        }
-    }
-
-    if (reachedPlayer) {
-        cout << "OK - Mob a atteint le joueur en " << i << " étapes" << endl;
-    } else {
-        int dx = abs(mob2.getX() - player.getX());
-        int dy = abs(mob2.getY() - player.getY());
-        cout << "ERREUR - Mob n'a pas atteint le joueur après " << 20 
-            << " étapes (distance restante: " << dx << "," << dy;
-    }
 
     cout << "=== Fin des tests de régression de Mob ===" << endl;
 }

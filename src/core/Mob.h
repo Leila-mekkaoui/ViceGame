@@ -62,7 +62,7 @@ public:
      * @param map Référence à la carte actuelle
      * @param player Référence au joueur
      */
-    void moveToPlayer(const Map &map, const Player &player);
+    void moveToPlayer(const Map &map, const Player &player, const Mob &m1, const Mob &m2);
 
     /**
      * @brief Déplace le Mob vers une position spécifique

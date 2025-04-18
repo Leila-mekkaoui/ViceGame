@@ -34,12 +34,12 @@ private:
     Mob monsterFinal3;
     Mob guide;
 
+    bool mobPresent = false;
+    bool guideExit = false;
+
     int final_phase = 0;
     bool final_phase_added = false;
-    bool monsterInit = false;
-
-
-    bool guideExit = false;
+    
     Boss boss;
     bool bossCleared = false; //peut etre pas utile de carrément le mettre ds le h
     int last_x_ply = 1;
@@ -308,7 +308,7 @@ inline const Mob &Game::getConstMonster() const { return monster;}
 inline const Mob &Game::getConstMonsterFinal1() const { return monsterFinal1;}
 inline const Mob &Game::getConstMonsterFinal2() const { return monsterFinal2;}
 inline const Mob &Game::getConstMonsterFinal3() const { return monsterFinal3;}
-inline int Game::getFinalPhase() const { return final_phase; }
+inline int Game::getFinalPhase() const { return final_phase;}
 inline int Game::getIndex() const {return mapIndex;}
 inline Dialogue &Game::getDialogue() { return dialogue; }
 

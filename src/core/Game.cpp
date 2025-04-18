@@ -105,7 +105,7 @@ void Game::reset() {
     srand(time(NULL));
     mapIndex = 0;
     itemsCollected = 0;
-    final_phase = 1;
+    final_phase = 0;
     temp = false;
     guideExit = false;
     bossCleared = false;
@@ -144,11 +144,11 @@ void Game::playerLifeManagement() {
 
 void Game::final(time_t start, time_t current_time, Map& map){
     
-    if (!monsterInit) {
+    if (!mobPresent) {
         monsterFinal1 = Mob(20, 5);
         monsterFinal2 = Mob(10, 5);
         monsterFinal3 = Mob(15, 15);
-        monsterInit = true;
+        mobPresent = true;
     }
 
 
@@ -170,9 +170,9 @@ void Game::final(time_t start, time_t current_time, Map& map){
 
 
     
-    monsterFinal1.moveToPlayer(map, ply);
-    monsterFinal2.moveToPlayer(map, ply);
-    monsterFinal3.moveToPlayer(map, ply);
+    monsterFinal1.moveToPlayer(map, ply, monsterFinal2, monsterFinal3);
+    monsterFinal2.moveToPlayer(map, ply, monsterFinal1, monsterFinal3);
+    monsterFinal3.moveToPlayer(map, ply, monsterFinal1, monsterFinal2);
 
     bool estTouche = false;
     estTouche = estTouche || (monsterFinal1.getX() == ply.getX() && monsterFinal1.getY() == ply.getY());
@@ -186,6 +186,8 @@ void Game::final(time_t start, time_t current_time, Map& map){
     if (estTouche && (current_time - time_between_life_lose) > 1) {
         cout << "Vous avez été touché par le boss !" << endl;
         looseLife();
+        ply.setLives(ply.getLives() - 1);
+        time_between_life_lose = current_time;
     }
 }
 
@@ -199,28 +201,26 @@ void Game::guideToPlayer(){
 }
 
 void Game::guideVillage(){
-    static bool guideReplaced = false;
-    if(!guideReplaced){
+    if(!mobPresent){
         guide.setX(20);
         guide.setY(18);
-        guideReplaced = true;
+        mobPresent = true;
     }
     
-    guide.moveToPosition(maps[mapIndex], 15, 10);
-    guide.moveToPosition(maps[mapIndex], 30, 9);
+    guide.moveToPosition(maps[mapIndex], 14, 9);
+    guide.moveToPosition(maps[mapIndex], 30, 7);
 
-    if (guide.getX() == 30 && guide.getY() == 9) {
+    if (guide.getX() == 30 && guide.getY() == 7) {
         guideExit = true;
     }
 }
 
 void Game::guideFinal(){
     guideExit = false;
-    static bool guideReplaced = false;
-    if(!guideReplaced){
+    if(!mobPresent){
         guide.setX(15);
         guide.setY(10);
-        guideReplaced = true;
+        mobPresent = true;
     }
 }
 
@@ -234,12 +234,11 @@ void Game::looseLife(){
 
 
 void Game::Level2(time_t current_time, Map& map) {
-    static bool sbireInitLvl2 = false;
-    if (!sbireInitLvl2) {
+    if (!mobPresent) {
         knight = Mob(5,5);
         skeleton = Mob(10,15);
         monster = Mob(20, 5);
-        sbireInitLvl2 = true;
+        mobPresent = true;
     }
 
     knight.moveAuto(map);
@@ -263,12 +262,10 @@ void Game::Level2(time_t current_time, Map& map) {
 }
 
 void Game::Level3(time_t start) {
-    static bool bossInitialized = false; // sinn ça l'init plein 
-    //ss le static il revient à false à chaque fois
 
-    if (!bossInitialized) {
+    if (!mobPresent) {
         setLifeBoss(1); // init la vie du boss une seule fois
-        bossInitialized = true;
+        mobPresent = true;
     }
 
     Map& activeMap = maps[mapIndex];
@@ -309,6 +306,8 @@ void Game::switchMap() {
         mapIndex++;
         loadDialoguesForMap(mapIndex);
         gainlife();
+        loadDialoguesForMap(mapIndex); // Charge les dialogues pour la nouvelle carte
+        mobPresent = false;
     }
 }
 

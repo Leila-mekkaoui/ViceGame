@@ -494,20 +494,35 @@ void SDLGame::sdlDisplay()
     //im_heartb.draw(renderer, 25, 25, SPRITE_SIZE, SPRITE_SIZE);
 }
 
-void SDLGame::sdlMenu() // Ensure this matches the declaration in the header file
+void SDLGame::sdlMenu() 
 {
     bool inMenu = true;
+    bool inTutorial = false; // Flag pour savoir si on est dans le tutoriel
     SDL_Event events;
 
     SDLSprite im_menu;
+    SDLSprite im_tutorial; // Sprite pour le tutoriel
     im_menu.loadFromFile("menu.png", renderer);
+    im_tutorial.loadFromFile("tuto.png", renderer); // Charger l'image du tutoriel
 
     while (inMenu)
     {
         SDL_SetRenderDrawColor(renderer, 0, 0, 0, 255);
         SDL_RenderClear(renderer);
-        SDL_Rect rectMenu = {0, 0, 960, 640};
-        SDL_RenderCopy(renderer, im_menu.getTexture(), nullptr, &rectMenu);
+
+        if (inTutorial)
+        {
+            // Afficher l'image du tutoriel
+            SDL_Rect rectTutorial = {0, 0, 960, 640};
+            SDL_RenderCopy(renderer, im_tutorial.getTexture(), nullptr, &rectTutorial);
+        }
+        else
+        {
+            // Afficher le menu principal
+            SDL_Rect rectMenu = {0, 0, 960, 640};
+            SDL_RenderCopy(renderer, im_menu.getTexture(), nullptr, &rectMenu);
+        }
+
         SDL_RenderPresent(renderer);
 
         while (SDL_PollEvent(&events))
@@ -521,7 +536,18 @@ void SDLGame::sdlMenu() // Ensure this matches the declaration in the header fil
             {
                 if (events.key.keysym.sym == SDLK_RETURN)
                 {
-                    inMenu = false; 
+                    // Lancer le jeu depuis le menu principal ou le tutoriel
+                    inMenu = false;
+                }
+                else if (events.key.keysym.sym == SDLK_t)
+                {
+                    // Passer au tutoriel
+                    inTutorial = true;
+                }
+                else if (events.key.keysym.sym == SDLK_ESCAPE && inTutorial)
+                {
+                    // Retourner au menu principal depuis le tutoriel
+                    inTutorial = false;
                 }
             }
         }
@@ -537,7 +563,7 @@ void SDLGame::sdlLoop()
 
     sdlMenu();
 
-    // Main game loop
+    // Boucle de Jeu SDL
     while (!jeu.getQuit())
     {
         nt = SDL_GetTicks();
@@ -547,11 +573,11 @@ void SDLGame::sdlLoop()
             t = nt;
         }
 
-        // Handle events
+        // Events :
         while (SDL_PollEvent(&events))
         {
             if (events.type == SDL_QUIT)
-                jeu.setQuit(true); // If the user clicks the close button
+                jeu.setQuit(true); 
             else if (events.type == SDL_KEYDOWN)
             {
                 switch (events.key.keysym.sym)
@@ -574,9 +600,9 @@ void SDLGame::sdlLoop()
                 case SDLK_x:
                     jeu.keyboardAction('x');
                     break;
-                case SDLK_RETURN: // Handle Enter key for dialogues
+                case SDLK_RETURN: 
                     if (jeu.getDialogue().getDialogueCount() > 0) {
-                        jeu.getDialogue().removeDialogue(0); // Remove the current dialogue
+                        jeu.getDialogue().removeDialogue(0); 
                     }
                     break;
                 case SDL_SCANCODE_ESCAPE:
@@ -588,13 +614,13 @@ void SDLGame::sdlLoop()
             }
         }
 
-        // Render the game
+        
         sdlDisplay();
 
-        // Swap buffers
+       
         SDL_RenderPresent(renderer);
 
-        // Add a delay to limit the update frequency
+        
         SDL_Delay(16); // ~60 FPS
     }
 }

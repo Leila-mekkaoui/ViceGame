@@ -7,12 +7,11 @@
 #include <cassert>
 
 
-// Static map data
 static char m_maps[11][20][31] = {};
 
-// Initialize map data from JSON
+// Initialisation de la map grace à Json
 static void initializeMaps() {
-    std::ifstream ifs("assets/maps.json"); // Updated to match the correct relative path
+    std::ifstream ifs("assets/maps.json"); // Verifie le chemin d'accès
     if (!ifs.is_open()) {
         std::cerr << "Erreur : Impossible d'ouvrir le fichier maps.json" << std::endl;
         std::exit(EXIT_FAILURE);
@@ -52,8 +51,6 @@ Map::Map() {
 Map::Map(int num) {
     identifiant = num;
 
-    // Initialize maps if not already done
-    static bool mapsInitialized = false;
     if (!mapsInitialized) {
         initializeMaps();
         mapsInitialized = true;
@@ -406,7 +403,7 @@ void Map::finalboss_traps(time_t start) {
     int time_mod = current_time % 3;
     if (time_mod == 0) {
         if (temp_final) {
-            for (int i = 0; i < 10; i++) {
+            for (int i = 0; i < 5; i++) {
                 int x;
                 int y;
                 do {
@@ -418,11 +415,11 @@ void Map::finalboss_traps(time_t start) {
             }
             temp_final = false;
         }
-        for (int i = 0; i < 10; i++) {
+        for (int i = 0; i < 5; i++) {
             setWarning(tab_traps_final[i][0], tab_traps_final[i][1]);
         }
     } else if (time_mod == 2) {
-        for (int i = 0; i < 10; i++) {
+        for (int i = 0; i < 5; i++) {
             setTrap(tab_traps_final[i][0], tab_traps_final[i][1]);
             temp_final = true;
         }
