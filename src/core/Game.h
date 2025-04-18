@@ -142,6 +142,8 @@ public:
      */
     void switchMap();  
 
+    void looseLife();
+
     /**
      * @brief Fonction pour accéder à une référence non modifié de la map active
      * @return Référence de Map
@@ -293,6 +295,8 @@ public:
      * @param mapIndex L'indice de la carte pour laquelle charger les dialogues
      */
     void loadDialoguesForMap(int mapIndex);
+
+    void gainlife();
 };
 
 inline const Player &Game::getConstPly() const {return ply;}

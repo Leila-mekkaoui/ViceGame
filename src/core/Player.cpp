@@ -72,6 +72,15 @@ void Player::setLives(int v) {
     lives = v;
 }
 
+void Player::increaseLife(){
+    if (lives < 3)
+    lives ++;
+}
+
+void Player::decreaseLife(){
+    lives --;
+}
+
 void Player::setIsDead(bool d) {
     isDead = d;
 }
