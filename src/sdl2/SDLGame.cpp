@@ -105,15 +105,15 @@ SDLGame::SDLGame() : jeu()
     im_panda.loadFromFile("panda.png", renderer);
 
 
-    // font = TTF_OpenFont("assets/DejaVuSansCondensed.ttf", 24); // Check in assets folder
-    // if (font == nullptr) {
-    //     font = TTF_OpenFont("DejaVuSansCondensed.ttf", 24); // Check in root folder
-    // }
-    // if (font == nullptr) {
-    //     cout << "Failed to load font! SDL_TTF Error: " << TTF_GetError() << endl;
-    //     SDL_Quit();
-    //     exit(1);
-    // }
+    font = TTF_OpenFont("assets/DejaVuSansCondensed.ttf", 24); // Check in assets folder
+    if (font == nullptr) {
+        font = TTF_OpenFont("DejaVuSansCondensed.ttf", 24); // Check in root folder
+    }
+    if (font == nullptr) {
+        cout << "Failed to load font! SDL_TTF Error: " << TTF_GetError() << endl;
+        SDL_Quit();
+        exit(1);
+    }
 
     // // SONS
     // if (withSound)
