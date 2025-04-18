@@ -1,14 +1,11 @@
 #include "Map.h"
 #include <fstream>
 #include <iostream>
-#include <ctime>
+#include <cstring>
 #include <cstdlib>
 #include <ctime>
 #include <cassert>
-#include "../../assets/external/rapidjson/document.h" // Include RapidJSON
-#include "../../assets/external/rapidjson/istreamwrapper.h" // For parsing JSON files
-using namespace std;
-using namespace rapidjson;
+
 
 static char m_maps[11][20][31] = {};
 
@@ -45,48 +42,43 @@ static void initializeMaps() {
 }
 
 Map::Map() {
-    m_map.resize(m_dimx); //définit les dimensions du tableau de veccteurs
+    m_map.resize(m_dimx); // définit les dimensions du tableau de vecteurs
     for (int i = 0; i < m_dimx; ++i) {
         m_map[i].resize(m_dimy);
     }
 }
 
-// void Map::resetTraps() {
-//     // Réinitialiser les pièges de cette map
-//     // Par exemple, on pourrait supprimer tous les pièges, les remettre dans leur état de départ, etc.
-//     traps.clear();  // Exemple : vider les pièges
-//     // Ajouter ici la logique de réinitialisation spécifique aux pièges
-// }
-
-
 Map::Map(int num) {
-
     identifiant = num;
 
-    m_map.resize(m_dimx); //définit les dimensions du tableau de veccteurs
+    if (!mapsInitialized) {
+        initializeMaps();
+        mapsInitialized = true;
+    }
+
+    m_map.resize(m_dimx); // définit les dimensions du tableau de vecteurs
     for (int i = 0; i < m_dimx; ++i) {
         m_map[i].resize(m_dimy);
     }
 
-    const char (*selected_map)[31] = m_maps[num - 1]; // crée un tableau de caractères selon la map selectionnée
- 
+    const char (*selected_map)[31] = m_maps[num - 1]; // crée un tableau de caractères selon la map sélectionnée
+
     for (int x = 0; x < m_dimx; ++x)
-        for (int y = 0; y < m_dimy; ++y)
-        {
-            switch (selected_map[y][x]) // remplit le tableau de vecteurs en fonction du caractere 
+        for (int y = 0; y < m_dimy; ++y) {
+            switch (selected_map[y][x]) // remplit le tableau de vecteurs en fonction du caractère
             {
                 case '#': m_map[x][y] = WALL; break;
                 case '.': m_map[x][y] = DOT; break;
                 case ' ': m_map[x][y] = SPACE; break;
                 case '|': m_map[x][y] = DOOR; break;
-                case '!':m_map[x][y] = WARNING; break;
-                case 'X':m_map[x][y] = TRAP; break;
+                case '!': m_map[x][y] = WARNING; break;
+                case 'X': m_map[x][y] = TRAP; break;
                 case 'o': m_map[x][y] = OBJET; break;
                 case 'V': m_map[x][y] = VILLAGER; break;
             }
         }
-    
 }
+
 
 
 // void Map::reset(int num) { 

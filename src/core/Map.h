@@ -5,6 +5,10 @@
 #include <string>
 #include <cassert>
 #include <ctime>
+#include "../../assets/external/rapidjson/document.h"
+#include "../../assets/external/rapidjson/istreamwrapper.h"
+using namespace std;
+
 
 
 using namespace std;
