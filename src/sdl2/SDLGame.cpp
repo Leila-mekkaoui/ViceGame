@@ -17,9 +17,16 @@ float temps()
     return float(SDL_GetTicks()) / CLOCKS_PER_SEC; // conversion des ms en secondes en divisant par 1000
 }
 
+// taille des sprites en fonction de la fenêtre
+int calculateSpriteSize(int windowWidth, int windowHeight, int mapWidth, int mapHeight) {
+    int spriteSizeX = windowWidth / mapWidth;
+    int spriteSizeY = windowHeight / mapHeight;
+    return min(spriteSizeX, spriteSizeY);
+}
+
 // ============= CLASS SDLJEU =============== //
 
-// Ajoutez un vecteur pour stocker les sprites des objets
+// stocke les sprites des objets
 std::vector<SDLSprite> im_objets;
 
 SDLGame::SDLGame() : jeu()
@@ -47,15 +54,6 @@ SDLGame::SDLGame() : jeu()
         exit(1);
     }
 
-    // if (Mix_OpenAudio(44100, MIX_DEFAULT_FORMAT, 2, 2048) < 0)
-    // {
-    //     cout << "SDL_mixer could not initialize! SDL_mixer Error: " << Mix_GetError() << endl;
-    //     cout << "No sound !!!" << endl;
-    //     // SDL_Quit();exit(1);
-    //     withSound = false;
-    // }
-    // else
-    //     withSound = true;
 
     int dimx, dimy;
     dimx = jeu.getActive().getDimX();
@@ -106,16 +104,16 @@ SDLGame::SDLGame() : jeu()
 
     im_panda.loadFromFile("panda.png", renderer);
 
-    // Initialize font with fallback paths
-    font = TTF_OpenFont("assets/DejaVuSansCondensed.ttf", 24); // Check in assets folder
-    if (font == nullptr) {
-        font = TTF_OpenFont("DejaVuSansCondensed.ttf", 24); // Check in root folder
-    }
-    if (font == nullptr) {
-        cout << "Failed to load font! SDL_TTF Error: " << TTF_GetError() << endl;
-        SDL_Quit();
-        exit(1);
-    }
+
+    // font = TTF_OpenFont("assets/DejaVuSansCondensed.ttf", 24); // Check in assets folder
+    // if (font == nullptr) {
+    //     font = TTF_OpenFont("DejaVuSansCondensed.ttf", 24); // Check in root folder
+    // }
+    // if (font == nullptr) {
+    //     cout << "Failed to load font! SDL_TTF Error: " << TTF_GetError() << endl;
+    //     SDL_Quit();
+    //     exit(1);
+    // }
 
     // // SONS
     // if (withSound)
@@ -189,65 +187,24 @@ void SDLGame::cleanSprites() {
 
 }
 
-
-
-// SDLGame::~SDLGame() {
-//     // Détruire les sprites en premier
-//     im_player.~SDLSprite();
-//     im_background.~SDLSprite();
-
-//     im_trap.~SDLSprite();
-//     im_warning.~SDLSprite();
-//     im_crane.~SDLSprite();
-//     im_door.~SDLSprite();
-//     im_miror.~SDLSprite();
-//     im_piece.~SDLSprite();
-//     im_vin.~SDLSprite();
-
-//     im_boss.~SDLSprite();
-
-//     im_knight.~SDLSprite();
-//     im_skeleton.~SDLSprite();
-//     im_monster.~SDLSprite();
-//     im_monsterFinal1.~SDLSprite();
-//     im_monsterFinal2.~SDLSprite();
-//     im_monsterFinal3.~SDLSprite();
-//     im_guideb.~SDLSprite();
-//     im_guidem.~SDLSprite();
-
-//     im_heartp.~SDLSprite();
-//     im_heartd.~SDLSprite();
-//     im_heartb.~SDLSprite();
-
-//     im_arbalet.~SDLSprite();
-//     im_arch.~SDLSprite();
-//     im_cavalier.~SDLSprite();
-//     im_farmer.~SDLSprite();
-
-//     im_panda.~SDLSprite();
-
-//     // Puis les autres ressources SDL
-//     if (font) {
-//         TTF_CloseFont(font);
-//         font = nullptr;
-//     }
-//     if (renderer) {
-//         SDL_DestroyRenderer(renderer);
-//         renderer = nullptr;
-//     }
-//     if (window) {
-//         SDL_DestroyWindow(window);
-//         window = nullptr;
-//     }
-
-//     TTF_Quit();
-//     IMG_Quit();
-//     SDL_Quit();
-// }
-
 void SDLGame::sdlDisplay()
 {
-    SDL_SetRenderDrawColor(renderer, 230, 240, 255, 255);
+    // fond selon la carte
+    int mapID = jeu.getActive().getIdentifiant();
+    switch (mapID) {
+        case 4:
+            SDL_SetRenderDrawColor(renderer, 135, 133, 121, 255); // musée
+            break;
+        case 7:
+            SDL_SetRenderDrawColor(renderer, 61, 37, 59, 255); // colère
+            break;
+        case 10:
+            SDL_SetRenderDrawColor(renderer, 29, 25, 27, 255); // mob final
+            break;
+        default:
+            SDL_SetRenderDrawColor(renderer, 114, 117, 27, 255); // herbe
+            break;
+    }
     SDL_RenderClear(renderer);
 
     const Map &map = jeu.getActive();
@@ -261,15 +218,26 @@ void SDLGame::sdlDisplay()
     const Mob &monsterFinal3 = jeu.getConstMonsterFinal3();
     const Mob &guide = jeu.getConstGuide();
 
-    int dimx = (map.getDimX()-1) * SPRITE_SIZE; //ici si on remet 31 dans map.h alors on doit faire -1
-    int dimy = map.getDimY() * SPRITE_SIZE;
+    // taille actuelle de la fenêtre
+    int windowWidth, windowHeight;
+    SDL_GetWindowSize(window, &windowWidth, &windowHeight);
 
-    // Afficher l'image de fond en arrière-plan
-    SDL_Rect rectBackground = { 0, 0, dimx, dimy };
+    // calculer la taille des sprites en fonction de la fenêtre
+    int currentSpriteSize = calculateSpriteSize(windowWidth, windowHeight, map.getDimX(), map.getDimY());
+
+    // dimensions de la carte
+    int dimx = (map.getDimX()-1) * currentSpriteSize;
+    int dimy = map.getDimY() * currentSpriteSize;
+
+    // centre la carte dans la fenêtre
+    int offsetX = (windowWidth - dimx) / 2;
+    int offsetY = (windowHeight - dimy) / 2;
+
+    // affiche l'image de fond en arrière-plan
+    SDL_Rect rectBackground = { offsetX, offsetY, dimx, dimy };
 
     string backgroundImagePathString;
 
-    int mapID = jeu.getActive().getIdentifiant();
     if (mapID == 7 && jeu.getBossDefeated()) {
         backgroundImagePathString = "map5_win.png";
     }
@@ -286,15 +254,15 @@ void SDLGame::sdlDisplay()
     for (int x = 0; x < map.getDimX(); ++x){
         for (int y = 0; y < map.getDimY(); ++y)
             if (map.getXY(x, y) == 'X')
-            im_trap.draw(renderer, x * SPRITE_SIZE, y * SPRITE_SIZE, SPRITE_SIZE, SPRITE_SIZE);
+            im_trap.draw(renderer, offsetX + x * currentSpriteSize, offsetY + y * currentSpriteSize, currentSpriteSize, currentSpriteSize);
             else if (map.getXY(x, y) == '!')
-            im_warning.draw(renderer, x * SPRITE_SIZE, y * SPRITE_SIZE, SPRITE_SIZE, SPRITE_SIZE);
+            im_warning.draw(renderer, offsetX + x * currentSpriteSize, offsetY + y * currentSpriteSize, currentSpriteSize, currentSpriteSize);
             else if (map.getXY(x, y) == 'S')
-            im_crane.draw(renderer, x * SPRITE_SIZE, y * SPRITE_SIZE, SPRITE_SIZE, SPRITE_SIZE);
+            im_crane.draw(renderer, offsetX + x * currentSpriteSize, offsetY + y * currentSpriteSize, currentSpriteSize, currentSpriteSize);
             else if (map.getXY(x, y) == '|')
-            im_door.draw(renderer, x * SPRITE_SIZE, y * SPRITE_SIZE, SPRITE_SIZE, SPRITE_SIZE);
+            im_door.draw(renderer, offsetX + x * currentSpriteSize, offsetY + y * currentSpriteSize, currentSpriteSize, currentSpriteSize);
             else if (map.getXY(x, y) == 'V' && jeu.getIndex() == 2)
-            im_panda.draw(renderer, x * SPRITE_SIZE, y * SPRITE_SIZE, SPRITE_SIZE, SPRITE_SIZE);
+            im_panda.draw(renderer, offsetX + x * currentSpriteSize, offsetY + y * currentSpriteSize, currentSpriteSize, currentSpriteSize);
             else if (map.getXY(x, y) == 'o') {
                 std::pair<int, int> position = {x, y};
             
@@ -308,13 +276,13 @@ void SDLGame::sdlDisplay()
             
                 switch (objectType) {
                     case 1:
-                        im_miror.draw(renderer, x * SPRITE_SIZE, y * SPRITE_SIZE, SPRITE_SIZE, SPRITE_SIZE);
+                        im_miror.draw(renderer, offsetX + x * currentSpriteSize, offsetY + y * currentSpriteSize, currentSpriteSize, currentSpriteSize);
                         break;
                     case 2:
-                        im_piece.draw(renderer, x * SPRITE_SIZE, y * SPRITE_SIZE, SPRITE_SIZE, SPRITE_SIZE);
+                        im_piece.draw(renderer, offsetX + x * currentSpriteSize, offsetY + y * currentSpriteSize, currentSpriteSize, currentSpriteSize);
                         break;
                     case 3:
-                        im_vin.draw(renderer, x * SPRITE_SIZE, y * SPRITE_SIZE, SPRITE_SIZE, SPRITE_SIZE);
+                        im_vin.draw(renderer, offsetX + x * currentSpriteSize, offsetY + y * currentSpriteSize, currentSpriteSize, currentSpriteSize);
                         break;
                 }
             
@@ -326,23 +294,23 @@ void SDLGame::sdlDisplay()
                 if (villagerTypes.find(position) == villagerTypes.end()) {
                     villagerTypes[position] = currentObjectType;
                     currentObjectType++;
-                    if (currentObjectType > 4) currentObjectType = 1; // Limitez à 2 types pour les villageois
+                    if (currentObjectType > 4) currentObjectType = 1; // limite à 4 draw différents
                 }
 
                 int villagerType = villagerTypes[position];
 
                 switch (villagerType) {
                     case 1:
-                        im_arbalet.draw(renderer, x * SPRITE_SIZE, y * SPRITE_SIZE, SPRITE_SIZE, SPRITE_SIZE);
+                        im_arbalet.draw(renderer, offsetX + x * currentSpriteSize, offsetY + y * currentSpriteSize, currentSpriteSize, currentSpriteSize);
                         break;
                     case 2:
-                        im_arch.draw(renderer, x * SPRITE_SIZE, y * SPRITE_SIZE, SPRITE_SIZE, SPRITE_SIZE);
+                        im_arch.draw(renderer, offsetX + x * currentSpriteSize, offsetY + y * currentSpriteSize, currentSpriteSize, currentSpriteSize);
                         break;
                     case 3:
-                        im_cavalier.draw(renderer, x * SPRITE_SIZE, y * SPRITE_SIZE, SPRITE_SIZE, SPRITE_SIZE);
+                        im_cavalier.draw(renderer, offsetX + x * currentSpriteSize, offsetY + y * currentSpriteSize, currentSpriteSize, currentSpriteSize);
                         break;
                     case 4:
-                        im_farmer.draw(renderer, x * SPRITE_SIZE, y * SPRITE_SIZE, SPRITE_SIZE, SPRITE_SIZE);
+                        im_farmer.draw(renderer, offsetX + x * currentSpriteSize, offsetY + y * currentSpriteSize, currentSpriteSize, currentSpriteSize);
                         break;
                 }
             }
@@ -351,7 +319,12 @@ void SDLGame::sdlDisplay()
         }
                 
 
-    SDL_Rect rectPlayer = { ply.getX() * SPRITE_SIZE, ply.getY() * SPRITE_SIZE, SPRITE_SIZE, SPRITE_SIZE };
+    SDL_Rect rectPlayer = { 
+        offsetX + ply.getX() * currentSpriteSize, 
+        offsetY + ply.getY() * currentSpriteSize, 
+        currentSpriteSize, 
+        currentSpriteSize 
+    };
     SDL_RenderCopy(renderer, im_player.getTexture(), nullptr, &rectPlayer);
 
     SDL_Rect positionTitre;
@@ -366,44 +339,43 @@ void SDLGame::sdlDisplay()
 
     // Afficher autant de coeurs que de vies
     
-    
     for (int i = 0; i < playerLives; ++i) {
-        int coreX = 10 + i * (SPRITE_SIZE + 10); // Position en haut à gauche
-        int coreY = 10; 
-        im_heartp.draw(renderer, coreX, coreY, SPRITE_SIZE, SPRITE_SIZE);
+        int coreX = offsetX + 10 + i * (currentSpriteSize + 10); // Position en haut à gauche
+        int coreY = offsetY + 10; 
+        im_heartp.draw(renderer, coreX, coreY, currentSpriteSize, currentSpriteSize);
     }
 
     // Afficher les coeurs perdus
     for (int i = playerLives; i < 3 /*jeu.getConstPly().getMaxVies()*/; ++i) {
-        int coreX = 10 + i * (SPRITE_SIZE + 10); // Position en haut à gauche
-        int coreY = 10; 
-        im_heartd.draw(renderer, coreX, coreY, SPRITE_SIZE, SPRITE_SIZE);
+        int coreX = offsetX + 10 + i * (currentSpriteSize + 10); // Position en haut à gauche
+        int coreY = offsetY + 10; 
+        im_heartd.draw(renderer, coreX, coreY, currentSpriteSize, currentSpriteSize);
     }
 
 
     // Render les mobs
     if (jeu.getIndex() == 4){
-        SDL_Rect rectknight = { knight.getX()* SPRITE_SIZE, knight.getY() * SPRITE_SIZE, SPRITE_SIZE, SPRITE_SIZE };
+        SDL_Rect rectknight = { offsetX + knight.getX() * currentSpriteSize, offsetY + knight.getY() * currentSpriteSize, currentSpriteSize, currentSpriteSize };
         SDL_RenderCopy(renderer, im_knight.getTexture(), nullptr, &rectknight);
 
-        SDL_Rect rectSkeleton = { skeleton.getX()* SPRITE_SIZE, skeleton.getY() * SPRITE_SIZE, SPRITE_SIZE, SPRITE_SIZE };
+        SDL_Rect rectSkeleton = { offsetX + skeleton.getX() * currentSpriteSize, offsetY + skeleton.getY() * currentSpriteSize, currentSpriteSize, currentSpriteSize };
         SDL_RenderCopy(renderer, im_skeleton.getTexture(), nullptr, &rectSkeleton);
 
-        SDL_Rect rectMonster = { monster.getX()* SPRITE_SIZE, monster.getY() * SPRITE_SIZE, SPRITE_SIZE, SPRITE_SIZE };
+        SDL_Rect rectMonster = { offsetX + monster.getX() * currentSpriteSize, offsetY + monster.getY() * currentSpriteSize, currentSpriteSize, currentSpriteSize };
         SDL_RenderCopy(renderer, im_monster.getTexture(), nullptr, &rectMonster);
     }
 
     if (jeu.getIndex() == 9){
-        SDL_Rect rectMonsterFinal1 = { monsterFinal1.getX()* SPRITE_SIZE, monsterFinal1.getY() * SPRITE_SIZE, SPRITE_SIZE, SPRITE_SIZE };
+        SDL_Rect rectMonsterFinal1 = { offsetX + monsterFinal1.getX() * currentSpriteSize, offsetY + monsterFinal1.getY() * currentSpriteSize, currentSpriteSize, currentSpriteSize };
         SDL_RenderCopy(renderer, im_monsterFinal1.getTexture(), nullptr, &rectMonsterFinal1);
 
         if (jeu.getFinalPhase()>1){
-            SDL_Rect rectMonsterFinal2 = { monsterFinal2.getX()* SPRITE_SIZE, monsterFinal2.getY() * SPRITE_SIZE, SPRITE_SIZE, SPRITE_SIZE };
+            SDL_Rect rectMonsterFinal2 = { offsetX + monsterFinal2.getX() * currentSpriteSize, offsetY + monsterFinal2.getY() * currentSpriteSize, currentSpriteSize, currentSpriteSize };
             SDL_RenderCopy(renderer, im_monsterFinal2.getTexture(), nullptr, &rectMonsterFinal2);
         }
 
         if (jeu.getFinalPhase()>2){
-            SDL_Rect rectMonsterFinal3 = { monsterFinal3.getX()* SPRITE_SIZE, monsterFinal3.getY() * SPRITE_SIZE, SPRITE_SIZE, SPRITE_SIZE };
+            SDL_Rect rectMonsterFinal3 = { offsetX + monsterFinal3.getX() * currentSpriteSize, offsetY + monsterFinal3.getY() * currentSpriteSize, currentSpriteSize, currentSpriteSize };
             SDL_RenderCopy(renderer, im_monsterFinal3.getTexture(), nullptr, &rectMonsterFinal3);
         }
     }
@@ -411,7 +383,12 @@ void SDLGame::sdlDisplay()
 
     // DIALOGUEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE
     if (jeu.getDialogue().getDialogueCount() > 0) {
-        SDL_Rect rectDialogue = {50, 500, 860, 100}; 
+        SDL_Rect rectDialogue = {
+            offsetX + 50, 
+            offsetY + dimy - 140, 
+            dimx - 100, 
+            100
+        };
         SDL_SetRenderDrawColor(renderer, 0, 0, 0, 255); 
         SDL_RenderFillRect(renderer, &rectDialogue);
 
@@ -434,7 +411,7 @@ void SDLGame::sdlDisplay()
             SDL_Surface *textSurface1 = TTF_RenderUTF8_Blended(font, line1.c_str(), textColor);
             if (textSurface1) {
                 SDL_Texture *textTexture1 = SDL_CreateTextureFromSurface(renderer, textSurface1);
-                SDL_Rect textRect1 = {60, 510, textSurface1->w, textSurface1->h};
+                SDL_Rect textRect1 = {60, offsetY + dimy - 130, textSurface1->w, textSurface1->h};
                 SDL_RenderCopy(renderer, textTexture1, nullptr, &textRect1);
 
                 SDL_FreeSurface(textSurface1);
@@ -447,7 +424,7 @@ void SDLGame::sdlDisplay()
                 SDL_Surface *textSurface2 = TTF_RenderUTF8_Blended(font, line2.c_str(), textColor);
                 if (textSurface2) {
                     SDL_Texture *textTexture2 = SDL_CreateTextureFromSurface(renderer, textSurface2);
-                    SDL_Rect textRect2 = {60, 540, textSurface2->w, textSurface2->h};
+                    SDL_Rect textRect2 = {60, offsetY + dimy - 100, textSurface2->w, textSurface2->h};
                     SDL_RenderCopy(renderer, textTexture2, nullptr, &textRect2);
 
                     SDL_FreeSurface(textSurface2);
@@ -463,7 +440,12 @@ void SDLGame::sdlDisplay()
     // FIN  DIALOGUEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE
 
 
-    SDL_Rect rectGuide = { guide.getX()* SPRITE_SIZE, guide.getY() * SPRITE_SIZE, SPRITE_SIZE, SPRITE_SIZE };
+    SDL_Rect rectGuide = { 
+        offsetX + guide.getX() * currentSpriteSize, 
+        offsetY + guide.getY() * currentSpriteSize, 
+        currentSpriteSize, 
+        currentSpriteSize 
+    };
 
     if (jeu.getIndex() < 8) {
         SDL_RenderCopy(renderer, im_guideb.getTexture(), nullptr, &rectGuide);
@@ -479,19 +461,14 @@ void SDLGame::sdlDisplay()
     int allCoreBoss = jeu.getConstBoss().getMaxLife();
     if (jeu.getIndex()==6){
         for (int i = 0; i < coreBoss; ++i) {
-            int coreX = 960 - (i + 1) * (SPRITE_SIZE + 10); // Position en haut à droite
-            int coreY = 10;
-            im_heartb.draw(renderer, coreX, coreY, SPRITE_SIZE, SPRITE_SIZE);
+            im_heartb.draw(renderer, 960 - (i + 1) * (currentSpriteSize + 10), 10, currentSpriteSize, currentSpriteSize);
         }
     }
     // Afficher les coeurs perdus du boss
     for (int i = coreBoss; i < allCoreBoss; ++i) {
-        int coreX = 960 - (i + 1) * (SPRITE_SIZE + 10); // Position en haut à droite
-        int coreY = 10; 
-        im_heartd.draw(renderer, coreX, coreY, SPRITE_SIZE, SPRITE_SIZE);
+        im_heartd.draw(renderer, 960 - (i + 1) * (currentSpriteSize + 10), 10, currentSpriteSize, currentSpriteSize);
     }
 
-    //im_heartb.draw(renderer, 25, 25, SPRITE_SIZE, SPRITE_SIZE);
 }
 
 void SDLGame::sdlMenu() 
@@ -501,9 +478,9 @@ void SDLGame::sdlMenu()
     SDL_Event events;
 
     SDLSprite im_menu;
-    SDLSprite im_tutorial; // Sprite pour le tutoriel
+    SDLSprite im_tutorial;
     im_menu.loadFromFile("menu.png", renderer);
-    im_tutorial.loadFromFile("tuto.png", renderer); // Charger l'image du tutoriel
+    im_tutorial.loadFromFile("tuto.png", renderer);
 
     while (inMenu)
     {
@@ -512,13 +489,13 @@ void SDLGame::sdlMenu()
 
         if (inTutorial)
         {
-            // Afficher l'image du tutoriel
+            // Afficher tutoriel
             SDL_Rect rectTutorial = {0, 0, 960, 640};
             SDL_RenderCopy(renderer, im_tutorial.getTexture(), nullptr, &rectTutorial);
         }
         else
         {
-            // Afficher le menu principal
+            // sinon le menu principal
             SDL_Rect rectMenu = {0, 0, 960, 640};
             SDL_RenderCopy(renderer, im_menu.getTexture(), nullptr, &rectMenu);
         }
@@ -536,7 +513,7 @@ void SDLGame::sdlMenu()
             {
                 if (events.key.keysym.sym == SDLK_RETURN)
                 {
-                    // Lancer le jeu depuis le menu principal ou le tutoriel
+                    // Lancer le jeu depuis le menu principal ou tutoriel
                     inMenu = false;
                 }
                 else if (events.key.keysym.sym == SDLK_t)
@@ -607,6 +584,14 @@ void SDLGame::sdlLoop()
                     break;
                 case SDL_SCANCODE_ESCAPE:
                     jeu.keyboardAction('x');
+                    break;
+                case SDLK_F11:
+                    // Bascule entre plein écran et fenêtré
+                    if (SDL_GetWindowFlags(window) & SDL_WINDOW_FULLSCREEN_DESKTOP) {
+                        SDL_SetWindowFullscreen(window, 0);
+                    } else {
+                        SDL_SetWindowFullscreen(window, SDL_WINDOW_FULLSCREEN_DESKTOP);
+                    }
                     break;
                 default:
                     break;
