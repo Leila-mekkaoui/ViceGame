@@ -259,7 +259,7 @@ void SDLGame::sdlDisplay()
     int offsetY = (windowHeight - renderH) / 2;
 
     // dimensions de la carte
-    int dimx = (map.getDimX()-1) * currentSpriteSize;
+    int dimx = map.getDimX() * currentSpriteSize;
     int dimy = map.getDimY() * currentSpriteSize;
 
     // affiche l'image de fond en arrière-plan
@@ -508,7 +508,7 @@ void SDLGame::sdlDisplay()
     int allCoreBoss = jeu.getConstBossColere().getMaxLife();
     if (jeu.getIndex()==6){
         for (int i = 0; i < coreBoss; ++i) {
-            im_heartb.draw(renderer, windowWidth - (i + 1) * (currentSpriteSize + 10) - 50, 35, currentSpriteSize, currentSpriteSize);
+            im_heartb.draw(renderer, windowWidth - (i + 1) * (currentSpriteSize + 10) - 50, 55, currentSpriteSize, currentSpriteSize);
         }
     }
     // Afficher les coeurs perdus du boss
