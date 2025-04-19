@@ -223,16 +223,29 @@ void SDLGame::sdlDisplay()
     int windowWidth, windowHeight;
     SDL_GetWindowSize(window, &windowWidth, &windowHeight);
 
-    // calculer la taille des sprites en fonction de la fenêtre
-    int currentSpriteSize = calculateSpriteSize(windowWidth, windowHeight, map.getDimX(), map.getDimY());
+    // Calcul du ratio d'aspect cible
+    float targetRatio = 960.0f/640.0f; // 1.5
+    float currentRatio = (float)windowWidth/windowHeight;
+
+    // Calcul de la taille des sprites en fonction du ratio
+    int currentSpriteSize;
+    if (currentRatio > targetRatio) {
+        // Trop large : caler sur la hauteur
+        currentSpriteSize = windowHeight / map.getDimY();
+    } else {
+        // Trop haut : caler sur la largeur
+        currentSpriteSize = windowWidth / map.getDimX();
+    }
+
+    // Ajuster les offsets pour centrer
+    int renderW = map.getDimX() * currentSpriteSize;
+    int renderH = map.getDimY() * currentSpriteSize;
+    int offsetX = (windowWidth - renderW) / 2;
+    int offsetY = (windowHeight - renderH) / 2;
 
     // dimensions de la carte
     int dimx = (map.getDimX()-1) * currentSpriteSize;
     int dimy = map.getDimY() * currentSpriteSize;
-
-    // centre la carte dans la fenêtre
-    int offsetX = (windowWidth - dimx) / 2;
-    int offsetY = (windowHeight - dimy) / 2;
 
     // affiche l'image de fond en arrière-plan
     SDL_Rect rectBackground = { offsetX, offsetY, dimx, dimy };
@@ -240,7 +253,7 @@ void SDLGame::sdlDisplay()
     string backgroundImagePathString;
 
     if (mapID == 7 && jeu.getBossDefeated()) {
-        backgroundImagePathString = "map5_win.png";
+        backgroundImagePathString = "map7_win.png";
     }
     else {
         backgroundImagePathString = "map" + to_string(mapID) + ".png";  
@@ -384,8 +397,9 @@ void SDLGame::sdlDisplay()
 
     // DIALOGUEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE
     if (jeu.getDialogue().getDialogueCount() > 0) {
+        // Calculer la position du dialogue en fonction de la taille de la fenêtre
         SDL_Rect rectDialogue = {
-            offsetX + 50, 
+            offsetX + (dimx - (dimx - 100)) / 2, 
             offsetY + dimy - 140, 
             dimx - 100, 
             100
@@ -397,10 +411,9 @@ void SDLGame::sdlDisplay()
 
         if (font) {
             SDL_Color textColor = {255, 255, 255};
-            size_t maxWidth = 75; // vous pouvez changer le nbr de mots max ici
+            size_t maxWidth = 75;
             std::string line1, line2;
 
-            // coupe le txt en fct du nbr de mots maximum
             size_t spacePos = dialogueText.find_last_of(' ', maxWidth);
             if (spacePos != std::string::npos && dialogueText.size() > maxWidth) {
                 line1 = dialogueText.substr(0, spacePos);
@@ -412,30 +425,34 @@ void SDLGame::sdlDisplay()
             SDL_Surface *textSurface1 = TTF_RenderUTF8_Blended(font, line1.c_str(), textColor);
             if (textSurface1) {
                 SDL_Texture *textTexture1 = SDL_CreateTextureFromSurface(renderer, textSurface1);
-                SDL_Rect textRect1 = {60, offsetY + dimy - 130, textSurface1->w, textSurface1->h};
+                SDL_Rect textRect1 = {
+                    offsetX + (dimx - textSurface1->w) / 2, 
+                    offsetY + dimy - 130, 
+                    textSurface1->w, 
+                    textSurface1->h
+                };
                 SDL_RenderCopy(renderer, textTexture1, nullptr, &textRect1);
 
                 SDL_FreeSurface(textSurface1);
                 SDL_DestroyTexture(textTexture1);
-            } else {
-                cerr << "Failed to render text surface! SDL_TTF Error: " << TTF_GetError() << endl;
             }
 
             if (!line2.empty()) {
                 SDL_Surface *textSurface2 = TTF_RenderUTF8_Blended(font, line2.c_str(), textColor);
                 if (textSurface2) {
                     SDL_Texture *textTexture2 = SDL_CreateTextureFromSurface(renderer, textSurface2);
-                    SDL_Rect textRect2 = {60, offsetY + dimy - 100, textSurface2->w, textSurface2->h};
+                    SDL_Rect textRect2 = {
+                        offsetX + (dimx - textSurface2->w) / 2, 
+                        offsetY + dimy - 100, 
+                        textSurface2->w, 
+                        textSurface2->h
+                    };
                     SDL_RenderCopy(renderer, textTexture2, nullptr, &textRect2);
 
                     SDL_FreeSurface(textSurface2);
                     SDL_DestroyTexture(textTexture2);
-                } else {
-                    cerr << "Failed to render text surface! SDL_TTF Error: " << TTF_GetError() << endl;
                 }
             }
-        } else {
-            cerr << "Font not initialized!" << endl;
         }
     }
     // FIN  DIALOGUEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE
@@ -488,16 +505,28 @@ void SDLGame::sdlMenu()
         SDL_SetRenderDrawColor(renderer, 0, 0, 0, 255);
         SDL_RenderClear(renderer);
 
+        // Obtenir la taille actuelle de la fenêtre
+        int windowWidth, windowHeight;
+        SDL_GetWindowSize(window, &windowWidth, &windowHeight);
+
         if (inTutorial)
         {
-            // Afficher tutoriel
-            SDL_Rect rectTutorial = {0, 0, 960, 640};
+            // Calculer la position pour centrer le tutoriel
+            int tutorialWidth = 960;
+            int tutorialHeight = 640;
+            int posX = (windowWidth - tutorialWidth) / 2;
+            int posY = (windowHeight - tutorialHeight) / 2;
+            SDL_Rect rectTutorial = {posX, posY, tutorialWidth, tutorialHeight};
             SDL_RenderCopy(renderer, im_tutorial.getTexture(), nullptr, &rectTutorial);
         }
         else
         {
-            // sinon le menu principal
-            SDL_Rect rectMenu = {0, 0, 960, 640};
+            // Calculer la position pour centrer le menu
+            int menuWidth = 960;
+            int menuHeight = 640;
+            int posX = (windowWidth - menuWidth) / 2;
+            int posY = (windowHeight - menuHeight) / 2;
+            SDL_Rect rectMenu = {posX, posY, menuWidth, menuHeight};
             SDL_RenderCopy(renderer, im_menu.getTexture(), nullptr, &rectMenu);
         }
 
@@ -593,6 +622,10 @@ void SDLGame::sdlLoop()
                     } else {
                         SDL_SetWindowFullscreen(window, SDL_WINDOW_FULLSCREEN_DESKTOP);
                     }
+                    // Afficher la taille de la fenêtre
+                    int w, h;
+                    SDL_GetWindowSize(window, &w, &h);
+                    cout << "Taille de la fenêtre : " << w << "x" << h << endl;
                     break;
                 default:
                     break;
