@@ -442,10 +442,7 @@ void Map::ClearBossNiveau3() {
         setDoor(29, 10);
 }
 
-<<<<<<< HEAD
 //---------------------NIVEAU FINAL -----------------------
-=======
->>>>>>> acd9b998edee916dee7d8b8046a39884a7bef140
 
 void Map::finalboss_traps(time_t start) {
     time_t current_time = time(NULL) - start;
@@ -475,14 +472,8 @@ void Map::finalboss_traps(time_t start) {
     }
 }
 
-<<<<<<< HEAD
 
 //---------------------TEST DE REGRESSION-----------------------
-
-void Map::testRegressionMap() {
-    std::cout << "---------- Début des tests de régression pour Map ----------" << std::endl;
-=======
->>>>>>> acd9b998edee916dee7d8b8046a39884a7bef140
 
 
 void Map::testRegressionMap() {

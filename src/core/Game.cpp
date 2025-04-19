@@ -230,14 +230,10 @@ bool Game::getGuideExit() const {
     return guideExit;
 }
 
-<<<<<<< HEAD
-//---------------------Labyrinthe-----------------------
-=======
 void Game::looseLife(){
     ply.decreaseLife();
 }
 
->>>>>>> acd9b998edee916dee7d8b8046a39884a7bef140
 
 void Game::Level2(time_t current_time, Map& map) {
     if (!mobPresent) {
