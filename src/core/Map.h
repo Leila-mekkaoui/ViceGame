@@ -33,7 +33,7 @@ private:
         TRAP = 'X',
         TP ='?',
         OBJET = 'o',
-        SKELET = 'S',
+        SKULL = 'S',
         VILLAGER = 'V',
     };
     int m_dimx = 31; //largeur de la carte
@@ -77,11 +77,11 @@ public:
     int tab_traps_final[5][2];
     bool temp_final = true;
     void ClearBossFinal();
-    bool skeletFinalAdded = false;
+    bool skullFinalAdded = false;
     void setTrapLvl3(time_t start);
     void ClearBossNiveau3();
 
-    void setSkeletFinalAdded(bool added);
+    void setSkullFinalAdded(bool added);
 
     
     /**
@@ -158,7 +158,7 @@ public:
     /**
      * @brief Vérifie si la position spécifiée est un dommage.
      */
-    bool isOnSkelet(const int x, const int y) const;
+    bool isOnSkull(const int x, const int y) const;
 
 
     /**
@@ -213,7 +213,7 @@ public:
     /**
      * @brief Place un dommage à la position spécifiée.
      */
-    void setSkelet(const int x, const int y);
+    void setSkull(const int x, const int y);
 
 
 

@@ -144,12 +144,12 @@ bool Map::isOnSpace(const int x, const int y) const{
     return m_map[x][y] == SPACE;
 }
 
-bool Map::isOnSkelet(const int x, const int y) const {
-    return m_map[x][y] == SKELET;
+bool Map::isOnSkull(const int x, const int y) const {
+    return m_map[x][y] == SKULL;
 }
 
-void Map::setSkelet(const int x, const int y) {
-    m_map[x][y] = SKELET;
+void Map::setSkull(const int x, const int y) {
+    m_map[x][y] = SKULL;
 }
 
 //definition des cases
@@ -398,28 +398,28 @@ void Map::setTrapLvl3(time_t start) {
     if (current_time % 5 == 0) { // toutes les 5 secondes
         // prends les coordonnée pr un squelette aléatoirement
         
-        int skelet_x = rand() % (m_dimx - 5) + 2;
-        int skelet_y = rand() % (m_dimy - 5) + 2;
+        int skull_x = rand() % (m_dimx - 5) + 2;
+        int skull_y = rand() % (m_dimy - 5) + 2;
 
         // pose le squelette dans la zone
         for (int dx = -1; dx <= 1; ++dx) { //on prends la zone adjacente au piege
             for (int dy = -1; dy <= 1; ++dy) { //ici aussi
                 if (dx == 0 && dy == 0) continue; // ms pas le centre
-                int trap_x = skelet_x + dx;
-                int trap_y = skelet_y + dy;
+                int trap_x = skull_x + dx;
+                int trap_y = skull_y + dy;
         
                 if (dx == 0 || dy == 0) setSpace(trap_x, trap_y); // empeche de box le squelette
                 else setTrap(trap_x, trap_y);
 
             }
         }
-        setSkelet(skelet_x, skelet_y);
+        setSkull(skull_x, skull_y);
     }
 
     if (current_time % 5 == 3) { // toutes les 5 secondes (débute à 3s)
         for (int x = 0; x < m_dimx; ++x) {
             for (int y = 0; y < m_dimy; ++y) {
-                if (isOnSkelet(x, y) || isOnTrap(x, y)) setSpace(x, y);
+                if (isOnSkull(x, y) || isOnTrap(x, y)) setSpace(x, y);
                 //clear le piege ensuite
             }
         }
@@ -427,7 +427,15 @@ void Map::setTrapLvl3(time_t start) {
 }
 
 
-void Map::ClearBossFinal() {}
+void Map::ClearBossFinal() {
+    for (int x = 1; x < m_dimx-2; ++x) {
+        for (int y = 1; y < getDimY() - 1; ++y) {
+            if (!isOnSpace(x, y)) {
+                setSpace(x, y);
+            }
+        }
+    }
+}
 
 
 
@@ -446,8 +454,8 @@ void Map::ClearBossNiveau3() {
 
 //---------------------NIVEAU FINAL -----------------------
 
-void Map::setSkeletFinalAdded(bool added) {
-    skeletFinalAdded = added;
+void Map::setSkullFinalAdded(bool added) {
+    skullFinalAdded = added;
 }
 
 
@@ -478,17 +486,17 @@ void Map::finalboss_traps(time_t start, int phase) {
             temp_final = true;
         }
     }
-    if (!skeletFinalAdded) {
+    if (!skullFinalAdded) {
         for (int i = 0; i<phase; i++) {
-            int skelet_x;
-            int skelet_y;
+            int skull_x;
+            int skull_y;
             do {
-                skelet_x = rand() % (m_dimx - 2) + 1;
-                skelet_y = rand() % (m_dimy - 2) + 1;
-            } while (skelet_x > 12 && skelet_y > 7 && skelet_x < 18 && skelet_y < 13);
-            setSkelet(skelet_x, skelet_y);
+                skull_x = rand() % (m_dimx - 2) + 1;
+                skull_y = rand() % (m_dimy - 2) + 1;
+            } while (skull_x > 12 && skull_y > 7 && skull_x < 18 && skull_y < 13);
+            setSkull(skull_x, skull_y);
         }
-        skeletFinalAdded = true;
+        skullFinalAdded = true;
     }
 }
 
@@ -541,8 +549,8 @@ void Map::testRegressionMap() {
     mapTest.setObjet(11, 11);
     assert(mapTest.isOnObjet(11, 11));
     
-    mapTest.setSkelet(12, 12);
-    assert(mapTest.isOnSkelet(12, 12));
+    mapTest.setSkull(12, 12);
+    assert(mapTest.isOnSkull(12, 12));
     cout << "Test 3 réussi" << endl;
     
     // 4. Test de validation des positions

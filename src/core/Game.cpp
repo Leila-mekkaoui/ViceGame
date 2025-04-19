@@ -92,8 +92,7 @@ void Game::automaticActions()
         guideVillage();
     }
     else if (mapIndex == 9) {
-        guideFinal();
-        final(start, current_time, map);
+        final(current_time, map);
         map.finalboss_traps(start, final_phase);
     }
 
@@ -144,21 +143,23 @@ void Game::playerLifeManagement() {
 }
 
 //---------------------Niveau Final-----------------------
-void Game::final(time_t start, time_t current_time, Map& map){
-    
+void Game::final(time_t current_time, Map& map){
     if (!mobPresent) {
+        guideExit = false;
         monsterFinal1 = Mob(20, 5);
         monsterFinal2 = Mob(10, 5);
         monsterFinal3 = Mob(15, 15);
         setLifeBoss(boss_final, 3);
-        nb_skelet_final = final_phase;
+        nb_skull_final = final_phase;
+        guide.setX(15);
+        guide.setY(10);
         mobPresent = true;
     }
 
 
     if (final_phase_added == true){
         final_phase_added = false;
-        map.setSkeletFinalAdded(false);
+        map.setSkullFinalAdded(false);
         monsterFinal1.setX(20);
         monsterFinal1.setY(5);
         monsterFinal2.setX(10);
@@ -166,11 +167,6 @@ void Game::final(time_t start, time_t current_time, Map& map){
         monsterFinal3.setX(15);
         monsterFinal3.setY(15);
     }
-    
-    else if ((current_time-start)%10 == 2) {
-        final_phase_added = false;
-    }
-
 
     
     monsterFinal1.moveToPlayer(map, ply, monsterFinal2, monsterFinal3);
@@ -192,14 +188,14 @@ void Game::final(time_t start, time_t current_time, Map& map){
         time_between_life_lose = current_time;
     }
 
-    if (map.isOnSkelet(ply.getX(), ply.getY())) {
+    if (map.isOnSkull(ply.getX(), ply.getY())) {
         map.setSpace(ply.getX(), ply.getY());
-        nb_skelet_final--;
-        if (nb_skelet_final == 0) {
+        nb_skull_final--;
+        if (nb_skull_final == 0) {
             setLifeBoss(boss_final, getLifeBoss(boss_final) - 1);
             cout << "Dégat restant : " << getLifeBoss(boss_final) << endl;
             final_phase++;
-            nb_skelet_final = final_phase;
+            nb_skull_final = final_phase;
             final_phase_added = true;
         }
         if (getLifeBoss(boss_final) <= 0) {
@@ -211,7 +207,6 @@ void Game::final(time_t start, time_t current_time, Map& map){
         cerr << "Nettoyage du boss niveau 3" << endl;
         map.ClearBossFinal();
         bossFinalCleared = true;
-        mobPresent = false;
     }
 }
 
@@ -242,14 +237,7 @@ void Game::guideVillage(){
     }
 }
 
-void Game::guideFinal(){
-    guideExit = false;
-    if(!mobPresent){
-        guide.setX(15);
-        guide.setY(10);
-        mobPresent = true;
-    }
-}
+
 
 bool Game::getGuideExit() const {
     return guideExit;
@@ -292,7 +280,7 @@ void Game::Level2(time_t current_time, Map& map) {
 void Game::Level3(time_t start) {
 
     if (!mobPresent) {
-        setLifeBoss(boss_colere, 1); // init la vie du boss une seule fois
+        setLifeBoss(boss_colere, 3); // init la vie du boss une seule fois
         mobPresent = true;
     }
 
@@ -302,7 +290,7 @@ void Game::Level3(time_t start) {
         activeMap.setTrapLvl3(start);
     }
 
-    if (activeMap.isOnSkelet(ply.getX(), ply.getY())) {
+    if (activeMap.isOnSkull(ply.getX(), ply.getY())) {
         cout << "dégats mis" << endl;
         activeMap.setSpace(ply.getX(), ply.getY());
 
@@ -319,7 +307,6 @@ void Game::Level3(time_t start) {
         cerr << "Nettoyage du boss niveau 3" << endl;
         activeMap.ClearBossNiveau3();
         bossColereCleared = true;
-        mobPresent = false;
     }
 }
 

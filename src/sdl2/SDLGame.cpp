@@ -270,9 +270,14 @@ void SDLGame::sdlDisplay()
     if (mapID == 7 && jeu.getBossDefeated(jeu.getConstBossColere())) {
         backgroundImagePathString = "map7_win.png";
     }
+    else if (mapID == 9 && jeu.getBossDefeated(jeu.getConstBossFinal())){
+        backgroundImagePathString = "map9_win.png";
+    }
     else {
         backgroundImagePathString = "map" + to_string(mapID) + ".png";  
     }
+
+
     const char* backgroundImagePath = backgroundImagePathString.c_str();
     im_background.loadFromFile(backgroundImagePath, renderer);
         

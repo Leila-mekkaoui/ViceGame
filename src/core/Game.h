@@ -42,7 +42,7 @@ private:
     
     Boss boss_colere;
     Boss boss_final;
-    int nb_skelet_final = 1;
+    int nb_skull_final = 1;
     bool bossColereCleared = false; //peut etre pas utile de carrément le mettre ds le h
     bool bossFinalCleared = false;
     int last_x_ply = 1;
@@ -99,10 +99,6 @@ public:
      */
     void guideVillage();
 
-    /**
-     * @brief Guide le joueur pour l'étape finale
-     */
-    void guideFinal();
 
     /**
      * @brief Vérifie si le guide a quitté
@@ -291,7 +287,7 @@ public:
      * @brief Suit le niveau final avec le Boss
      * @param start Temps de début du niveau
      */
-    void final(time_t start, time_t current_time, Map& map);
+    void final(time_t current_time, Map& map);
 
     /**
      * @brief Fonction pour accéder à l'objet Dialogue
