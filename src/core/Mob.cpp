@@ -36,7 +36,7 @@ void Mob::moveToPlayer(const Map &map, const Player &player, const Mob &m1, cons
         m_moveCounter++;
         return; 
     }
-    m_moveCounter = -6;
+    m_moveCounter = -10;
 
     int dx = player.getX() - m_x;
     int dy = player.getY() - m_y;
@@ -150,6 +150,8 @@ bool Mob::getIsThere() const
 {
     return isThere;
 }
+
+//---------------------TEST DE REGRESSION-----------------------
 
 void Mob::testRegressionMob() {
     cout << "=== Début des tests de régression de Mob ===" << endl;

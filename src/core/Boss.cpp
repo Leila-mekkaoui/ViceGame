@@ -34,6 +34,8 @@ void Boss::setDefeated(bool d)
     defeated = d;
 }
 
+//---------------------TEST DE REGRESSION-----------------------
+
 void Boss::testRegressionBoss() {
     cout << "=== Début des tests de régression du Boss ===" << endl;
 

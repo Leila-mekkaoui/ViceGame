@@ -76,6 +76,8 @@ void Player::setIsDead(bool d) {
     isDead = d;
 }
 
+//---------------------TEST DE REGRESSION-----------------------
+
 void Player::testRegressionPlayer() {
     cout <<"--------Début des tests de régression pour Player...----------" << endl;
 

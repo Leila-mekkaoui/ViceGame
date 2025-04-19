@@ -73,6 +73,8 @@ bool Dialogue::loadFromJson(const string &filename, int mapIndex) {
     }
 }
 
+//---------------------TEST DE REGRESSION-----------------------
+
 void Dialogue::testRegressionDialogue() {
     cout << "=== Début des tests de régression de Dialogue ===" << endl;
 

@@ -99,6 +99,7 @@ void Game::automaticActions()
 
 }
 
+//---------------------RESET DU JEU-----------------------
 
 void Game::reset() {
     ply.reset();
@@ -141,7 +142,7 @@ void Game::playerLifeManagement() {
     }
 }
 
-
+//---------------------Niveau Final-----------------------
 void Game::final(time_t start, time_t current_time, Map& map){
     
     if (!mobPresent) {
@@ -189,6 +190,7 @@ void Game::final(time_t start, time_t current_time, Map& map){
     }
 }
 
+//---------------------MOUVEMENT DU GUIDE EN FCT DE LA SITUATION-----------------------
 void Game::guideToPlayer(){
     if (last_x_ply!=ply.getX() || last_y_ply!=ply.getY()){
         guide.setX(last_x_ply);
@@ -226,6 +228,7 @@ bool Game::getGuideExit() const {
     return guideExit;
 }
 
+//---------------------Labyrinthe-----------------------
 
 void Game::Level2(time_t current_time, Map& map) {
     if (!mobPresent) {
@@ -255,6 +258,7 @@ void Game::Level2(time_t current_time, Map& map) {
     }
 }
 
+//---------------------Boss Colere-----------------------
 void Game::Level3(time_t start) {
 
     if (!mobPresent) {
@@ -276,7 +280,7 @@ void Game::Level3(time_t start) {
         cout << "Dégat restant : " << getLifeBoss() << endl;
 
         if (getLifeBoss() <= 0) {
-            cout << "nah, i'd win" << endl;
+            cout << "YOU WIN" << endl;
             setBossDefeated();
         }
     }
@@ -288,12 +292,15 @@ void Game::Level3(time_t start) {
     }
 }
 
+//---------------------Pour charger les dialogues-----------------------
 
 void Game::loadDialoguesForMap(int mapIndex) {
     if (!dialogue.loadFromJson("assets/dialogues/dialogues.json", mapIndex)) { // Chemin corrigé
         std::cerr << "Erreur lors du chargement des dialogues pour la map " << mapIndex << std::endl;
     }
 }
+
+//---------------------Switch Map-----------------------
 
 void Game::switchMap() {
     if (mapIndex < static_cast<int>(maps.size()) - 1) {
@@ -328,6 +335,7 @@ Map Game::getActive() const
 }
 
 
+//---------------------TEST DE REGRESSION-----------------------
 
 void Game::testRegressionJeu() {
     cout << "=== Début des tests de régression du jeu ===" << endl;
