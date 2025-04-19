@@ -13,11 +13,15 @@ void txtDisplay(WinTXT &window, const Game &game, const Map &map)
     const Player &player = game.getConstPly();
     const Mob &knight = game.getConstKnight();
     const Mob &skeleton = game.getConstSkeleton();
+    const Mob &monster = game.getConstMonster();
     const Mob &guide = game.getConstGuide();
+    const Mob &monsterFinal1 = game.getConstMonsterFinal1();
+    const Mob &monsterFinal2 = game.getConstMonsterFinal2();
+    const Mob &monsterFinal3 = game.getConstMonsterFinal3();
 
     window.clear();
     //Display la vie
-    window.print(0, 0, (char*)"Vie : "); // Ajout d'un cast explicite pour corriger l'avertissement
+    window.print(0, 0, (char*)"Vie : ");
     for (int i = 0; i < player.getLives(); ++i)
     {
         window.print(6 + i, 0, 'c');
@@ -25,15 +29,28 @@ void txtDisplay(WinTXT &window, const Game &game, const Map &map)
 
     for (int x = 0; x < map.getDimX(); ++x)
         for (int y = 0; y < map.getDimY(); ++y)
-            window.print(x, y+1, map.getXYasChar(x, y));
+            window.print(x, y+1, map.getXYasChar(x, y)); //affiche la map
 
-    window.print(player.getX(), player.getY()+1, 'P'); 
+    window.print(player.getX(), player.getY()+1, 'P'); //player
 
-    window.print(guide.getX(), guide.getY()+1, 'G');
-    if (game.getIndex() == 3){
+    window.print(guide.getX(), guide.getY()+1, 'G'); //guide
+    if (game.getIndex() == 4){
         window.print(knight.getX(), knight.getY() + 1, 'B');
         window.print(skeleton.getX(), skeleton.getY() + 1, 'B');
+        window.print(monster.getX(), monster.getY() + 1, 'B');
     }
+
+    if (game.getIndex() == 9){
+        window.print(monsterFinal1.getX(), monsterFinal1.getY() + 1, 'B');
+        if (game.getFinalPhase() > 1){
+            window.print(monsterFinal2.getX(), monsterFinal2.getY() + 1, 'B');
+        }
+        if (game.getFinalPhase() > 2){
+            window.print(monsterFinal3.getX(), monsterFinal3.getY() + 1, 'B');
+        }
+    }
+
+    
 
     window.draw();
 }

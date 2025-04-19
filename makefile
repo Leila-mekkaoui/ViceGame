@@ -58,6 +58,10 @@ clean:
 	rm -rf doc/html/
 	rm -f obj/*.o
 
+clean-win:
+	del /Q obj\*.o
+	del /Q bin\*.exe
+
 # exécution
 run-txt: $(BINtxt)
 	./$(BINtxt)
