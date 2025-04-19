@@ -196,6 +196,7 @@ void SDLGame::sdlDisplay()
             SDL_SetRenderDrawColor(renderer, 135, 133, 121, 255); // musée
             break;
         case 7:
+        case 11:
             SDL_SetRenderDrawColor(renderer, 61, 37, 59, 255); // colère
             break;
         case 10:
