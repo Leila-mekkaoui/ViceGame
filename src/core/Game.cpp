@@ -102,7 +102,7 @@ void Game::automaticActions()
 void Game::reset() {
     ply.reset();
     srand(time(NULL));
-    mapIndex = 6;
+    mapIndex = 4;
     itemsCollected = 0;
     final_phase = 1;
     temp = false;

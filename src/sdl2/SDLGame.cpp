@@ -19,22 +19,9 @@ float temps()
 
 // taille des sprites en fonction de la fenêtre
 int calculateSpriteSize(int windowWidth, int windowHeight, int mapWidth, int mapHeight) {
-    // Calculer les ratios d'aspect
-    float windowRatio = (float)windowWidth / windowHeight;
-    float mapRatio = (float)mapWidth / mapHeight;
-    
-    // Calculer la taille des sprites en fonction du ratio le plus contraignant
     int spriteSizeX = windowWidth / mapWidth;
     int spriteSizeY = windowHeight / mapHeight;
-    
-    // Si la fenêtre est plus large que la carte, on se base sur la hauteur
-    if (windowRatio > mapRatio) {
-        return spriteSizeY;
-    }
-    // Sinon, on se base sur la largeur
-    else {
-        return spriteSizeX;
-    }
+    return min(spriteSizeX, spriteSizeY);
 }
 
 // ============= CLASS SDLJEU =============== //
@@ -238,29 +225,16 @@ void SDLGame::sdlDisplay()
     int windowWidth, windowHeight;
     SDL_GetWindowSize(window, &windowWidth, &windowHeight);
 
-    // Calcul du ratio d'aspect cible
-    float targetRatio = 960.0f/640.0f; // 1.5
-    float currentRatio = (float)windowWidth/windowHeight;
-
-    // Calcul de la taille des sprites en fonction du ratio
-    int currentSpriteSize;
-    if (currentRatio > targetRatio) {
-        // Trop large : caler sur la hauteur
-        currentSpriteSize = windowHeight / map.getDimY();
-    } else {
-        // Trop haut : caler sur la largeur
-        currentSpriteSize = windowWidth / map.getDimX();
-    }
-
-    // Ajuster les offsets pour centrer
-    int renderW = map.getDimX() * currentSpriteSize;
-    int renderH = map.getDimY() * currentSpriteSize;
-    int offsetX = (windowWidth - renderW) / 2;
-    int offsetY = (windowHeight - renderH) / 2;
+    // calculer la taille des sprites en fonction de la fenêtre
+    int currentSpriteSize = calculateSpriteSize(windowWidth, windowHeight, map.getDimX(), map.getDimY());
 
     // dimensions de la carte
-    int dimx = map.getDimX() * currentSpriteSize;
+    int dimx = (map.getDimX()-1) * currentSpriteSize;
     int dimy = map.getDimY() * currentSpriteSize;
+
+    // centre la carte dans la fenêtre
+    int offsetX = (windowWidth - dimx) / 2;
+    int offsetY = (windowHeight - dimy) / 2;
 
     // affiche l'image de fond en arrière-plan
     SDL_Rect rectBackground = { offsetX, offsetY, dimx, dimy };
