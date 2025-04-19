@@ -8,6 +8,10 @@
 #include "../../assets/external/rapidjson/document.h"
 #include "../../assets/external/rapidjson/istreamwrapper.h"
 using namespace std;
+
+
+
+using namespace std;
 /**
  * @class Map
  * @brief classe qui gère chaque carte.
@@ -39,9 +43,8 @@ private:
      * @brief Stockage interne de la carte sous forme de grille
      */
     std::vector<std::vector<TypeCase>> m_map;
-
     bool mapsInitialized = false;
-
+    
 public:
 
     /**
@@ -222,6 +225,13 @@ public:
      */
     void static testRegressionMap();
 
+    /**
+     * @brief Charge une carte à partir d'un fichier JSON.
+     * @param filename Le nom du fichier JSON.
+     * @param mapIndex L'index de la carte à charger.
+     * @return true si la carte est chargée avec succès, false sinon.
+     */
+    bool loadMapFromJson(const std::string &filename, int mapIndex);
 };
 
 inline int Map::getDimX() const {return m_dimx;}
@@ -241,7 +251,9 @@ inline unsigned char Map::getXYasChar(const int x, const int y) const
     return static_cast<unsigned char>(getXY(x, y));
 }
 
-#endif
+#endif 
+
+
 
 
 

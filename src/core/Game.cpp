@@ -68,7 +68,7 @@ void Game::automaticActions()
     }
 
     else if (map.isOnTrap(ply.getX(), ply.getY()) && (current_time - time_between_life_lose) > 1) {
-        ply.setLives(ply.getLives() - 1);
+        looseLife();
         time_between_life_lose = current_time;
     }
     else if (map.isOnObjet(ply.getX(), ply.getY())) {
@@ -104,7 +104,7 @@ void Game::automaticActions()
 void Game::reset() {
     ply.reset();
     srand(time(NULL));
-    mapIndex = 8;
+    mapIndex = 9;
     itemsCollected = 0;
     final_phase = 0;
     temp = false;
@@ -185,6 +185,8 @@ void Game::final(time_t start, time_t current_time, Map& map){
     }
 
     if (estTouche && (current_time - time_between_life_lose) > 1) {
+        cout << "Vous avez été touché par le boss !" << endl;
+        looseLife();
         ply.setLives(ply.getLives() - 1);
         time_between_life_lose = current_time;
     }
@@ -228,7 +230,14 @@ bool Game::getGuideExit() const {
     return guideExit;
 }
 
+<<<<<<< HEAD
 //---------------------Labyrinthe-----------------------
+=======
+void Game::looseLife(){
+    ply.decreaseLife();
+}
+
+>>>>>>> acd9b998edee916dee7d8b8046a39884a7bef140
 
 void Game::Level2(time_t current_time, Map& map) {
     if (!mobPresent) {
@@ -249,7 +258,7 @@ void Game::Level2(time_t current_time, Map& map) {
     estTouche = estTouche || (monster.getX() == ply.getX() && monster.getY() == ply.getY());
     if (estTouche && (current_time - time_between_life_lose) > 1) {
         cout << "Vous avez été touché par le boss !" << endl;
-        ply.setLives(ply.getLives() - 1);
+        looseLife();
         time_between_life_lose = current_time;
     }
 
@@ -305,11 +314,17 @@ void Game::loadDialoguesForMap(int mapIndex) {
 void Game::switchMap() {
     if (mapIndex < static_cast<int>(maps.size()) - 1) {
         mapIndex++;
-        loadDialoguesForMap(mapIndex); // Charge les dialogues pour la nouvelle carte
+        loadDialoguesForMap(mapIndex);
+        gainlife();
         mobPresent = false;
     }
 }
 
+void Game::gainlife(){
+    if (mapIndex==3 || mapIndex==5 || mapIndex==8){
+        ply.increaseLife();
+    }
+}
 
 void Game::setLifeBoss(int L) {
     boss.setLife(L);
@@ -383,7 +398,7 @@ void Game::testRegressionJeu() {
     // Test perte de vie et mort
     cout << "Test perte de vie et mort : ";
     jeu.ply.setLives(1);
-    jeu.ply.setLives(jeu.ply.getLives() - 1);
+    jeu.looseLife();
     int vieply = jeu.ply.getLives();
     cout << "Vie du joueur : " << vieply << endl;
     jeu.playerLifeManagement();

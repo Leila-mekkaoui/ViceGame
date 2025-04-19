@@ -79,6 +79,15 @@ class Player {
      */
     void setLives(int v);
 
+    /**
+     * @brief Incrémente les vies de un
+     */
+    void increaseLife();
+
+    /**
+     * @brief Décremente la vie de 1
+     */
+    void decreaseLife();
 
     /**
      * @brief Définit l'état de mort du joueur.
