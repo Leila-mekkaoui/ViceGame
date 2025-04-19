@@ -223,25 +223,16 @@ void SDLGame::sdlDisplay()
     int windowWidth, windowHeight;
     SDL_GetWindowSize(window, &windowWidth, &windowHeight);
 
-    // Calcul du ratio d'aspect cible
-    float targetRatio = 960.0f/640.0f; // 1.5
-    float currentRatio = (float)windowWidth/windowHeight;
-
-    // Calcul de la taille des sprites en fonction du ratio
-    int currentSpriteSize;
-    if (currentRatio > targetRatio) {
-        // Trop large : caler sur la hauteur
-        currentSpriteSize = windowHeight / map.getDimY();
-    } else {
-        // Trop haut : caler sur la largeur
-        currentSpriteSize = windowWidth / map.getDimX();
-    }
+    // Calcul de la taille des sprites pour remplir au moins un côté
+    int spriteSizeX = windowWidth / map.getDimX();
+    int spriteSizeY = windowHeight / map.getDimY();
+    int currentSpriteSize = max(spriteSizeX, spriteSizeY);
 
     // Ajuster les offsets pour centrer
     int renderW = map.getDimX() * currentSpriteSize;
     int renderH = map.getDimY() * currentSpriteSize;
-    int offsetX = (windowWidth - renderW) / 2;
-    int offsetY = (windowHeight - renderH) / 2;
+    int offsetX = 0;  // Commencer à gauche
+    int offsetY = (windowHeight - renderH) / 2;  // Centrer verticalement
 
     // dimensions de la carte
     int dimx = (map.getDimX()-1) * currentSpriteSize;
