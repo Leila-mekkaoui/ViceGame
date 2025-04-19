@@ -37,11 +37,14 @@ private:
     bool mobPresent = false;
     bool guideExit = false;
 
-    int final_phase = 0;
-    bool final_phase_added = false;
+    int final_phase = 1;
+    bool final_phase_added = true;
     
-    Boss boss;
-    bool bossCleared = false; //peut etre pas utile de carrément le mettre ds le h
+    Boss boss_colere;
+    Boss boss_final;
+    int nb_skull_final = 1;
+    bool bossColereCleared = false; //peut etre pas utile de carrément le mettre ds le h
+    bool bossFinalCleared = false;
     int last_x_ply = 1;
     int last_y_ply = 1;
     Dialogue dialogue; // Add a Dialogue object to manage dialogues
@@ -56,24 +59,24 @@ public:
      * @brief Définit la vie du Boss
      * @param L Nouvelle valeur de la vie du Boss
      */
-    void setLifeBoss(int L);
+    void setLifeBoss(Boss& boss, int L);
 
     /**
      * @brief Récupère la vie actuelle du Boss
      * @return La vie actuelle du Boss
      */
-    int getLifeBoss() const;
+    int getLifeBoss(Boss& boss) const;
 
     /**
      * @brief Définit le statut du Boss comme vaincu
      */
-    void setBossDefeated();
+    void setBossDefeated(Boss& boss);
 
     /**
      * @brief Vérifie si le Boss est vaincu
      * @return true si le Boss est vaincu, false sinon
      */
-    bool getBossDefeated() const;
+    bool getBossDefeated(const Boss& boss) const;
 
     /**
      * @brief Récupère l'indice de la carte active
@@ -96,10 +99,6 @@ public:
      */
     void guideVillage();
 
-    /**
-     * @brief Guide le joueur pour l'étape finale
-     */
-    void guideFinal();
 
     /**
      * @brief Vérifie si le guide a quitté
@@ -207,10 +206,16 @@ public:
     Mob &getGuide();
 
     /**
-     * @brief Fonction pour accéder à une référence constante de Boss
+     * @brief Fonction pour accéder à une référence constante de Boss Colere
      * @return Référence constante de Boss
      */
-    const Boss &getConstBoss() const;
+    const Boss &getConstBossColere() const;
+
+    /**
+     * @brief Fonction pour accéder à une référence constante de Boss Final
+     * @return Référence constante de Boss Final
+     */
+    const Boss &getConstBossFinal() const;
 
     /**
      * @brief Fonction pour accéder à une référence constante de Mob Knight
@@ -300,7 +305,8 @@ public:
 };
 
 inline const Player &Game::getConstPly() const {return ply;}
-inline const Boss &Game::getConstBoss() const { return boss;}
+inline const Boss &Game::getConstBossColere() const { return boss_colere;}
+inline const Boss &Game::getConstBossFinal() const { return boss_final;}
 inline const Mob &Game::getConstKnight() const { return knight; }
 inline const Mob &Game::getConstSkeleton() const { return skeleton;}
 inline const Mob &Game::getConstGuide() const { return guide;}
