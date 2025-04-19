@@ -431,8 +431,8 @@ void Map::setTrapLvl3(time_t start) {
 
 void Map::ClearBossNiveau3() {
  //si le boss ets battu on clear la zone
-        for (int x = 1; x < m_dimx-1; ++x) {
-            for (int y = 1; y < getDimY() - 2; ++y) {
+        for (int x = 1; x < m_dimx-2; ++x) {
+            for (int y = 1; y < getDimY() - 1; ++y) {
                 if (!isOnSpace(x, y)) {
                     setSpace(x, y);
                 }
