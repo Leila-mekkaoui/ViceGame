@@ -367,15 +367,15 @@ void SDLGame::sdlDisplay()
     // Afficher autant de coeurs que de vies
     
     for (int i = 0; i < playerLives; ++i) {
-        int coreX = offsetX + 10 + i * (currentSpriteSize + 10); // Position en haut à gauche
-        int coreY = offsetY + 10; 
+        int coreX = offsetX + 35 + i * (currentSpriteSize + 10); // Position en haut à gauche
+        int coreY = offsetY + 35; 
         im_heartp.draw(renderer, coreX, coreY, currentSpriteSize, currentSpriteSize);
     }
 
     // Afficher les coeurs perdus
     for (int i = playerLives; i < 3 /*jeu.getConstPly().getMaxVies()*/; ++i) {
-        int coreX = offsetX + 10 + i * (currentSpriteSize + 10); // Position en haut à gauche
-        int coreY = offsetY + 10; 
+        int coreX = offsetX + 35 + i * (currentSpriteSize + 10); // Position en haut à gauche
+        int coreY = offsetY + 35; 
         im_heartd.draw(renderer, coreX, coreY, currentSpriteSize, currentSpriteSize);
     }
 
@@ -492,12 +492,12 @@ void SDLGame::sdlDisplay()
     int allCoreBoss = jeu.getConstBoss().getMaxLife();
     if (jeu.getIndex()==6){
         for (int i = 0; i < coreBoss; ++i) {
-            im_heartb.draw(renderer, 960 - (i + 1) * (currentSpriteSize + 10), 10, currentSpriteSize, currentSpriteSize);
+            im_heartb.draw(renderer, windowWidth - (i + 1) * (currentSpriteSize + 10) - 50, 35, currentSpriteSize, currentSpriteSize);
         }
     }
     // Afficher les coeurs perdus du boss
     for (int i = coreBoss; i < allCoreBoss; ++i) {
-        im_heartd.draw(renderer, 960 - (i + 1) * (currentSpriteSize + 10), 10, currentSpriteSize, currentSpriteSize);
+        im_heartd.draw(renderer, windowWidth - (i + 1) * (currentSpriteSize + 10) - 50, 35, currentSpriteSize, currentSpriteSize);
     }
 
 }
