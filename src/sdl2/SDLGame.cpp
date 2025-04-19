@@ -231,12 +231,12 @@ void SDLGame::sdlDisplay()
     // Ajuster les offsets pour centrer
     int renderW = map.getDimX() * currentSpriteSize;
     int renderH = map.getDimY() * currentSpriteSize;
-    int offsetX = 0;  // Commencer à gauche
-    int offsetY = (windowHeight - renderH) / 2;  // Centrer verticalement
+    int offsetX = 0;
+    int offsetY = (windowHeight - renderH) / 2;
 
     // dimensions de la carte
-    int dimx = (map.getDimX()-1) * currentSpriteSize;
-    int dimy = map.getDimY() * currentSpriteSize;
+    int dimx = renderW;
+    int dimy = renderH;
 
     // affiche l'image de fond en arrière-plan
     SDL_Rect rectBackground = { offsetX, offsetY, dimx, dimy };
@@ -636,23 +636,39 @@ void SDLGame::sdlLoop()
 }
 
 void SDLGame::testRegressionJeuSDL() {
-    cout << "---------- Début des tests de régression pour jeu sdllll ----------" << endl;
-    cout << "Création de l'objet SDLJeu..." << endl;
-    SDLGame testJeu;
-    cout << "Vérification de la fenêtre..." << endl;
-    assert(testJeu.window);
-    cout << "Vérification du renderer..." << endl;
-    assert(testJeu.renderer);
-
-    cout << "Affichage du jeu..." << endl;
-    testJeu.sdlDisplay();
+    cout << "---------- Début des tests de régression pour SDLGame ----------" << endl;
     
-    cout << "Création d'un événement SDL_QUIT..." << endl;
+    // Test 1: Initialisation
+    cout << "Test 1: Initialisation..." << endl;
+    SDLGame testJeu;
+    assert(testJeu.window != nullptr);
+    assert(testJeu.renderer != nullptr);
+    assert(testJeu.font != nullptr);
+    cout << "Test 1 réussi" << endl;
+
+    // Test 2: Affichage
+    cout << "Test 2: Affichage..." << endl;
+    testJeu.sdlDisplay();
+    cout << "Test 2 réussi" << endl;
+
+    // Test 3: Menu
+    cout << "Test 3: Menu..." << endl;
+    testJeu.sdlMenu();
+    cout << "Test 3 réussi" << endl;
+
+    // Test 4: Gestion des événements
+    cout << "Test 4: Gestion des événements..." << endl;
+    cout << "Appuyez sur une touche pour continuer..." << endl;
     SDL_Event event;
     event.type = SDL_QUIT;
     SDL_PushEvent(&event);
-    cout << "Début de la boucle SDL..." << endl;
     testJeu.sdlLoop();
-    
-    cout << "Tous les tests passent !" << endl;
+    cout << "Test 4 réussi" << endl;
+
+    // Test 5: Nettoyage des sprites
+    cout << "Test 5: Nettoyage des sprites..." << endl;
+    testJeu.cleanSprites();
+    cout << "Test 5 réussi" << endl;
+
+    cout << "---------- Tous les tests de régression ont réussi ----------" << endl;
 }

@@ -491,7 +491,6 @@ void Map::testRegressionMap() {
     cout << "Test 2: Constructeur avec numéro de map..." << endl;
     Map map1(1);
     assert(map1.getIdentifiant() == 1);
-    // Vérification de quelques cases caractéristiques
     assert(map1.isOnWall(0, 0));  // Coin
     assert(map1.isOnSpace(15, 11));  // Centre
     cout << "Test 2 réussi" << endl;
@@ -533,163 +532,32 @@ void Map::testRegressionMap() {
     assert(!mapTest.isPlayerPositionValid(0, -1));
     assert(!mapTest.isPlayerPositionValid(50, 50));
     assert(!mapTest.isPlayerPositionValid(5, 5));  // Mur
-    // cout << "Test 4 réussi" ;
-    // // 5. Test des patterns niveau 1
-    // cout << "Test 5: Patterns niveau 1..." << endl;
-    // time_t start_time = time(NULL);
+    cout << "Test 4 réussi" << endl;    
     
-    // // Test Pattern 1
-    // mapTest.Pattern1Lvl1(start_time);
-    // bool pattern1_ok = false;
-    // for (int i = 1; i < mapTest.getDimX()-2; i += 2) {
-    //     if (mapTest.isOnWarning(i, 8) || mapTest.isOnWarning(i+1, 9)) {
+    // 5. Test du nettoyage boss niveau 3
+    cout << "Test 5: Nettoyage boss niveau 3..." << endl;
+    mapTest.ClearBossNiveau3();
 
-
-    //         pattern1_ok = true;
-    //         break;
-    //     }
-    // }
-    // assert(pattern1_ok);
+    bool all_spaces = true;
     
-    // // Test Pattern 2
-    // mapTest.Pattern2Lvl1(start_time);
-    // bool pattern2_ok = false;
-    // for (int i = 1; i < mapTest.getDimX()-2; i += 2) {
-    //     if (mapTest.isOnWarning(i, 8) || mapTest.isOnWarning(i+1, 8)) {
-    //         pattern2_ok = true;
-    //         break;
-    //     }
-    // }
-    // assert(pattern2_ok);
+    for (int x = 1; x < mapTest.getDimX()-2; ++x) {
+        for (int y = 1; y < mapTest.getDimY()-1; ++y) {
+            if (!mapTest.isOnSpace(x, y)) {
+                all_spaces = false;
+                cout << "Erreur: La case (" << x << "," << y << ") n'est pas un espace" << endl;
+                break;
+            }
+        }
+        if (!all_spaces) break;
+    }
     
-    // // Test Pattern 3
-    // mapTest.Pattern3Lvl1(start_time);
-    // bool pattern3_ok = false;
-    // for (int j = 8; j < mapTest.getDimY()-8; j += 2) {
-    //     if (mapTest.isOnWarning(1, j) || mapTest.isOnWarning(1, j+1)) {
-    //         pattern3_ok = true;
-    //         break;
-    //     }
-    // }
-    // assert(pattern3_ok);
+    assert(all_spaces);
     
-    // // Test Pattern 4
-    // mapTest.Pattern4Lvl1(start_time);
-    // bool pattern4_ok = mapTest.isOnWarning(1, 8) || mapTest.isOnWarning(1, 11);
-    // assert(pattern4_ok);
-    // cout << "Test 5 réussi" << endl;
+    // Vérification des portes
+    assert(mapTest.isOnDoor(29, 9));
+    assert(mapTest.isOnDoor(29, 10));
     
-    // // 6. Test des pièges niveau 3
-    // cout << "Test 6: Pièges niveau 3..." << endl;
-    // mapTest.setTrapLvl3(start_time);
-    // bool trap_found = false;
-    // for (int x = 1; x < mapTest.getDimX()-1; ++x) {
-    //     for (int y = 1; y < mapTest.getDimY()-1; ++y) {
-    //         if (mapTest.isOnTrap(x, y)) {
-    //             trap_found = true;
-    //             // Vérification de l'espace autour
-    //             for (int dx = -1; dx <= 1; ++dx) {
-    //                 for (int dy = -1; dy <= 1; ++dy) {
-    //                     if (dx == 0 && dy == 0) continue;
-    //                     assert(mapTest.isOnSpace(x+dx, y+dy));
-    //                 }
-    //             }
-    //         }
-    //     }
-    // }
-    // assert(trap_found);
-    // cout << "Test 6 réussi" << endl;
-    
-    // // 7. Test du nettoyage boss niveau 3
-    // cout << "Test 7: Nettoyage boss niveau 3..." << endl;
-    // mapTest.ClearBossNiveau3();
-    // for (int x = 1; x < mapTest.getDimX()-1; ++x) {
-    //     for (int y = 1; y < mapTest.getDimY()-2; ++y) {
-    //         assert(mapTest.isOnSpace(x, y));
-    //     }
-    // }
-    // assert(mapTest.isOnDoor(29, 9));
-    // assert(mapTest.isOnDoor(29, 10));
-    // cout << "Test 7 réussi" << endl;
-
-    
-    // // 5. Test des patterns niveau 1
-    // cout << "Test 5: Patterns niveau 1..." << endl;
-    // time_t start_time = time(NULL);
-    
-    // // Test Pattern 1
-    // mapTest.Pattern1Lvl1(start_time);
-    // bool pattern1_ok = false;
-    // for (int i = 1; i < mapTest.getDimX()-2; i += 2) {
-    //     if (mapTest.isOnWarning(i, 8) || mapTest.isOnWarning(i+1, 9)) {
-
-
-    //         pattern1_ok = true;
-    //         break;
-    //     }
-    // }
-    // assert(pattern1_ok);
-    
-    // // Test Pattern 2
-    // mapTest.Pattern2Lvl1(start_time);
-    // bool pattern2_ok = false;
-    // for (int i = 1; i < mapTest.getDimX()-2; i += 2) {
-    //     if (mapTest.isOnWarning(i, 8) || mapTest.isOnWarning(i+1, 8)) {
-    //         pattern2_ok = true;
-    //         break;
-    //     }
-    // }
-    // assert(pattern2_ok);
-    
-    // // Test Pattern 3
-    // mapTest.Pattern3Lvl1(start_time);
-    // bool pattern3_ok = false;
-    // for (int j = 8; j < mapTest.getDimY()-8; j += 2) {
-    //     if (mapTest.isOnWarning(1, j) || mapTest.isOnWarning(1, j+1)) {
-    //         pattern3_ok = true;
-    //         break;
-    //     }
-    // }
-    // assert(pattern3_ok);
-    
-    // // Test Pattern 4
-    // mapTest.Pattern4Lvl1(start_time);
-    // bool pattern4_ok = mapTest.isOnWarning(1, 8) || mapTest.isOnWarning(1, 11);
-    // assert(pattern4_ok);
-    // cout << "Test 5 réussi" << endl;
-    
-    // // 6. Test des pièges niveau 3
-    // cout << "Test 6: Pièges niveau 3..." << endl;
-    // mapTest.setTrapLvl3(start_time);
-    // bool trap_found = false;
-    // for (int x = 1; x < mapTest.getDimX()-1; ++x) {
-    //     for (int y = 1; y < mapTest.getDimY()-1; ++y) {
-    //         if (mapTest.isOnTrap(x, y)) {
-    //             trap_found = true;
-    //             // Vérification de l'espace autour
-    //             for (int dx = -1; dx <= 1; ++dx) {
-    //                 for (int dy = -1; dy <= 1; ++dy) {
-    //                     if (dx == 0 && dy == 0) continue;
-    //                     assert(mapTest.isOnSpace(x+dx, y+dy));
-    //                 }
-    //             }
-    //         }
-    //     }
-    // }
-    // assert(trap_found);
-    // cout << "Test 6 réussi" << endl;
-    
-    // // 7. Test du nettoyage boss niveau 3
-    // cout << "Test 7: Nettoyage boss niveau 3..." << endl;
-    // mapTest.ClearBossNiveau3();
-    // for (int x = 1; x < mapTest.getDimX()-1; ++x) {
-    //     for (int y = 1; y < mapTest.getDimY()-2; ++y) {
-    //         assert(mapTest.isOnSpace(x, y));
-    //     }
-    // }
-    // assert(mapTest.isOnDoor(29, 9));
-    // assert(mapTest.isOnDoor(29, 10));
-    // cout << "Test 7 réussi" << endl;
+    cout << "Test 5 réussi" << endl;
     
     cout << "---------- Tous les tests de régression ont réussi ----------" << endl;
 }

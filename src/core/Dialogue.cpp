@@ -76,65 +76,55 @@ bool Dialogue::loadFromJson(const string &filename, int mapIndex) {
 //---------------------TEST DE REGRESSION-----------------------
 
 void Dialogue::testRegressionDialogue() {
-    cout << "=== Début des tests de régression de Dialogue ===" << endl;
-
-    // Test initialisation
-    cout << "Test initialisation : ";
+    cout << "---------- Début des tests de régression pour Dialogue ----------" << endl;
+    
+    // Test 1: Initialisation
+    cout << "Test 1: Initialisation..." << endl;
     Dialogue dialogue;
-    if (dialogue.getDialogueCount() == 0) {
-        cout << "OK" << endl;
-    } else {
-        cout << "Erreur à l'initialisation" << endl;
-    }
+    assert(dialogue.getDialogueCount() == 0);
+    cout << "Test 1 réussi" << endl;
 
-    // Test ajout de dialogue
-    cout << "Test ajout de dialogue : ";
+    // Test 2: Ajout de dialogues
+    cout << "Test 2: Ajout de dialogues..." << endl;
     dialogue.addDialogue("Bonjour");
     dialogue.addDialogue("Comment ça va ?");
-    if (dialogue.getDialogueCount() == 2 && dialogue.getDialogue(0) == "Bonjour" && dialogue.getDialogue(1) == "Comment ça va ?") {
-        cout << "OK" << endl;
-    } else {
-        cout << "Erreur ajout de dialogue" << endl;
-    }
+    assert(dialogue.getDialogueCount() == 2);
+    assert(dialogue.getDialogue(0) == "Bonjour");
+    assert(dialogue.getDialogue(1) == "Comment ça va ?");
+    cout << "Test 2 réussi" << endl;
 
-    // Test suppression de dialogue
-    cout << "Test suppression de dialogue : ";
+    // Test 3: Suppression de dialogues
+    cout << "Test 3: Suppression de dialogues..." << endl;
     dialogue.removeDialogue(0);
-    if (dialogue.getDialogueCount() == 1 && dialogue.getDialogue(0) == "Comment ça va ?") {
-        cout << "OK" << endl;
-    } else {
-        cout << "Erreur suppression de dialogue" << endl;
-    }
+    assert(dialogue.getDialogueCount() == 1);
+    assert(dialogue.getDialogue(0) == "Comment ça va ?");
+    cout << "Test 3 réussi" << endl;
 
-    // Test effacement de tous les dialogues
-    cout << "Test effacement de tous les dialogues : ";
+    // Test 4: Effacement de tous les dialogues
+    cout << "Test 4: Effacement de tous les dialogues..." << endl;
     dialogue.clearDialogues();
-    if (dialogue.getDialogueCount() == 0) {
-        cout << "OK" << endl;
-    } else {
-        cout << "Erreur effacement de tous les dialogues" << endl;
-    }
+    assert(dialogue.getDialogueCount() == 0);
+    cout << "Test 4 réussi" << endl;
 
-    // Test chargement depuis un fichier JSON
-    cout << "Test chargement depuis un fichier JSON : ";
-    if (dialogue.loadFromJson("../../assets/dialogues.json", 1)) {
-        if (dialogue.getDialogueCount() > 0) {
-            cout << "OK" << endl;
-        } else {
-            cout << "Erreur chargement depuis un fichier JSON (aucun dialogue chargé)" << endl;
-        }
-    } else {
-        cout << "Erreur chargement depuis un fichier JSON (échec de la lecture)" << endl;
-    }
+    // Test 5: Chargement depuis un fichier JSON
+    cout << "Test 5: Chargement depuis un fichier JSON..." << endl;
+    assert(dialogue.loadFromJson("assets/dialogues/dialogues.json", 1));
+    assert(dialogue.getDialogueCount() > 0);
+    cout << "Test 5 réussi" << endl;
 
-    // Test accès hors limites
-    cout << "Test accès hors limites : ";
+    // Test 6: Accès hors limites
+    cout << "Test 6: Accès hors limites..." << endl;
     try {
         dialogue.getDialogue(100);
-        cout << "Erreur (aucune exception levée)" << endl;
-    } catch (const out_of_range &) {
-        cout << "OK" << endl;
+        assert(false); // Ne devrait pas arriver ici
+    } catch (const out_of_range&) {
+        cout << "Test 6 réussi - Exception attendue" << endl;
     }
 
-    cout << "=== Fin des tests de régression de Dialogue ===" << endl;
+    // Test 7: Gestion des erreurs de fichier
+    cout << "Test 7: Gestion des erreurs de fichier..." << endl;
+    assert(!dialogue.loadFromJson("fichier_inexistant.json", 1));
+    cout << "Test 7 réussi" << endl;
+
+    cout << "---------- Tous les tests de régression ont réussi ----------" << endl;
 }

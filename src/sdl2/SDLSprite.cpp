@@ -2,6 +2,7 @@
 #include <cstring>
 #include <iostream>
 #include <cassert>
+using namespace std;
 
 SDLSprite::SDLSprite() : m_surface(nullptr), m_texture(nullptr), m_hasChanged(false)
 {
@@ -155,42 +156,52 @@ void SDLSprite::draw(SDL_Renderer *renderer, int x, int y, int w, int h)
 
 void SDLSprite::testRegressionSprite()
 {
-    // Initialisation SDL
+    cout << "---------- Début des tests de régression pour SDLSprite ----------" << endl;
+    
+    // Test 1: Initialisation SDL
+    cout << "Test 1: Initialisation SDL..." << endl;
     if (SDL_Init(SDL_INIT_VIDEO) != 0) {
-        std::cerr << "Erreur lors de l'initialisation de SDL : " << SDL_GetError() << std::endl;
+        cerr << "Erreur lors de l'initialisation de SDL : " << SDL_GetError() << endl;
         exit(EXIT_FAILURE);
     }
+    cout << "Test 1 réussi" << endl;
 
+    // Test 2: Création de la fenêtre et du renderer
+    cout << "Test 2: Création de la fenêtre et du renderer..." << endl;
     SDL_Window *window = SDL_CreateWindow("Test SDLSprite", SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, 640, 480, SDL_WINDOW_SHOWN);
     assert(window != nullptr);
 
     SDL_Renderer *renderer = SDL_CreateRenderer(window, -1, SDL_RENDERER_ACCELERATED);
     assert(renderer != nullptr);
+    cout << "Test 2 réussi" << endl;
 
-    // constructeur par défaut
+    // Test 3: Constructeur par défaut
+    cout << "Test 3: Constructeur par défaut..." << endl;
     SDLSprite sprite;
     assert(sprite.getTexture() == nullptr);
+    cout << "Test 3 réussi" << endl;
 
-    // image valide
+    // Test 4: Chargement d'image
+    cout << "Test 4: Chargement d'image..." << endl;
     sprite.loadFromFile("player.png", renderer);
     assert(sprite.getTexture() != nullptr);
+    cout << "Test 4 réussi" << endl;
 
+    // Test 5: Affichage
+    cout << "Test 5: Affichage..." << endl;
     sprite.draw(renderer, 100, 100, 32, 32);
+    cout << "Test 5 réussi" << endl;
 
-    // // gestion des erreurs (fichier inexistant)
-    // try {
-    //     sprite.loadFromFile("fichier_inexistant.png", renderer);
-    //     assert(false); // n'est pas censé arriver jusque là
-    // } catch (...) {
-    //     std::cout << "Erreur gérée : fichier non trouvé" << std::endl;
-    // }
-
-    // destructeur
+    // Test 6: Nettoyage
+    cout << "Test 6: Nettoyage..." << endl;
     sprite = SDLSprite();
+    assert(sprite.getTexture() == nullptr);
+    cout << "Test 6 réussi" << endl;
 
+    // Nettoyage SDL
     SDL_DestroyRenderer(renderer);
     SDL_DestroyWindow(window);
     SDL_Quit();
 
-    std::cout << "Tous les tests de régression pour SDLSprite ont réussi !" << std::endl;
+    cout << "---------- Tous les tests de régression ont réussi ----------" << endl;
 }

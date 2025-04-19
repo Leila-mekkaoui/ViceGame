@@ -88,39 +88,71 @@ void Player::setIsDead(bool d) {
 //---------------------TEST DE REGRESSION-----------------------
 
 void Player::testRegressionPlayer() {
-    cout <<"--------Début des tests de régression pour Player...----------" << endl;
-
-    Map m;
+    cout << "---------- Début des tests de régression pour Player ----------" << endl;
+    
+    // Test 1: Constructeur et initialisation
+    cout << "Test 1: Constructeur et initialisation..." << endl;
     Player p;
-
-    cout<<"Test du constructeur"<<endl;
     assert(p.getX() == 1 && p.getY() == 9);
-    cout<<"Test du constructeur : OK"<<endl;
+    assert(p.getLives() == 3);
+    assert(!p.isDeadPlayer());
+    cout << "Test 1 réussi" << endl;
 
-    cout<<"Test déplacement droite"<<endl;
+    // Test 2: Déplacements
+    cout << "Test 2: Déplacements..." << endl;
+    Map m;
+    
+    // Test déplacement droite
     p.right(m);
     assert(p.getX() == 2 && p.getY() == 9);
-    cout<<"Test déplacement droite : OK"<<endl;
-
-    cout<<"Test déplacement gauche"<<endl;
+    
+    // Test déplacement gauche
     p.left(m);
     assert(p.getX() == 1 && p.getY() == 9);
-    cout<<"Test déplacement gauche : OK"<<endl;
-
-    cout<<"Test déplacement bas"<<endl;
+    
+    // Test déplacement bas
     p.down(m);
     assert(p.getX() == 1 && p.getY() == 10);
-    cout<<"Test déplacement bas : OK"<<endl;
-
-    cout<<"Test déplacement haut"<<endl;
+    
+    // Test déplacement haut
     p.up(m);
     assert(p.getX() == 1 && p.getY() == 9);
-    cout<<"Test déplacement haut : OK"<<endl;
+    cout << "Test 2 réussi" << endl;
 
-    cout<<"Test téléportation"<<endl;
+    // Test 3: Gestion des vies
+    cout << "Test 3: Gestion des vies..." << endl;
+    p.setLives(2);
+    assert(p.getLives() == 2);
+    
+    p.increaseLife();
+    assert(p.getLives() == 3);
+    
+    p.decreaseLife();
+    assert(p.getLives() == 2);
+    cout << "Test 3 réussi" << endl;
+
+    // Test 4: État de mort
+    cout << "Test 4: État de mort..." << endl;
+    p.setIsDead(true);
+    assert(p.isDeadPlayer());
+    
+    p.setIsDead(false);
+    assert(!p.isDeadPlayer());
+    cout << "Test 4 réussi" << endl;
+
+    // Test 5: Téléportation
+    cout << "Test 5: Téléportation..." << endl;
     p.teleportToOppositeDoor();
     assert((p.getX() == 28 || p.getX() == 1) && p.getY() == 9);
-    cout<<"Test téléportation : OK"<<endl;
+    cout << "Test 5 réussi" << endl;
 
-    cout <<"------------Test de régression de Player terminé--------------" << endl;
+    // Test 6: Reset
+    cout << "Test 6: Reset..." << endl;
+    p.reset();
+    assert(p.getX() == 1 && p.getY() == 9);
+    assert(p.getLives() == 3);
+    assert(!p.isDeadPlayer());
+    cout << "Test 6 réussi" << endl;
+
+    cout << "---------- Tous les tests de régression ont réussi ----------" << endl;
 }

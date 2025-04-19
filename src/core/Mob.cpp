@@ -1,6 +1,7 @@
 #include "Mob.h"
 #include <stdlib.h>
 #include <iostream>
+#include <cassert>
 using namespace std;
 
 
@@ -154,69 +155,56 @@ bool Mob::getIsThere() const
 //---------------------TEST DE REGRESSION-----------------------
 
 void Mob::testRegressionMob() {
-    cout << "=== Début des tests de régression de Mob ===" << endl;
-
-    // Test initialisation
-    cout << "Test initialisation : ";
+    cout << "---------- Début des tests de régression pour Mob ----------" << endl;
+    
+    // Test 1: Initialisation
+    cout << "Test 1: Initialisation..." << endl;
     Mob mob1;
-    if (mob1.getX() == 1 && mob1.getY() == 1 && !mob1.getIsThere()) {
-        cout << "OK" << endl;
-    } else {
-        cout << "Erreur à l'initialisation" << endl;
-    }
+    assert(mob1.getX() == 1 && mob1.getY() == 1);
+    assert(!mob1.getIsThere());
+    cout << "Test 1 réussi" << endl;
 
-    // Test constructeur avec paramètres
-    cout << "Test constructeur avec paramètres : ";
+    // Test 2: Constructeur avec paramètres
+    cout << "Test 2: Constructeur avec paramètres..." << endl;
     Mob mob2(5, 10);
-    if (mob2.getX() == 5 && mob2.getY() == 10) {
-        cout << "OK" << endl;
-    } else {
-        cout << "Erreur constructeur avec paramètres" << endl;
-    }
+    assert(mob2.getX() == 5 && mob2.getY() == 10);
+    cout << "Test 2 réussi" << endl;
 
-    // Test setters et getters
-    cout << "Test setters et getters : ";
+    // Test 3: Setters et getters
+    cout << "Test 3: Setters et getters..." << endl;
     mob2.setX(7);
     mob2.setY(8);
     mob2.setIsThere(true);
-    if (mob2.getX() == 7 && mob2.getY() == 8 && mob2.getIsThere()) {
-        cout << "OK" << endl;
-    } else {
-        cout << "Erreur setters/getters" << endl;
-    }
+    assert(mob2.getX() == 7 && mob2.getY() == 8);
+    assert(mob2.getIsThere());
+    cout << "Test 3 réussi" << endl;
 
-    // Test déplacement automatique
-    cout << "Test déplacement automatique : ";
-    Map map; // Assurez-vous que Map est correctement initialisé
+    // Test 4: Déplacement automatique
+    cout << "Test 4: Déplacement automatique..." << endl;
+    Map map;
     mob2.moveAuto(map);
-    if (map.isPlayerPositionValid(mob2.getX(), mob2.getY())) {
-        cout << "OK" << endl;
-    } else {
-        cout << "Erreur déplacement automatique" << endl;
-    }
+    assert(map.isPlayerPositionValid(mob2.getX(), mob2.getY()));
+    cout << "Test 4 réussi" << endl;
 
-    // Test déplacement vers une position
-    cout << "Test déplacement vers une position : ";
+    // Test 5: Déplacement vers une position
+    cout << "Test 5: Déplacement vers une position..." << endl;
     int targetX = 10, targetY = 10;
-    int i;
+    int steps = 0;
+    const int maxSteps = 20;
 
-    for (i = 0; i < 20; ++i) {
+    while (steps < maxSteps && (mob2.getX() != targetX || mob2.getY() != targetY)) {
         mob2.moveToPosition(map, targetX, targetY);
-
-        if (mob2.getX() == targetX && mob2.getY() == targetY) {
-            break;
-        }
+        steps++;
     }
 
-    if (mob2.getX() == targetX && mob2.getY() == targetY) {
-        cout << "OK - Mob a atteint la position en " << i << " étapes" << endl;
-    } else {
-        cout << "ERREUR - Mob n'a pas atteint la position cible (" 
-            << mob2.getX() << "," << mob2.getY() << ") au lieu de (" 
-            << targetX << "," << targetY << ")" << endl;
-    }
+    assert(mob2.getX() == targetX && mob2.getY() == targetY);
+    cout << "Test 5 réussi - Mob a atteint la position en " << steps << " étapes" << endl;
 
+    // Test 6: Validation des positions
+    cout << "Test 6: Validation des positions..." << endl;
+    Mob mob3(-1, -1);
+    assert(!map.isPlayerPositionValid(mob3.getX(), mob3.getY()));
+    cout << "Test 6 réussi" << endl;
 
-
-    cout << "=== Fin des tests de régression de Mob ===" << endl;
+    cout << "---------- Tous les tests de régression ont réussi ----------" << endl;
 }

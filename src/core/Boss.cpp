@@ -1,6 +1,7 @@
 #include "Boss.h"
 #include <stdlib.h>
 #include <iostream>
+#include <cassert>
 
 using namespace std;
 
@@ -37,39 +38,47 @@ void Boss::setDefeated(bool d)
 //---------------------TEST DE REGRESSION-----------------------
 
 void Boss::testRegressionBoss() {
-    cout << "=== Début des tests de régression du Boss ===" << endl;
-
-    cout << "Test initialisation : ";
+    cout << "---------- Début des tests de régression pour Boss ----------" << endl;
+    
+    // Test 1: Initialisation
+    cout << "Test 1: Initialisation..." << endl;
     Boss boss1;
-    if (boss1.getLife() == 0 && boss1.getMaxLife() == 0 && !boss1.isDefeated()) {
-        cout << "OK" << endl;
-    } else {
-        cout << "Erreur à l'initialisation" << endl;
-    }
+    assert(boss1.getLife() == 0);
+    assert(boss1.getMaxLife() == 0);
+    assert(!boss1.isDefeated());
+    cout << "Test 1 réussi" << endl;
 
-    cout << "Test constructeur avec paramètre : ";
+    // Test 2: Constructeur avec paramètre
+    cout << "Test 2: Constructeur avec paramètre..." << endl;
     Boss boss2(100);
-    if (boss2.getMaxLife() == 100 && boss2.getLife() == 0) {
-        cout << "OK" << endl;
-    } else {
-        cout << "Erreur constructeur avec paramètre" << endl;
-    }
+    assert(boss2.getMaxLife() == 100);
+    assert(boss2.getLife() == 0);
+    cout << "Test 2 réussi" << endl;
 
-    cout << "Test setter et getter de vie : ";
+    // Test 3: Gestion de la vie
+    cout << "Test 3: Gestion de la vie..." << endl;
     boss2.setLife(50);
-    if (boss2.getLife() == 50) {
-        cout << "OK" << endl;
-    } else {
-        cout << "Erreur setter/getter de vie" << endl;
-    }
+    assert(boss2.getLife() == 50);
+    assert(boss2.getMaxLife() == 100);
+    cout << "Test 3 réussi" << endl;
 
-    cout << "Test setter et getter defeated : ";
+    // Test 4: État de défaite
+    cout << "Test 4: État de défaite..." << endl;
     boss2.setDefeated(true);
-    if (boss2.isDefeated()) {
-        cout << "OK" << endl;
-    } else {
-        cout << "Erreur setter/getter defeated" << endl;
-    }
+    assert(boss2.isDefeated());
+    
+    boss2.setDefeated(false);
+    assert(!boss2.isDefeated());
+    cout << "Test 4 réussi" << endl;
 
-    cout << "=== Fin des tests de régression du Boss ===" << endl;
+    // Test 5: Limites de vie
+    cout << "Test 5: Limites de vie..." << endl;
+    boss2.setLife(-1);
+    assert(boss2.getLife() == -1);  // Vérifie que les valeurs négatives sont acceptées
+    
+    boss2.setLife(200);
+    assert(boss2.getLife() == 200);  // Vérifie que les valeurs supérieures à maxLife sont acceptées
+    cout << "Test 5 réussi" << endl;
+
+    cout << "---------- Tous les tests de régression ont réussi ----------" << endl;
 }
