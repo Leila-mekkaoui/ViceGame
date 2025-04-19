@@ -266,13 +266,14 @@ void SDLGame::sdlDisplay()
     SDL_Rect rectBackground = { offsetX, offsetY, dimx, dimy };
 
     string backgroundImagePathString;
-
-    if (mapID == 7 && jeu.getBossDefeated(jeu.getConstBossColere())) {
+    
+    if (jeu.getBossDefeated(jeu.getConstBossFinal()) && mapID == 10) {
+        backgroundImagePathString = "map10_win.png";
+    }
+    else if (jeu.getBossDefeated(jeu.getConstBossColere()) && mapID == 7) {
         backgroundImagePathString = "map7_win.png";
     }
-    else if (mapID == 9 && jeu.getBossDefeated(jeu.getConstBossFinal())){
-        backgroundImagePathString = "map9_win.png";
-    }
+    
     else {
         backgroundImagePathString = "map" + to_string(mapID) + ".png";  
     }
@@ -405,17 +406,20 @@ void SDLGame::sdlDisplay()
     }
 
     if (jeu.getIndex() == 9){
-        SDL_Rect rectMonsterFinal1 = { offsetX + monsterFinal1.getX() * currentSpriteSize, offsetY + monsterFinal1.getY() * currentSpriteSize, currentSpriteSize, currentSpriteSize };
-        SDL_RenderCopy(renderer, im_monsterFinal1.getTexture(), nullptr, &rectMonsterFinal1);
+        
+        if (!jeu.getBossDefeated(jeu.getConstBossFinal())){
+            SDL_Rect rectMonsterFinal1 = { offsetX + monsterFinal1.getX() * currentSpriteSize, offsetY + monsterFinal1.getY() * currentSpriteSize, currentSpriteSize, currentSpriteSize };
+            SDL_RenderCopy(renderer, im_monsterFinal1.getTexture(), nullptr, &rectMonsterFinal1);
 
-        if (jeu.getFinalPhase()>1){
-            SDL_Rect rectMonsterFinal2 = { offsetX + monsterFinal2.getX() * currentSpriteSize, offsetY + monsterFinal2.getY() * currentSpriteSize, currentSpriteSize, currentSpriteSize };
-            SDL_RenderCopy(renderer, im_monsterFinal2.getTexture(), nullptr, &rectMonsterFinal2);
-        }
+            if (jeu.getFinalPhase()>1){
+                SDL_Rect rectMonsterFinal2 = { offsetX + monsterFinal2.getX() * currentSpriteSize, offsetY + monsterFinal2.getY() * currentSpriteSize, currentSpriteSize, currentSpriteSize };
+                SDL_RenderCopy(renderer, im_monsterFinal2.getTexture(), nullptr, &rectMonsterFinal2);
+            }
 
-        if (jeu.getFinalPhase()>2){
-            SDL_Rect rectMonsterFinal3 = { offsetX + monsterFinal3.getX() * currentSpriteSize, offsetY + monsterFinal3.getY() * currentSpriteSize, currentSpriteSize, currentSpriteSize };
-            SDL_RenderCopy(renderer, im_monsterFinal3.getTexture(), nullptr, &rectMonsterFinal3);
+            if (jeu.getFinalPhase()>2){
+                SDL_Rect rectMonsterFinal3 = { offsetX + monsterFinal3.getX() * currentSpriteSize, offsetY + monsterFinal3.getY() * currentSpriteSize, currentSpriteSize, currentSpriteSize };
+                SDL_RenderCopy(renderer, im_monsterFinal3.getTexture(), nullptr, &rectMonsterFinal3);
+            }
         }
     }
 
@@ -490,7 +494,7 @@ void SDLGame::sdlDisplay()
         currentSpriteSize 
     };
 
-    if (jeu.getIndex() < 8) {
+    if (jeu.getIndex() < 8 || jeu.getBossDefeated(jeu.getConstBossFinal())) {
         SDL_RenderCopy(renderer, im_guideb.getTexture(), nullptr, &rectGuide);
     } else if (jeu.getIndex() <10) {
         if(jeu.getGuideExit() == false) {

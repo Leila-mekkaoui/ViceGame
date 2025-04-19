@@ -463,6 +463,18 @@ void Map::finalboss_traps(time_t start, int phase) {
     srand(time(NULL));
     time_t current_time = time(NULL) - start;
     int time_mod = current_time % 3;
+        if (!skullFinalAdded) {
+        for (int i = 0; i<phase; i++) {
+            int skull_x;
+            int skull_y;
+            do {
+                skull_x = rand() % (m_dimx - 2) + 1;
+                skull_y = rand() % (m_dimy - 2) + 1;
+            } while (skull_x > 12 && skull_y > 7 && skull_x < 18 && skull_y < 13);
+            setSkull(skull_x, skull_y);
+        }
+        skullFinalAdded = true;
+    }
     if (time_mod == 0) {
         if (temp_final) {
             for (int i = 0; i < 5; i++) {
@@ -471,7 +483,7 @@ void Map::finalboss_traps(time_t start, int phase) {
                 do {
                     x = rand() % 28 + 1;
                     y = rand() % 17 + 2;
-                } while (x > 12 && y > 7 && x < 18 && y < 13 && !(isOnTrap(x, y)));
+                } while ((x > 12 && y > 7 && x < 18 && y < 13) || isOnTrap(x, y) || isOnSkull(x, y));
                 tab_traps_final[i][0] = x;
                 tab_traps_final[i][1] = y;
             }
@@ -486,18 +498,7 @@ void Map::finalboss_traps(time_t start, int phase) {
             temp_final = true;
         }
     }
-    if (!skullFinalAdded) {
-        for (int i = 0; i<phase; i++) {
-            int skull_x;
-            int skull_y;
-            do {
-                skull_x = rand() % (m_dimx - 2) + 1;
-                skull_y = rand() % (m_dimy - 2) + 1;
-            } while (skull_x > 12 && skull_y > 7 && skull_x < 18 && skull_y < 13);
-            setSkull(skull_x, skull_y);
-        }
-        skullFinalAdded = true;
-    }
+
 }
 
 

@@ -287,7 +287,7 @@ public:
      * @brief Suit le niveau final avec le Boss
      * @param start Temps de début du niveau
      */
-    void final(time_t current_time, Map& map);
+    void final(time_t start, time_t current_time, Map& map);
 
     /**
      * @brief Fonction pour accéder à l'objet Dialogue

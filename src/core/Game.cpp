@@ -92,8 +92,7 @@ void Game::automaticActions()
         guideVillage();
     }
     else if (mapIndex == 9) {
-        final(current_time, map);
-        map.finalboss_traps(start, final_phase);
+        final(start, current_time, map);
     }
 
 }
@@ -103,14 +102,14 @@ void Game::automaticActions()
 void Game::reset() {
     ply.reset();
     srand(time(NULL));
-    mapIndex = 8;
+    mapIndex = 9;
     itemsCollected = 0;
     final_phase = 1;
     temp = false;
+    nb_skull_final = 0;
     guideExit = false;
     bossFinalCleared = false;
     bossColereCleared = false;
-    
 
     maps.clear();
 
@@ -143,7 +142,8 @@ void Game::playerLifeManagement() {
 }
 
 //---------------------Niveau Final-----------------------
-void Game::final(time_t current_time, Map& map){
+void Game::final(time_t start, time_t current_time, Map& map){
+    
     if (!mobPresent) {
         guideExit = false;
         monsterFinal1 = Mob(20, 5);
@@ -168,25 +168,29 @@ void Game::final(time_t current_time, Map& map){
         monsterFinal3.setY(15);
     }
 
+    if (!getBossDefeated(boss_final)){
+        map.finalboss_traps(start, final_phase);
+        monsterFinal1.moveToPlayer(map, ply, monsterFinal2, monsterFinal3);
+        monsterFinal2.moveToPlayer(map, ply, monsterFinal1, monsterFinal3);
+        monsterFinal3.moveToPlayer(map, ply, monsterFinal1, monsterFinal2);
+
+        bool estTouche = false;
+        estTouche = estTouche || (monsterFinal1.getX() == ply.getX() && monsterFinal1.getY() == ply.getY());
+        if (final_phase>1){
+            estTouche = estTouche || (monsterFinal2.getX() == ply.getX() && monsterFinal2.getY() == ply.getY());
+        }
+        if (final_phase>2){
+            estTouche = estTouche || (monsterFinal3.getX() == ply.getX() && monsterFinal3.getY() == ply.getY());
+        }
+
+        if (estTouche && (current_time - time_between_life_lose) > 1) {
+            cout << "Vous avez été touché par le boss !" << endl;
+            looseLife();
+            time_between_life_lose = current_time;
+        }
+    }
     
-    monsterFinal1.moveToPlayer(map, ply, monsterFinal2, monsterFinal3);
-    monsterFinal2.moveToPlayer(map, ply, monsterFinal1, monsterFinal3);
-    monsterFinal3.moveToPlayer(map, ply, monsterFinal1, monsterFinal2);
-
-    bool estTouche = false;
-    estTouche = estTouche || (monsterFinal1.getX() == ply.getX() && monsterFinal1.getY() == ply.getY());
-    if (final_phase>1){
-        estTouche = estTouche || (monsterFinal2.getX() == ply.getX() && monsterFinal2.getY() == ply.getY());
-    }
-    if (final_phase>2){
-        estTouche = estTouche || (monsterFinal3.getX() == ply.getX() && monsterFinal3.getY() == ply.getY());
-    }
-
-    if (estTouche && (current_time - time_between_life_lose) > 1) {
-        cout << "Vous avez été touché par le boss !" << endl;
-        looseLife();
-        time_between_life_lose = current_time;
-    }
+    
 
     if (map.isOnSkull(ply.getX(), ply.getY())) {
         map.setSpace(ply.getX(), ply.getY());
