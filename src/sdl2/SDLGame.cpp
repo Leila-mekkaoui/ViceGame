@@ -91,6 +91,7 @@ SDLGame::SDLGame() : jeu()
     im_trap.loadFromFile("TRAP.png", renderer);
     im_warning.loadFromFile("WARNING.png", renderer);
     im_crane.loadFromFile("CRANE.png", renderer);
+    im_crane_r.loadFromFile("CRANER.png", renderer);
     im_door.loadFromFile("DOOR.png", renderer);
 
     im_miror.loadFromFile("vin.png", renderer);
@@ -172,6 +173,7 @@ void SDLGame::cleanSprites() {
     im_trap = SDLSprite();
     im_warning = SDLSprite();
     im_crane = SDLSprite();
+    im_crane_r = SDLSprite();
     im_door = SDLSprite();
     im_miror = SDLSprite();
     im_piece = SDLSprite();
@@ -265,7 +267,7 @@ void SDLGame::sdlDisplay()
 
     string backgroundImagePathString;
 
-    if (mapID == 7 && jeu.getBossDefeated()) {
+    if (mapID == 7 && jeu.getBossDefeated(jeu.getConstBossColere())) {
         backgroundImagePathString = "map7_win.png";
     }
     else {
@@ -285,7 +287,12 @@ void SDLGame::sdlDisplay()
             else if (map.getXY(x, y) == '!')
             im_warning.draw(renderer, offsetX + x * currentSpriteSize, offsetY + y * currentSpriteSize, currentSpriteSize, currentSpriteSize);
             else if (map.getXY(x, y) == 'S')
-            im_crane.draw(renderer, offsetX + x * currentSpriteSize, offsetY + y * currentSpriteSize, currentSpriteSize, currentSpriteSize);
+                if (jeu.getIndex() <8){
+                    im_crane.draw(renderer, offsetX + x * currentSpriteSize, offsetY + y * currentSpriteSize, currentSpriteSize, currentSpriteSize);
+                }
+                else{
+                    im_crane_r.draw(renderer, offsetX + x * currentSpriteSize, offsetY + y * currentSpriteSize, currentSpriteSize, currentSpriteSize);
+                }
             else if (map.getXY(x, y) == '|')
             im_door.draw(renderer, offsetX + x * currentSpriteSize, offsetY + y * currentSpriteSize, currentSpriteSize, currentSpriteSize);
             else if (map.getXY(x, y) == 'V' && jeu.getIndex() == 2)
@@ -488,8 +495,8 @@ void SDLGame::sdlDisplay()
     }
     // Afficher les coeurs du boss
 
-    int coreBoss = jeu.getConstBoss().getLife();
-    int allCoreBoss = jeu.getConstBoss().getMaxLife();
+    int coreBoss = jeu.getConstBossColere().getLife();
+    int allCoreBoss = jeu.getConstBossColere().getMaxLife();
     if (jeu.getIndex()==6){
         for (int i = 0; i < coreBoss; ++i) {
             im_heartb.draw(renderer, 960 - (i + 1) * (currentSpriteSize + 10), 10, currentSpriteSize, currentSpriteSize);

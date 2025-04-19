@@ -38,6 +38,7 @@ private:
     SDLSprite im_trap;
     SDLSprite im_warning;
     SDLSprite im_crane;
+    SDLSprite im_crane_r;
     SDLSprite im_door;
     SDLSprite im_miror;
     SDLSprite im_piece;

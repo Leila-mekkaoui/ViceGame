@@ -367,6 +367,7 @@ void Map::Pattern4Lvl1(time_t start) {
 //---------------------NIVEAU 3 (boss colere)-----------------------
 
 void Map::setTrapLvl3(time_t start) {
+    srand(time(NULL));
     time_t current_time = time(NULL) - start;
     int xrand;
     int yrand;
@@ -394,10 +395,9 @@ void Map::setTrapLvl3(time_t start) {
             break;
         }
     } while ((!(xrand == 22 && yrand == 10) && !(xrand == 23 && (yrand == 8 || yrand == 9 || yrand == 10)) && !(xrand == 24 && yrand == 10))); // coordo boss
-
     if (current_time % 5 == 0) { // toutes les 5 secondes
         // prends les coordonnée pr un squelette aléatoirement
-        srand(time(NULL));
+        
         int skelet_x = rand() % (m_dimx - 5) + 2;
         int skelet_y = rand() % (m_dimy - 5) + 2;
 
@@ -427,6 +427,8 @@ void Map::setTrapLvl3(time_t start) {
 }
 
 
+void Map::ClearBossFinal() {}
+
 
 
 void Map::ClearBossNiveau3() {
@@ -444,7 +446,13 @@ void Map::ClearBossNiveau3() {
 
 //---------------------NIVEAU FINAL -----------------------
 
-void Map::finalboss_traps(time_t start) {
+void Map::setSkeletFinalAdded(bool added) {
+    skeletFinalAdded = added;
+}
+
+
+void Map::finalboss_traps(time_t start, int phase) {
+    srand(time(NULL));
     time_t current_time = time(NULL) - start;
     int time_mod = current_time % 3;
     if (time_mod == 0) {
@@ -469,6 +477,18 @@ void Map::finalboss_traps(time_t start) {
             setTrap(tab_traps_final[i][0], tab_traps_final[i][1]);
             temp_final = true;
         }
+    }
+    if (!skeletFinalAdded) {
+        for (int i = 0; i<phase; i++) {
+            int skelet_x;
+            int skelet_y;
+            do {
+                skelet_x = rand() % (m_dimx - 2) + 1;
+                skelet_y = rand() % (m_dimy - 2) + 1;
+            } while (skelet_x > 12 && skelet_y > 7 && skelet_x < 18 && skelet_y < 13);
+            setSkelet(skelet_x, skelet_y);
+        }
+        skeletFinalAdded = true;
     }
 }
 

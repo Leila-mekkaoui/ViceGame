@@ -73,12 +73,17 @@ public:
     void Pattern3Lvl1(time_t start);
     void Pattern4Lvl1(time_t start);
 
-    void finalboss_traps(time_t start);
+    void finalboss_traps(time_t start, int phase);
     int tab_traps_final[5][2];
     bool temp_final = true;
-
+    void ClearBossFinal();
+    bool skeletFinalAdded = false;
     void setTrapLvl3(time_t start);
     void ClearBossNiveau3();
+
+    void setSkeletFinalAdded(bool added);
+
+    
     /**
      * @brief Vérifie si la position spécifiée est valide pour le personnage.
      * @param x Coordonnée x de la position.

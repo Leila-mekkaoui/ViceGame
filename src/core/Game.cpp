@@ -94,7 +94,7 @@ void Game::automaticActions()
     else if (mapIndex == 9) {
         guideFinal();
         final(start, current_time, map);
-        map.finalboss_traps(start);
+        map.finalboss_traps(start, final_phase);
     }
 
 }
@@ -104,12 +104,13 @@ void Game::automaticActions()
 void Game::reset() {
     ply.reset();
     srand(time(NULL));
-    mapIndex = 3;
+    mapIndex = 8;
     itemsCollected = 0;
-    final_phase = 0;
+    final_phase = 1;
     temp = false;
     guideExit = false;
-    bossCleared = false;
+    bossFinalCleared = false;
+    bossColereCleared = false;
     
 
     maps.clear();
@@ -149,22 +150,23 @@ void Game::final(time_t start, time_t current_time, Map& map){
         monsterFinal1 = Mob(20, 5);
         monsterFinal2 = Mob(10, 5);
         monsterFinal3 = Mob(15, 15);
+        setLifeBoss(boss_final, 3);
+        nb_skelet_final = final_phase;
         mobPresent = true;
     }
 
 
-    if ((current_time-start)%10 == 0) {
-        if (final_phase_added == false){
-            final_phase++;
-            final_phase_added = true;
-            monsterFinal1.setX(20);
-            monsterFinal1.setY(5);
-            monsterFinal2.setX(10);
-            monsterFinal2.setY(5);
-            monsterFinal3.setX(15);
-            monsterFinal3.setY(15);
-        }
+    if (final_phase_added == true){
+        final_phase_added = false;
+        map.setSkeletFinalAdded(false);
+        monsterFinal1.setX(20);
+        monsterFinal1.setY(5);
+        monsterFinal2.setX(10);
+        monsterFinal2.setY(5);
+        monsterFinal3.setX(15);
+        monsterFinal3.setY(15);
     }
+    
     else if ((current_time-start)%10 == 2) {
         final_phase_added = false;
     }
@@ -189,7 +191,31 @@ void Game::final(time_t start, time_t current_time, Map& map){
         looseLife();
         time_between_life_lose = current_time;
     }
+
+    if (map.isOnSkelet(ply.getX(), ply.getY())) {
+        map.setSpace(ply.getX(), ply.getY());
+        nb_skelet_final--;
+        if (nb_skelet_final == 0) {
+            setLifeBoss(boss_final, getLifeBoss(boss_final) - 1);
+            cout << "Dégat restant : " << getLifeBoss(boss_final) << endl;
+            final_phase++;
+            nb_skelet_final = final_phase;
+            final_phase_added = true;
+        }
+        if (getLifeBoss(boss_final) <= 0) {
+            cout << "YOU WIN" << endl;
+            setBossDefeated(boss_final);
+        }
+    }
+    if (getBossDefeated(boss_final) && !bossFinalCleared) {
+        cerr << "Nettoyage du boss niveau 3" << endl;
+        map.ClearBossFinal();
+        bossFinalCleared = true;
+        mobPresent = false;
+    }
 }
+
+
 
 //---------------------MOUVEMENT DU GUIDE EN FCT DE LA SITUATION-----------------------
 void Game::guideToPlayer(){
@@ -266,13 +292,13 @@ void Game::Level2(time_t current_time, Map& map) {
 void Game::Level3(time_t start) {
 
     if (!mobPresent) {
-        setLifeBoss(1); // init la vie du boss une seule fois
+        setLifeBoss(boss_colere, 1); // init la vie du boss une seule fois
         mobPresent = true;
     }
 
     Map& activeMap = maps[mapIndex];
 
-    if (!getBossDefeated()){
+    if (!getBossDefeated(boss_colere)){
         activeMap.setTrapLvl3(start);
     }
 
@@ -280,19 +306,20 @@ void Game::Level3(time_t start) {
         cout << "dégats mis" << endl;
         activeMap.setSpace(ply.getX(), ply.getY());
 
-        setLifeBoss(getLifeBoss() - 1);
-        cout << "Dégat restant : " << getLifeBoss() << endl;
+        setLifeBoss(boss_colere, getLifeBoss(boss_colere) - 1);
+        cout << "Dégat restant : " << getLifeBoss(boss_colere) << endl;
 
-        if (getLifeBoss() <= 0) {
+        if (getLifeBoss(boss_colere) <= 0) {
             cout << "YOU WIN" << endl;
-            setBossDefeated();
+            setBossDefeated(boss_colere);
         }
     }
 
-    if (getBossDefeated() && !bossCleared) {
+    if (getBossDefeated(boss_colere) && !bossColereCleared) {
         cerr << "Nettoyage du boss niveau 3" << endl;
         activeMap.ClearBossNiveau3();
-        bossCleared = true;
+        bossColereCleared = true;
+        mobPresent = false;
     }
 }
 
@@ -321,17 +348,17 @@ void Game::gainlife(){
     }
 }
 
-void Game::setLifeBoss(int L) {
+void Game::setLifeBoss(Boss& boss, int L) {
     boss.setLife(L);
 }
-int Game::getLifeBoss() const {
+int Game::getLifeBoss(Boss& boss) const {
     return boss.getLife();
 }
-void Game::setBossDefeated() {
+void Game::setBossDefeated(Boss& boss) {
     boss.setDefeated(true);
 }
 
-bool Game::getBossDefeated() const {
+bool Game::getBossDefeated(const Boss& boss) const {
     return boss.isDefeated();
 }
 
