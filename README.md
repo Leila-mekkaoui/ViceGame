@@ -1,4 +1,4 @@
-# ViceGameLIFAPCD
+# Vice
 
 Le joueur incarne Leonardo, un personnage qui se réveille dans un monde ravagé par un virus mystérieux : Le Vice. Pour découvrir la vérité, il devra affronter différentes incarnations des 7 péchés capitaux, chacune proposant une épreuve unique inspirée de son vice.  
 Le jeu mêle exploration, combat et résolution d’énigmes.
@@ -12,6 +12,19 @@ Le jeu mêle exploration, combat et résolution d’énigmes.
   - **STROOBANT ELIE** : p2306468  
 
 ---
+
+## Fonctionnalités
+
+- Déplacements (droite, gauche, saut, dash dans plusieurs directions)
+- Attaque avec de multiples armes
+- Plusieurs monstres différents
+- Plusieurs salles
+- Plusieurs zones
+- Un système de sauvegarde et de progression
+- Options complètes (son et volume, contrôles, graphismes)
+- Barre de vie
+- Animations
+- Effets visuels
 
 ## Manuel d'utilisation de l'application
 
@@ -88,7 +101,6 @@ Pour compiler et exécuter le projet, assurez-vous d'avoir les bibliothèques et
 
 5. **Autres outils :**
    - `git` : Gestion de version (optionnel pour cloner le projet).
-   - `cmake` : Optionnel si vous souhaitez utiliser un autre système de build.
 
 ---
 
@@ -97,4 +109,5 @@ Pour compiler et exécuter le projet, assurez-vous d'avoir les bibliothèques et
 Pour installer les dépendances nécessaires, exécutez les commandes suivantes dans un terminal :
 ```bash
 sudo apt update
-sudo apt install g++ make libsdl2-dev libsdl2-image-dev libsdl2-ttf-dev libsdl2-mixer-dev doxygen graphviz
+sudo apt install g++ make libsdl2-dev libsdl2-image-dev libsdl2-ttf-dev libsdl2-mixer-dev doxygen graphviz mesa-utils libgl1-mesa-dri
+

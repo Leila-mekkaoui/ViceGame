@@ -116,6 +116,9 @@ SDLGame::SDLGame() : jeu()
         exit(1);
     }
 
+    // Charger l'animation des crédits
+    creditSprite.loadAnimation("assets/credits_frames", renderer);
+
     // // SONS
     // if (withSound)
     // {
@@ -156,6 +159,7 @@ SDLGame::~SDLGame() {
 void SDLGame::cleanSprites() {
     im_player = SDLSprite();
     im_background = SDLSprite();
+    creditSprite = SDLSprite();
 
     im_trap = SDLSprite();
     im_warning = SDLSprite();
@@ -191,9 +195,28 @@ void SDLGame::cleanSprites() {
 
 void SDLGame::sdlDisplay()
 {
-
     if (jeu.getGameFinished()) {
+        static bool animationLoaded = false;
+        
+        // Charger l'animation une seule fois
+        if (!animationLoaded) {
+            creditSprite.loadAnimation("assets/credits_frames", renderer);
+            animationLoaded = true;
+        }
 
+        // Mettre à jour et afficher l'animation
+        creditSprite.updateAnimation();
+        
+        // Obtenir la taille de la fenêtre
+        int windowWidth, windowHeight;
+        SDL_GetWindowSize(window, &windowWidth, &windowHeight);
+        
+        // Afficher l'animation en plein écran
+        creditSprite.drawAnimation(renderer, 0, 0, windowWidth, windowHeight);
+        
+        // S'assurer que le rendu est effectué
+        SDL_RenderPresent(renderer);
+        return;
     }
 
     // fond selon la carte

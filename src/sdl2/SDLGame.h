@@ -34,6 +34,7 @@ private:
 
     SDLSprite im_player;
     SDLSprite im_background;
+    SDLSprite creditSprite;
 
     SDLSprite im_trap;
     SDLSprite im_warning;
@@ -64,6 +65,7 @@ private:
     SDLSprite im_arch;
     SDLSprite im_cavalier;
     SDLSprite im_farmer;
+
 
     std::set<std::pair<int, int>> collectedObjects;
     std::map<std::pair<int, int>, int> objectTypes;  
