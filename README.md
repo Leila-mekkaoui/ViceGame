@@ -108,4 +108,16 @@ Pour installer les dépendances nécessaires, exécutez les commandes suivantes 
 ```bash
 sudo apt update
 sudo apt install g++ make libsdl2-dev libsdl2-image-dev libsdl2-ttf-dev libsdl2-mixer-dev doxygen graphviz mesa-utils libgl1-mesa-dri
+```
+### Installation des dépendances sous Windows pour txt
+
+Pour installer les dépendances nécessaires, exécutez les commandes suivantes dans un terminal :
+```bash
+Set-ExecutionPolicy Bypass -Scope Process -Force
+[System.Net.ServicePointManager]::SecurityProtocol = [System.Net.ServicePointManager]::SecurityProtocol -bor 3072
+iex ((New-Object System.Net.WebClient).DownloadString('https://community.chocolatey.org/install.ps1'))
+choco install make
+choco install mingw -y
+
+
 
