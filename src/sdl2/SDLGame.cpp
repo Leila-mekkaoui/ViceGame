@@ -46,14 +46,6 @@ SDLGame::SDLGame() : jeu()
         exit(1);
     }
 
-    // Initialisation de SDL_mixer pour l'audio
-    if (Mix_OpenAudio(44100, MIX_DEFAULT_FORMAT, 2, 2048) < 0)
-    {
-        cout << "Erreur lors de l'initialisation de SDL_mixer : " << Mix_GetError() << endl;
-        SDL_Quit();
-        exit(1);
-    }
-
     int imgFlags = IMG_INIT_PNG | IMG_INIT_JPG;
     if (!(IMG_Init(imgFlags) & imgFlags))
     {
@@ -124,18 +116,22 @@ SDLGame::SDLGame() : jeu()
         exit(1);
     }
 
-    // Chargement du son de fond
-    sound = Mix_LoadWAV("assets/son/son.wav");
-    if (sound == nullptr) {
-        cout << "Erreur lors du chargement du son de fond : " << Mix_GetError() << endl;
-        SDL_Quit();
-        exit(1);
-    }
-    
-    // Lecture du son en boucle (-1 signifie boucle infinie)
-    if (Mix_PlayChannel(-1, sound, -1) < 0) {
-        cout << "Erreur lors de la lecture du son : " << Mix_GetError() << endl;
-    }
+
+
+
+    // // SONS
+    // if (withSound)
+    // {
+    //     sound = Mix_LoadWAV("assets/son.wav");
+    //     if (sound == nullptr)
+    //         sound = Mix_LoadWAV("../assets/son.wav");
+    //     if (sound == nullptr)
+    //     {
+    //         cout << "Failed to load son.wav! SDL_mixer Error: " << Mix_GetError() << endl;
+    //         SDL_Quit();
+    //         exit(1);
+    //     }
+    // }
 }
 
 SDLGame::~SDLGame() {
@@ -157,12 +153,6 @@ SDLGame::~SDLGame() {
 
     TTF_Quit();
     IMG_Quit();
-    
-    // Arrêt et nettoyage de SDL_mixer
-    Mix_HaltChannel(-1);
-    Mix_FreeChunk(sound);
-    Mix_CloseAudio();
-    
     SDL_Quit();
 }
 
@@ -311,31 +301,17 @@ void SDLGame::sdlDisplay()
         
     SDL_RenderCopy(renderer, im_background.getTexture(), nullptr, &rectBackground);
 
+    
     // if (!animationLoaded_idle_panda) {
-    //     cout << "Chargement de l'animation idle_panda..." << endl;
     //     idle_pandaSprite.loadAnimation("assets/idle_panda_frames", renderer);
     //     animationLoaded_idle_panda = true;
-
-    //     // Vérification de la texture
-    //     SDL_Texture* pandaTexture = idle_pandaSprite.getTexture();
-    //     if (pandaTexture == nullptr) {
-    //         cout << "ERREUR: La texture de idle_panda n'a pas été chargée correctement." << endl;
-    //     } else {
-    //         int width, height;
-    //         SDL_QueryTexture(pandaTexture, nullptr, nullptr, &width, &height);
-    //         cout << "Animation idle_panda chargée avec succès. Dimensions: " << width << "x" << height << endl;
-    //     }
     // }
-    if (!animationLoaded_idle_panda) {
-        idle_pandaSprite.loadAnimation("assets/idle_panda_frames", renderer);
-        animationLoaded_idle_panda = true;
-    }
 
-    idle_pandaSprite.updateAnimation();
-    cout << "Animation idle_panda mise à jour." << endl;
+    // idle_pandaSprite.updateAnimation();
 
-    idle_pandaSprite.drawAnimation(renderer, 0, 0, 100, 100);
-    cout << "Animation idle_panda dessinée à la position (100, 100)." << endl;
+
+    // idle_pandaSprite.drawAnimation(renderer, 0, 0, 100, 100);
+
 
     
 
