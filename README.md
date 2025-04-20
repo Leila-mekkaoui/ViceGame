@@ -1,4 +1,4 @@
-# ViceGameLIFAPCD
+# Vice
 
 Le joueur incarne Leonardo, un personnage qui se réveille dans un monde ravagé par un virus mystérieux : Le Vice. Pour découvrir la vérité, il devra affronter différentes incarnations des 7 péchés capitaux, chacune proposant une épreuve unique inspirée de son vice.  
 Le jeu mêle exploration, combat et résolution d’énigmes.
@@ -12,6 +12,17 @@ Le jeu mêle exploration, combat et résolution d’énigmes.
   - **STROOBANT ELIE** : p2306468  
 
 ---
+
+## Fonctionnalités
+
+- Déplacements (droite, gauche, haut, bas, dans plusieurs directions)
+- Plusieurs monstres différents
+- Plusieurs salles
+- Plusieurs zones
+- Barre de vie
+- Animations
+- Effets visuels
+- Histoire
 
 ## Manuel d'utilisation de l'application
 
@@ -88,7 +99,6 @@ Pour compiler et exécuter le projet, assurez-vous d'avoir les bibliothèques et
 
 5. **Autres outils :**
    - `git` : Gestion de version (optionnel pour cloner le projet).
-   - `cmake` : Optionnel si vous souhaitez utiliser un autre système de build.
 
 ---
 
@@ -97,4 +107,17 @@ Pour compiler et exécuter le projet, assurez-vous d'avoir les bibliothèques et
 Pour installer les dépendances nécessaires, exécutez les commandes suivantes dans un terminal :
 ```bash
 sudo apt update
-sudo apt install g++ make libsdl2-dev libsdl2-image-dev libsdl2-ttf-dev libsdl2-mixer-dev doxygen graphviz
+sudo apt install g++ make libsdl2-dev libsdl2-image-dev libsdl2-ttf-dev libsdl2-mixer-dev doxygen graphviz mesa-utils libgl1-mesa-dri
+```
+### Installation des dépendances sous Windows pour txt
+
+Pour installer les dépendances nécessaires, exécutez les commandes suivantes dans un terminal :
+```bash
+Set-ExecutionPolicy Bypass -Scope Process -Force
+[System.Net.ServicePointManager]::SecurityProtocol = [System.Net.ServicePointManager]::SecurityProtocol -bor 3072
+iex ((New-Object System.Net.WebClient).DownloadString('https://community.chocolatey.org/install.ps1'))
+choco install make
+choco install mingw -y
+
+
+
