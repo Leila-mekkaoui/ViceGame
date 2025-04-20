@@ -15,16 +15,14 @@ Le jeu mêle exploration, combat et résolution d’énigmes.
 
 ## Fonctionnalités
 
-- Déplacements (droite, gauche, saut, dash dans plusieurs directions)
-- Attaque avec de multiples armes
+- Déplacements (droite, gauche, haut, bas, dans plusieurs directions)
 - Plusieurs monstres différents
 - Plusieurs salles
 - Plusieurs zones
-- Un système de sauvegarde et de progression
-- Options complètes (son et volume, contrôles, graphismes)
 - Barre de vie
 - Animations
 - Effets visuels
+- Histoire
 
 ## Manuel d'utilisation de l'application
 
