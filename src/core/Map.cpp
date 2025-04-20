@@ -484,7 +484,7 @@ void Map::finalboss_traps(time_t start, int phase) {
                 do {
                     x = rand() % 28 + 1;
                     y = rand() % 17 + 2;
-                } while ((x > 12 && y > 7 && x < 18 && y < 13) || isOnTrap(x, y) || isOnSkull(x, y));
+                } while ((x > 12 && y > 7 && x < 18 && y < 13) || isOnTrap(x, y) || isOnSkull(x, y) || isOnWall(x, y));
                 tab_traps_final[i][0] = x;
                 tab_traps_final[i][1] = y;
             }
