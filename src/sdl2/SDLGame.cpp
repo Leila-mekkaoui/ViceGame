@@ -46,6 +46,14 @@ SDLGame::SDLGame() : jeu()
         exit(1);
     }
 
+    // Initialisation de SDL_mixer pour l'audio
+    if (Mix_OpenAudio(44100, MIX_DEFAULT_FORMAT, 2, 2048) < 0)
+    {
+        cout << "Erreur lors de l'initialisation de SDL_mixer : " << Mix_GetError() << endl;
+        SDL_Quit();
+        exit(1);
+    }
+
     int imgFlags = IMG_INIT_PNG | IMG_INIT_JPG;
     if (!(IMG_Init(imgFlags) & imgFlags))
     {
@@ -116,22 +124,18 @@ SDLGame::SDLGame() : jeu()
         exit(1);
     }
 
-
-
-
-    // // SONS
-    // if (withSound)
-    // {
-    //     sound = Mix_LoadWAV("assets/son.wav");
-    //     if (sound == nullptr)
-    //         sound = Mix_LoadWAV("../assets/son.wav");
-    //     if (sound == nullptr)
-    //     {
-    //         cout << "Failed to load son.wav! SDL_mixer Error: " << Mix_GetError() << endl;
-    //         SDL_Quit();
-    //         exit(1);
-    //     }
-    // }
+    // Chargement du son de fond
+    sound = Mix_LoadWAV("assets/son/son.wav");
+    if (sound == nullptr) {
+        cout << "Erreur lors du chargement du son de fond : " << Mix_GetError() << endl;
+        SDL_Quit();
+        exit(1);
+    }
+    
+    // Lecture du son en boucle (-1 signifie boucle infinie)
+    if (Mix_PlayChannel(-1, sound, -1) < 0) {
+        cout << "Erreur lors de la lecture du son : " << Mix_GetError() << endl;
+    }
 }
 
 SDLGame::~SDLGame() {
@@ -153,6 +157,12 @@ SDLGame::~SDLGame() {
 
     TTF_Quit();
     IMG_Quit();
+    
+    // Arrêt et nettoyage de SDL_mixer
+    Mix_HaltChannel(-1);
+    Mix_FreeChunk(sound);
+    Mix_CloseAudio();
+    
     SDL_Quit();
 }
 
