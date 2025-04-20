@@ -191,6 +191,11 @@ void SDLGame::cleanSprites() {
 
 void SDLGame::sdlDisplay()
 {
+
+    if (jeu.getGameFinished()) {
+
+    }
+
     // fond selon la carte
     int mapID = jeu.getActive().getIdentifiant();
     switch (mapID) {
@@ -468,13 +473,13 @@ void SDLGame::sdlDisplay()
         currentSpriteSize 
     };
 
-    if (jeu.getIndex() < 8 || jeu.getBossDefeated(jeu.getConstBossFinal())) {
-        SDL_RenderCopy(renderer, im_guideb.getTexture(), nullptr, &rectGuide);
-    } else if (jeu.getIndex() <10) {
-        if(jeu.getGuideExit() == false) {
+    if(jeu.getGuideExit() == false){
+        if (jeu.getIndex() < 8 || (jeu.getBossDefeated(jeu.getConstBossFinal()))) {
+            SDL_RenderCopy(renderer, im_guideb.getTexture(), nullptr, &rectGuide);
+        } 
+        else if (jeu.getIndex() <10) {
             SDL_RenderCopy(renderer, im_guidem.getTexture(), nullptr, &rectGuide);
         }
-
     }
     // Afficher les coeurs du boss
 

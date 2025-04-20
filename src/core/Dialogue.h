@@ -7,6 +7,10 @@
 class Dialogue {
 private:
     std::vector<std::string> dialogues; /**< @brief Vecteur pour stocker les dialogues */
+    int currentDialogueIndex; /**< @brief Index du dialogue actuel */
+    int currentCharIndex; /**< @brief Index du caractère actuel dans le dialogue */
+    std::string currentText; /**< @brief Texte actuellement affiché */
+    bool isActive; /**< @brief Indique si un dialogue est actuellement affiché */
 
 public:
     /**
@@ -58,9 +62,25 @@ public:
     bool loadFromJson(const std::string &filename, int mapIndex);
 
     /**
+     * @brief Marque le dialogue actuel comme lu et passe au suivant
+     */
+    void markCurrentDialogueAsRead();
+
+    /**
+     * @brief Vérifie si tous les dialogues ont été lus
+     * @return true si tous les dialogues ont été lus, false sinon
+     */
+    bool areAllDialoguesRead() const;
+
+    /**
      * @brief Effectue un test de régression sur la classe Dialogue
      */
     void static testRegressionDialogue();
+
+    /**
+     * @brief Met à jour l'état du dialogue
+     */
+    void update();
 
 };
 

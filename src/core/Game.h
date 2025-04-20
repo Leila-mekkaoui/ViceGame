@@ -48,6 +48,7 @@ private:
     int last_x_ply = 1;
     int last_y_ply = 1;
     Dialogue dialogue; // Add a Dialogue object to manage dialogues
+    bool gameFinished = false; /**< @brief Indique si le jeu est terminé */
 public:
     /**
      * @brief Constructeur du Jeu
@@ -301,7 +302,30 @@ public:
      */
     void loadDialoguesForMap(int mapIndex);
 
+    /**
+     * @brief Gagne une vie
+     */
     void gainlife();
+
+    void endGame();
+
+    /**
+     * @brief Vérifie si tous les dialogues ont été lus
+     * @return true si tous les dialogues ont été lus, false sinon
+     */
+    bool areAllDialoguesRead() const;
+
+    /**
+     * @brief Vérifie si le jeu est terminé
+     * @return true si le jeu est terminé, false sinon
+     */
+    void isGameFinished();
+
+    /**
+     * @brief Vérifie si le jeu est terminé
+     * @return true si le jeu est terminé, false sinon
+     */
+    bool getGameFinished() const;
 };
 
 inline const Player &Game::getConstPly() const {return ply;}

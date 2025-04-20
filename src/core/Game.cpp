@@ -95,6 +95,13 @@ void Game::automaticActions()
         final(start, current_time, map);
     }
 
+    if (mapIndex == 9){
+        isGameFinished();
+    }
+
+    if(getGameFinished()){
+        endGame();
+    }
 }
 
 //---------------------RESET DU JEU-----------------------
@@ -102,7 +109,7 @@ void Game::automaticActions()
 void Game::reset() {
     ply.reset();
     srand(time(NULL));
-    mapIndex = 4;
+    mapIndex = 8;
     itemsCollected = 0;
     final_phase = 1;
     temp = false;
@@ -140,6 +147,7 @@ void Game::playerLifeManagement() {
         ply.setIsDead(false);
     }
 }
+
 
 //---------------------Niveau Final-----------------------
 void Game::final(time_t start, time_t current_time, Map& map){
@@ -237,7 +245,7 @@ void Game::guideVillage(){
     guide.moveToPosition(maps[mapIndex], 14, 9);
     guide.moveToPosition(maps[mapIndex], 30, 7);
 
-    if (guide.getX() == 30 && guide.getY() == 7) {
+    if (guide.getX() == 30) {
         guideExit = true;
     }
 }
@@ -331,6 +339,7 @@ void Game::switchMap() {
         loadDialoguesForMap(mapIndex);
         gainlife();
         mobPresent = false;
+        cout << "mapIndex : " << mapIndex << endl;
     }
 }
 
@@ -362,6 +371,26 @@ Map Game::getActive() const
 {
     return maps[mapIndex];
 }
+
+bool Game::areAllDialoguesRead() const {
+    return (dialogue.getDialogueCount() == 0 && getBossDefeated(boss_final));
+}
+
+void Game::isGameFinished(){
+    if (areAllDialoguesRead()) {
+        gameFinished = true;
+    }
+}
+
+bool Game::getGameFinished() const {
+    return gameFinished;
+}
+
+void Game::endGame(){
+        guideExit = true;
+}
+
+
 
 
 //---------------------TEST DE REGRESSION-----------------------

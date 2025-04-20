@@ -7,8 +7,8 @@ using namespace std;
 
 using namespace rapidjson;
 
-Dialogue::Dialogue() {
-    
+Dialogue::Dialogue() : currentDialogueIndex(0), currentCharIndex(0), isActive(false) {
+    dialogues.clear();
 }
 
 Dialogue::~Dialogue() {
@@ -70,6 +70,29 @@ bool Dialogue::loadFromJson(const string &filename, int mapIndex) {
     } else {
         cerr << "Erreur : Clé " << key << " introuvable dans le fichier JSON." << endl;
         return false;
+    }
+}
+
+void Dialogue::markCurrentDialogueAsRead() {
+    if (static_cast<size_t>(currentDialogueIndex) < dialogues.size()) {
+        dialogues.erase(dialogues.begin() + currentDialogueIndex);
+    }
+}
+
+bool Dialogue::areAllDialoguesRead() const {
+    return dialogues.empty();
+}
+
+void Dialogue::update() {
+    if (isActive && static_cast<size_t>(currentDialogueIndex) < dialogues.size()) {
+        if (static_cast<size_t>(currentCharIndex) < dialogues[currentDialogueIndex].length()) {
+            currentCharIndex++;
+            currentText = dialogues[currentDialogueIndex].substr(0, currentCharIndex);
+        } else {
+            // Le dialogue est terminé, on le marque comme lu
+            markCurrentDialogueAsRead();
+            isActive = false;
+        }
     }
 }
 
