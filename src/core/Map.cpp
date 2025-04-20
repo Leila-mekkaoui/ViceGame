@@ -372,9 +372,8 @@ void Map::setTrapLvl3(time_t start) {
     int xrand;
     int yrand;
 
-    //static bool trapOn = false;
-
     do { // place des traps aléatoirement
+        for(int i =0;i<1;i++){
         xrand = rand() % (m_dimx - 2) + 1;
         yrand = rand() % (m_dimy - 2) + 1;
 
@@ -394,8 +393,10 @@ void Map::setTrapLvl3(time_t start) {
             setTrap(xrand, yrand);
             break;
         }
+    }
     } while ((!(xrand == 22 && yrand == 10) && !(xrand == 23 && (yrand == 8 || yrand == 9 || yrand == 10)) && !(xrand == 24 && yrand == 10))); // coordo boss
-    if (current_time % 5 == 0) { // toutes les 5 secondes
+
+    if (current_time % 3 == 0) { // Réduction de l'intervalle de 5 à 3
         // prends les coordonnée pr un squelette aléatoirement
         
         int skull_x = rand() % (m_dimx - 5) + 2;
@@ -416,11 +417,11 @@ void Map::setTrapLvl3(time_t start) {
         setSkull(skull_x, skull_y);
     }
 
-    if (current_time % 5 == 3) { // toutes les 5 secondes (débute à 3s)
+    if (current_time % 6 == 2) { // Réduction de l'intervalle de 5 à 3
         for (int x = 0; x < m_dimx; ++x) {
             for (int y = 0; y < m_dimy; ++y) {
                 if (isOnSkull(x, y) || isOnTrap(x, y)) setSpace(x, y);
-                //clear le piege ensuite
+                //clear le piege ensuitejuste 
             }
         }
     }
