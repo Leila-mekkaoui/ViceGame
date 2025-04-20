@@ -2,6 +2,7 @@
 #include <cstring>
 #include <iostream>
 #include <cassert>
+#include <algorithm>
 using namespace std;
 
 SDLSprite::SDLSprite() : m_surface(nullptr), m_texture(nullptr), m_hasChanged(false)
@@ -20,7 +21,14 @@ SDLSprite::~SDLSprite()
         SDL_DestroyTexture(m_texture);
         m_texture = nullptr;
     }
-    
+
+    // Nettoyer les frames d'animation
+    for (auto frame : animationFrames) {
+        if (frame != nullptr) {
+            SDL_DestroyTexture(frame);
+        }
+    }
+    animationFrames.clear();
 }
 
 SDLSprite::SDLSprite(const SDLSprite &im)
@@ -152,6 +160,108 @@ void SDLSprite::draw(SDL_Renderer *renderer, int x, int y, int w, int h)
     }
 
     SDL_RenderCopy(renderer, m_texture, nullptr, &r);
+}
+
+void SDLSprite::loadAnimation(const std::string& folderPath, SDL_Renderer* renderer) {
+    std::cout << "Tentative de chargement de l'animation depuis : " << folderPath << std::endl;
+
+    // Nettoyer les frames existantes
+    for (auto frame : animationFrames) {
+        if (frame != nullptr) {
+            SDL_DestroyTexture(frame);
+        }
+    }
+    animationFrames.clear();
+    currentFrame = 0;
+    lastFrameTime = 0;
+
+    // Ouvrir le dossier
+    DIR* dir = opendir(folderPath.c_str());
+    if (!dir) {
+        std::cerr << "Erreur : Impossible d'ouvrir le dossier : " << folderPath << std::endl;
+        return;
+    }
+
+    // Lire les fichiers du dossier
+    std::vector<std::string> frameFiles;
+    struct dirent* entry;
+    while ((entry = readdir(dir)) != nullptr) {
+        std::string filename = entry->d_name;
+        if (filename != "." && filename != "..") {
+            frameFiles.push_back(folderPath + "/" + filename);
+        }
+    }
+    closedir(dir);
+
+    if (frameFiles.empty()) {
+        std::cerr << "Aucun fichier trouvé dans le dossier : " << folderPath << std::endl;
+        return;
+    }
+
+    // Trier les fichiers par ordre alphabétique
+    std::sort(frameFiles.begin(), frameFiles.end());
+
+    // Charger chaque frame
+    for (const auto& file : frameFiles) {
+        SDL_Surface* surface = IMG_Load(file.c_str());
+        if (!surface) {
+            std::cerr << "Erreur lors du chargement de l'image : " << file << " - " << IMG_GetError() << std::endl;
+            continue;
+        }
+
+        SDL_Texture* texture = SDL_CreateTextureFromSurface(renderer, surface);
+        SDL_FreeSurface(surface);
+
+        if (!texture) {
+            std::cerr << "Erreur lors de la création de la texture : " << SDL_GetError() << std::endl;
+            continue;
+        }
+
+        animationFrames.push_back(texture);
+    }
+
+    if (animationFrames.empty()) {
+        std::cerr << "Aucune frame d'animation n'a été chargée depuis : " << folderPath << std::endl;
+    } else {
+        std::cout << "Animation chargée : " << animationFrames.size() << " frames" << std::endl;
+    }
+}
+
+void SDLSprite::updateAnimation() {
+    if (animationFrames.empty()) {
+        std::cout << "Aucune frame d'animation disponible" << std::endl;
+        return;
+    }
+
+    Uint32 currentTime = SDL_GetTicks();
+    if (currentTime - lastFrameTime >= frameDelay) {
+        currentFrame = (currentFrame + 1) % animationFrames.size();
+        lastFrameTime = currentTime;
+        std::cout << "Frame mise à jour : " << currentFrame << "/" << animationFrames.size() 
+                  << " (temps écoulé : " << currentTime - lastFrameTime << "ms)" << std::endl;
+    }
+}
+
+void SDLSprite::drawAnimation(SDL_Renderer* renderer, int x, int y, int w, int h) {
+    if (animationFrames.empty() || currentFrame >= animationFrames.size()) {
+        return;
+    }
+
+    SDL_Texture* currentTexture = animationFrames[currentFrame];
+    if (!currentTexture) {
+        std::cout << "Erreur : texture de la frame courante invalide" << std::endl;
+        return;
+    }
+
+    // Créer le rectangle de destination
+    SDL_Rect destRect = {x, y, w, h};
+
+    // Effacer l'écran avant de dessiner
+    SDL_SetRenderDrawColor(renderer, 0, 0, 0, 255);
+    SDL_RenderClear(renderer);
+
+    // Dessiner la frame
+    SDL_RenderCopy(renderer, currentTexture, nullptr, &destRect);
 }
 
 void SDLSprite::testRegressionSprite()
