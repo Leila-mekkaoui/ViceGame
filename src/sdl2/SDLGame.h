@@ -34,7 +34,6 @@ private:
 
     SDLSprite im_player;
     SDLSprite im_background;
-    SDLSprite creditSprite;
 
     SDLSprite im_trap;
     SDLSprite im_warning;
@@ -66,6 +65,10 @@ private:
     SDLSprite im_cavalier;
     SDLSprite im_farmer;
 
+    bool animationLoaded_credits = false;
+    bool animationLoaded_idle_panda = false;
+    SDLSprite creditSprite;
+    SDLSprite idle_pandaSprite;
 
     std::set<std::pair<int, int>> collectedObjects;
     std::map<std::pair<int, int>, int> objectTypes;  

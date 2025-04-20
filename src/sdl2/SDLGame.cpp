@@ -116,8 +116,8 @@ SDLGame::SDLGame() : jeu()
         exit(1);
     }
 
-    // Charger l'animation des crédits
-    creditSprite.loadAnimation("assets/credits_frames", renderer);
+
+
 
     // // SONS
     // if (withSound)
@@ -160,6 +160,7 @@ void SDLGame::cleanSprites() {
     im_player = SDLSprite();
     im_background = SDLSprite();
     creditSprite = SDLSprite();
+    idle_pandaSprite = SDLSprite();
 
     im_trap = SDLSprite();
     im_warning = SDLSprite();
@@ -195,17 +196,44 @@ void SDLGame::cleanSprites() {
 
 void SDLGame::sdlDisplay()
 {
+    // if (!animationLoaded_idle_panda) {
+    //     cout << "Chargement de l'animation idle_panda..." << endl;
+    //     idle_pandaSprite.loadAnimation("assets/idle_panda_frames", renderer);
+    //     animationLoaded_idle_panda = true;
+
+    //     // Vérification de la texture
+    //     SDL_Texture* pandaTexture = idle_pandaSprite.getTexture();
+    //     if (pandaTexture == nullptr) {
+    //         cout << "ERREUR: La texture de idle_panda n'a pas été chargée correctement." << endl;
+    //     } else {
+    //         int width, height;
+    //         SDL_QueryTexture(pandaTexture, nullptr, nullptr, &width, &height);
+    //         cout << "Animation idle_panda chargée avec succès. Dimensions: " << width << "x" << height << endl;
+    //     }
+    // }
+
+    // idle_pandaSprite.updateAnimation();
+    // cout << "Animation idle_panda mise à jour." << endl;
+
+    // idle_pandaSprite.drawAnimation(renderer, 0, 0, 100, 100);
+    // cout << "Animation idle_panda dessinée à la position (100, 100)." << endl;
+
     if (jeu.getGameFinished()) {
-        static bool animationLoaded = false;
+        
         
         // Charger l'animation une seule fois
-        if (!animationLoaded) {
-            creditSprite.loadAnimation("assets/credits_frames", renderer);
-            animationLoaded = true;
+        
+        if (!animationLoaded_credits) {
+            creditSprite.loadAnimation("assets/idle_panda_frames", renderer);
+            animationLoaded_credits = true;
         }
+
+        
+
 
         // Mettre à jour et afficher l'animation
         creditSprite.updateAnimation();
+        
         
         // Obtenir la taille de la fenêtre
         int windowWidth, windowHeight;
@@ -213,6 +241,7 @@ void SDLGame::sdlDisplay()
         
         // Afficher l'animation en plein écran
         creditSprite.drawAnimation(renderer, 0, 0, windowWidth, windowHeight);
+        
         
         // S'assurer que le rendu est effectué
         SDL_RenderPresent(renderer);
@@ -234,6 +263,9 @@ void SDLGame::sdlDisplay()
             break;
         case 5:
             SDL_SetRenderDrawColor(renderer, 23, 20, 36, 255); // boss final
+            break;
+        case 3:
+            SDL_SetRenderDrawColor(renderer, 117, 186, 246, 255); // boss final
             break;
         default:
             SDL_SetRenderDrawColor(renderer, 114, 117, 27, 255); // herbe
