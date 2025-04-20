@@ -87,9 +87,9 @@ SDLGame::SDLGame() : jeu()
     im_knight.loadFromFile("boss1.png", renderer);
     im_skeleton.loadFromFile("andrew.png", renderer);
     im_monster.loadFromFile("monster.png", renderer);
-    im_monsterFinal1.loadFromFile("monster.png", renderer);
-    im_monsterFinal2.loadFromFile("monster.png", renderer);
-    im_monsterFinal3.loadFromFile("monster.png", renderer);
+    im_monsterFinal1.loadFromFile("monster_final.png", renderer);
+    im_monsterFinal2.loadFromFile("monster_final.png", renderer);
+    im_monsterFinal3.loadFromFile("monster_final.png", renderer);
 
     im_guideb.loadFromFile("guideb.png", renderer);
     im_guidem.loadFromFile("guidem.png", renderer);
