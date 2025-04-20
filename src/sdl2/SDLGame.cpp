@@ -332,6 +332,10 @@ void SDLGame::sdlDisplay()
                         im_farmer.draw(renderer, offsetX + x * currentSpriteSize, offsetY + y * currentSpriteSize, currentSpriteSize, currentSpriteSize);
                         break;
                 }
+
+                if (ply.getX() == x && ply.getY() == y) {
+                    jeu.getDialogue().addDialogue("SAUVEZ NOUS LE GUIDE EST DEVENU FOU");
+                }
             }
                         
             
