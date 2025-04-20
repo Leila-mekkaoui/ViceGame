@@ -117,7 +117,7 @@ SDLGame::SDLGame() : jeu()
     }
 
     // Charger l'animation des crédits
-    creditSprite.loadAnimation("assets/credits-frames", renderer);
+    creditSprite.loadAnimation("assets/credits_frames", renderer);
 
     // // SONS
     // if (withSound)
