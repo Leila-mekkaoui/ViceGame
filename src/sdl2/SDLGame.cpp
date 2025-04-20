@@ -358,45 +358,43 @@ void SDLGame::sdlDisplay()
                         im_farmer.draw(renderer, offsetX + x * currentSpriteSize, offsetY + y * currentSpriteSize, currentSpriteSize, currentSpriteSize);
                         break;
                 }
-
-                // Vérifier si le joueur est proche du villageois actuel
-                if (ply.getX() == x && ply.getY() == y+1) {
-                    // Afficher un dialogue différent selon le type de villageois
-                    switch (villagerType) {
-                        case 1:
-                            jeu.getDialogue().addDialogue("L'arbalétrier : Nous avons besoin d'aide !");
-                            break;
-                        case 2:
-                            jeu.getDialogue().addDialogue("L'archer : Le guide est devenu fou !");
-                            break;
-                        case 3:
-                            jeu.getDialogue().addDialogue("Le cavalier : Sauvez-nous de ce cauchemar !");
-                            break;
-                        case 4:
-                            jeu.getDialogue().addDialogue("Le fermier : Nous sommes tous en danger !");
-                            break;
-                    }
-                }
             }
                         
             
         }
                 
-        // Effacer les dialogues seulement si le joueur n'est proche d'aucun villageois
+        // Vérifier si le joueur est devant un villageois
         bool isNearVillager = false;
         for (int x = 0; x < map.getDimX(); ++x) {
             for (int y = 0; y < map.getDimY(); ++y) {
                 if (map.getXY(x, y) == 'V' && ply.getX() == x && ply.getY() == y+1) {
                     isNearVillager = true;
+                    
+                    // Déterminer le type de villageois à cette position
+                    std::pair<int, int> position = {x, y};
+                    int villagerType = villagerTypes[position];
+                    
+                    // Charger des dialogues différents selon le type de villageois
+                    switch (villagerType) {
+                        case 1:
+                            jeu.loadDialoguesForMap(11);
+                            break;
+                        case 2:
+                            jeu.loadDialoguesForMap(12);
+                            break;
+                        case 3:
+                            jeu.loadDialoguesForMap(13);
+                            break;
+                        case 4:
+                            jeu.loadDialoguesForMap(14);
+                            break;
+                    }
                     break;
                 }
             }
             if (isNearVillager) break;
         }
-        
-        if (!isNearVillager) {
-            jeu.getDialogue().clearDialogues();
-        }
+
 
     SDL_Rect rectPlayer = { 
         offsetX + ply.getX() * currentSpriteSize, 
@@ -749,3 +747,5 @@ void SDLGame::testRegressionJeuSDL() {
 
     cout << "---------- Tous les tests de régression ont réussi ----------" << endl;
 }
+
+
