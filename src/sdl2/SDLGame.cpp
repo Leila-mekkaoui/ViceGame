@@ -356,9 +356,11 @@ void SDLGame::sdlDisplay()
                         break;
                 }
 
-                if (ply.getX() == x && ply.getY() == y) {
+                if (ply.getX() == x && ply.getY() == y+1) {
                     jeu.getDialogue().addDialogue("SAUVEZ NOUS LE GUIDE EST DEVENU FOU");
                 }
+                else if (ply.getX() != x && ply.getY() != y) {
+                    jeu.getDialogue().clearDialogues();}
             }
                         
             
