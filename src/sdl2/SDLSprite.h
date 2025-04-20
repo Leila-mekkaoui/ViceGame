@@ -20,9 +20,9 @@ private:
     bool m_hasChanged;
 
     std::vector<SDL_Texture*> animationFrames;
-    int currentFrame = 0;
+    size_t currentFrame;
     Uint32 lastFrameTime = 0;
-    Uint32 frameDelay = 50; // 50ms = 20 FPS
+    const Uint32 frameDelay = 100; // Délai entre les frames en millisecondes
 
     bool searchFileInDirectory(const std::string &dirPath, const std::string &filename, std::string &fullPath);
 

@@ -5,7 +5,7 @@
 #include <algorithm>
 using namespace std;
 
-SDLSprite::SDLSprite() : m_surface(nullptr), m_texture(nullptr), m_hasChanged(false)
+SDLSprite::SDLSprite() : m_surface(nullptr), m_texture(nullptr), m_hasChanged(false), currentFrame(0), lastFrameTime(0)
 {
 
 }
@@ -237,8 +237,6 @@ void SDLSprite::updateAnimation() {
     if (currentTime - lastFrameTime >= frameDelay) {
         currentFrame = (currentFrame + 1) % animationFrames.size();
         lastFrameTime = currentTime;
-        std::cout << "Frame mise à jour : " << currentFrame << "/" << animationFrames.size() 
-                  << " (temps écoulé : " << currentTime - lastFrameTime << "ms)" << std::endl;
     }
 }
 
