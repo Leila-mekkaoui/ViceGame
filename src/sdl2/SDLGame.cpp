@@ -196,27 +196,7 @@ void SDLGame::cleanSprites() {
 
 void SDLGame::sdlDisplay()
 {
-    // if (!animationLoaded_idle_panda) {
-    //     cout << "Chargement de l'animation idle_panda..." << endl;
-    //     idle_pandaSprite.loadAnimation("assets/idle_panda_frames", renderer);
-    //     animationLoaded_idle_panda = true;
-
-    //     // Vérification de la texture
-    //     SDL_Texture* pandaTexture = idle_pandaSprite.getTexture();
-    //     if (pandaTexture == nullptr) {
-    //         cout << "ERREUR: La texture de idle_panda n'a pas été chargée correctement." << endl;
-    //     } else {
-    //         int width, height;
-    //         SDL_QueryTexture(pandaTexture, nullptr, nullptr, &width, &height);
-    //         cout << "Animation idle_panda chargée avec succès. Dimensions: " << width << "x" << height << endl;
-    //     }
-    // }
-
-    // idle_pandaSprite.updateAnimation();
-    // cout << "Animation idle_panda mise à jour." << endl;
-
-    // idle_pandaSprite.drawAnimation(renderer, 0, 0, 100, 100);
-    // cout << "Animation idle_panda dessinée à la position (100, 100)." << endl;
+    
 
     if (jeu.getGameFinished()) {
         
@@ -224,7 +204,7 @@ void SDLGame::sdlDisplay()
         // Charger l'animation une seule fois
         
         if (!animationLoaded_credits) {
-            creditSprite.loadAnimation("assets/idle_panda_frames", renderer);
+            creditSprite.loadAnimation("assets/credits_frames", renderer);
             animationLoaded_credits = true;
         }
 
@@ -321,6 +301,34 @@ void SDLGame::sdlDisplay()
         
     SDL_RenderCopy(renderer, im_background.getTexture(), nullptr, &rectBackground);
 
+    // if (!animationLoaded_idle_panda) {
+    //     cout << "Chargement de l'animation idle_panda..." << endl;
+    //     idle_pandaSprite.loadAnimation("assets/idle_panda_frames", renderer);
+    //     animationLoaded_idle_panda = true;
+
+    //     // Vérification de la texture
+    //     SDL_Texture* pandaTexture = idle_pandaSprite.getTexture();
+    //     if (pandaTexture == nullptr) {
+    //         cout << "ERREUR: La texture de idle_panda n'a pas été chargée correctement." << endl;
+    //     } else {
+    //         int width, height;
+    //         SDL_QueryTexture(pandaTexture, nullptr, nullptr, &width, &height);
+    //         cout << "Animation idle_panda chargée avec succès. Dimensions: " << width << "x" << height << endl;
+    //     }
+    // }
+    if (!animationLoaded_idle_panda) {
+        idle_pandaSprite.loadAnimation("assets/idle_panda_frames", renderer);
+        animationLoaded_idle_panda = true;
+    }
+
+    idle_pandaSprite.updateAnimation();
+    cout << "Animation idle_panda mise à jour." << endl;
+
+    idle_pandaSprite.drawAnimation(renderer, 0, 0, 100, 100);
+    cout << "Animation idle_panda dessinée à la position (100, 100)." << endl;
+
+    
+
     int currentObjectType = 1;
 
     for (int x = 0; x < map.getDimX(); ++x){
@@ -390,43 +398,17 @@ void SDLGame::sdlDisplay()
                         im_farmer.draw(renderer, offsetX + x * currentSpriteSize, offsetY + y * currentSpriteSize, currentSpriteSize, currentSpriteSize);
                         break;
                 }
+
+                if (ply.getX() == x && ply.getY() == y+1) {
+                    jeu.getDialogue().addDialogue("SAUVEZ NOUS LE GUIDE EST DEVENU FOU");
+                }
+                else if (ply.getX() != x && ply.getY() != y) {
+                    jeu.getDialogue().clearDialogues();}
             }
                         
             
         }
                 
-        // Vérifier si le joueur est devant un villageois
-        bool isNearVillager = false;
-        for (int x = 0; x < map.getDimX(); ++x) {
-            for (int y = 0; y < map.getDimY(); ++y) {
-                if (map.getXY(x, y) == 'V' && ply.getX() == x && ply.getY() == y+1) {
-                    isNearVillager = true;
-                    
-                    // Déterminer le type de villageois à cette position
-                    std::pair<int, int> position = {x, y};
-                    int villagerType = villagerTypes[position];
-                    
-                    // Charger des dialogues différents selon le type de villageois
-                    switch (villagerType) {
-                        case 1:
-                            jeu.loadDialoguesForMap(11);
-                            break;
-                        case 2:
-                            jeu.loadDialoguesForMap(12);
-                            break;
-                        case 3:
-                            jeu.loadDialoguesForMap(13);
-                            break;
-                        case 4:
-                            jeu.loadDialoguesForMap(14);
-                            break;
-                    }
-                    break;
-                }
-            }
-            if (isNearVillager) break;
-        }
-
 
     SDL_Rect rectPlayer = { 
         offsetX + ply.getX() * currentSpriteSize, 
@@ -585,6 +567,15 @@ void SDLGame::sdlDisplay()
         im_heartd.draw(renderer, windowWidth - (i + 1) * (currentSpriteSize + 10) - 50, 35, currentSpriteSize, currentSpriteSize);
     }
 
+    // Dessiner le panda après tout le reste
+    // if (!animationLoaded_idle_panda) {
+    //     idle_pandaSprite.loadAnimation("assets/idle_panda_frames", renderer);
+    //     animationLoaded_idle_panda = true;
+    // }
+    // idle_pandaSprite.updateAnimation();
+    // idle_pandaSprite.drawAnimation(renderer, 100, 100, 200, 200); // Ajustez les coordonnées
+
+    // SDL_RenderPresent(renderer);
 }
 
 void SDLGame::sdlMenu() 
@@ -779,5 +770,3 @@ void SDLGame::testRegressionJeuSDL() {
 
     cout << "---------- Tous les tests de régression ont réussi ----------" << endl;
 }
-
-
