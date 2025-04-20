@@ -40,7 +40,7 @@ void txtDisplay(WinTXT &window, const Game &game, const Map &map)
         window.print(monster.getX(), monster.getY() + 1, 'B');
     }
 
-    if (game.getIndex() == 9){
+    if (game.getIndex() == 9 && game.getBossDefeated(game.getConstBossFinal())){
         window.print(monsterFinal1.getX(), monsterFinal1.getY() + 1, 'B');
         if (game.getFinalPhase() > 1){
             window.print(monsterFinal2.getX(), monsterFinal2.getY() + 1, 'B');
