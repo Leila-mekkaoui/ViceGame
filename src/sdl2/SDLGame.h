@@ -65,8 +65,8 @@ private:
     SDLSprite im_cavalier;
     SDLSprite im_farmer;
 
-    bool animationLoaded_credits = false;
-    bool animationLoaded_idle_panda = false;
+    bool animationsLoaded = false;
+    bool animationCreditsFinished = false;
     SDLSprite creditSprite;
     SDLSprite idle_pandaSprite;
 

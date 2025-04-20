@@ -199,29 +199,32 @@ void SDLGame::sdlDisplay()
     
 
     if (jeu.getGameFinished()) {
-        
-        
-        // Charger l'animation une seule fois
-        
-        if (!animationLoaded_credits) {
+        // Charger les animations une seule fois
+        if (!animationsLoaded) {
             creditSprite.loadAnimation("assets/credits_frames", renderer);
-            animationLoaded_credits = true;
+            idle_pandaSprite.loadAnimation("assets/idle_panda_frames", renderer);
+            animationsLoaded = true;
+            animationCreditsFinished = false;
         }
 
-        
-
-
-        // Mettre à jour et afficher l'animation
-        creditSprite.updateAnimation();
-        
-        
         // Obtenir la taille de la fenêtre
         int windowWidth, windowHeight;
         SDL_GetWindowSize(window, &windowWidth, &windowHeight);
-        
-        // Afficher l'animation en plein écran
-        creditSprite.drawAnimation(renderer, 0, 0, windowWidth, windowHeight);
-        
+
+        // Si les crédits ne sont pas terminés, les afficher
+        if (!animationCreditsFinished) {
+            creditSprite.updateAnimation();
+            creditSprite.drawAnimation(renderer, 0, 0, windowWidth, windowHeight);
+            
+            // Vérifier si c'est la dernière frame des crédits
+            if (creditSprite.getCurrentFrame() == creditSprite.getAnimationFrames().size() - 1) {
+                animationCreditsFinished = true;
+            }
+        } else {
+            // Une fois les crédits terminés, afficher le panda en boucle
+            idle_pandaSprite.updateAnimation();
+            idle_pandaSprite.drawAnimation(renderer, windowWidth/2 - 100, windowHeight/2 - 100, 200, 200);
+        }
         
         // S'assurer que le rendu est effectué
         SDL_RenderPresent(renderer);

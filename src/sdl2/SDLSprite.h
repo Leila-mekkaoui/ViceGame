@@ -42,6 +42,8 @@ public:
     void loadAnimation(const std::string& folderPath, SDL_Renderer* renderer);
     void updateAnimation();
     void drawAnimation(SDL_Renderer* renderer, int x, int y, int w, int h);
+    size_t getCurrentFrame() const { return currentFrame; }
+    const std::vector<SDL_Texture*>& getAnimationFrames() const { return animationFrames; }
 
     void static testRegressionSprite();
 };
