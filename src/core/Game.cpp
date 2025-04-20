@@ -208,9 +208,10 @@ void Game::final(time_t start, time_t current_time, Map& map){
         }
     }
     if (getBossDefeated(boss_final) && !bossFinalCleared) {
-        cerr << "Nettoyage du boss niveau 3" << endl;
+        cerr << "Nettoyage du boss final" << endl;
         map.ClearBossFinal();
         bossFinalCleared = true;
+        loadDialoguesForMap(10);
     }
 }
 
