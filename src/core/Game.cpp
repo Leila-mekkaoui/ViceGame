@@ -3,9 +3,11 @@
 #include <ctime>
 using namespace std;
 
+// ========================== Jeu en général ==========================
+
 Game::Game() : dialogue() {
     reset();
-    loadDialoguesForMap(mapIndex); // Charge les dialogues pour la carte initiale
+    loadDialoguesForMap(mapIndex);
 }
 
 void Game::setQuit(bool p){
@@ -14,6 +16,197 @@ void Game::setQuit(bool p){
 
 bool Game::getQuit() const{
     return quit;
+}
+
+Map Game::getActive() const
+{
+    return maps[mapIndex];
+}
+
+Player& Game::getPly(){
+    return ply;
+}
+
+void Game::resetVariables(){
+    // jeu en général
+    mapIndex = 0;
+    temp = false;
+    guideExit = false;
+    //labyrinthe
+    itemsCollected = 0;
+    //colère
+    bossColereCleared = false;
+    //final
+    final_phase = 1;
+    nb_skull_final = 0;
+    bossFinalCleared = false;
+    
+}
+
+void Game::reset() {
+    ply.reset();
+    srand(time(NULL));
+    resetVariables();
+
+    maps.clear();
+
+    int numberOfMaps = Map::getNumberOfMaps();
+    for (int i = 1; i <= numberOfMaps; ++i) {
+        maps.emplace_back(i);
+    }
+
+    last_x_ply = ply.getX();
+    last_y_ply = ply.getY();
+    guide.setX(last_x_ply);
+    guide.setY(last_y_ply);
+
+    loadDialoguesForMap(mapIndex);
+}
+
+void Game::loadDialoguesForMap(int mapIndex) {
+    if (!dialogue.loadFromJson("assets/dialogues/dialogues.json", mapIndex)) { // Chemin corrigé
+        std::cerr << "Erreur lors du chargement des dialogues pour la map " << mapIndex << std::endl;
+    }
+}
+
+bool Game::areAllDialoguesRead() const {
+    return (dialogue.getDialogueCount() == 0 && getBossDefeated(boss_final));
+}
+
+void Game::isGameFinished(){
+    if (areAllDialoguesRead()) {
+        gameFinished = true;
+    }
+}
+
+bool Game::getGameFinished() const {
+    return gameFinished;
+}
+
+// ========================== Boss en général ==========================
+
+void Game::setLifeBoss(Boss& boss, int L) {
+    boss.setLife(L);
+}
+int Game::getLifeBoss(Boss& boss) const {
+    return boss.getLife();
+}
+void Game::setBossDefeated(Boss& boss) {
+    boss.setDefeated(true);
+}
+
+bool Game::getBossDefeated(const Boss& boss) const {
+    return boss.isDefeated();
+}
+
+// ========================== Guide en général ==========================
+
+void Game::guideToPlayer(){
+    if (last_x_ply!=ply.getX() || last_y_ply!=ply.getY()){
+        guide.setX(last_x_ply);
+        guide.setY(last_y_ply);
+        last_x_ply = ply.getX();
+        last_y_ply = ply.getY();
+    }
+}
+
+void Game::guideVillage(){
+    if(!mobPresent){
+        guide.setX(20);
+        guide.setY(18);
+        mobPresent = true;
+    }
+    
+    guide.moveToPosition(maps[mapIndex], 14, 9);
+    guide.moveToPosition(maps[mapIndex], 30, 7);
+
+    if (guide.getX() == 30) {
+        guideExit = true;
+    }
+}
+
+bool Game::getGuideExit() const {
+    return guideExit;
+}
+
+// ========================== Action automatique ==========================
+
+void Game::playerLifeManagement() {
+    if (ply.getLives() <= 0 && !ply.isDeadPlayer()) {
+        ply.setIsDead(true);
+        mapIndex = 10; 
+        ply.teleportToOppositeDoor();
+    }
+
+    if (ply.isDeadPlayer() && ply.getLives() > 0) {
+
+        mapIndex = 10;
+        ply.reset();
+        ply.setIsDead(false);
+    }
+}
+
+void Game::levelManagement(time_t &start, time_t &current_time, Map& map){
+    
+    if (mapIndex < 8) {
+        guideToPlayer();
+    }
+    if(getGameFinished()){
+        endGame();
+    }
+
+    if (mapIndex == 2) {
+        map.Level1(start);
+    }
+    else if (mapIndex == 4) {
+        Level2(current_time, map);
+            if (map.isOnObjet(ply.getX(), ply.getY())) {
+            cout << "Objet récupéré !" << endl;
+            map.setSpace(ply.getX(), ply.getY());
+            itemsCollected++;
+        }
+    }
+    else if (mapIndex == 6) {
+        Level3(start);
+    }
+    else if (mapIndex == 8){
+        guideVillage();
+    }
+    else if (mapIndex == 9) {
+        final(start, current_time, map);
+        isGameFinished();}
+    
+}
+
+void Game::doorManagement(time_t &current_time, Map& map){
+    if (map.isOnDoor(ply.getX(), ply.getY())) {
+        ply.teleportToOppositeDoor();  // TP aux bonnes coordonnées
+        switchMap();  // Change la carte
+        start = current_time;
+    }
+}
+
+void Game::damagePlayer(time_t &current_time, Map& map){
+    if (map.isOnTrap(ply.getX(), ply.getY()) && (current_time - time_between_life_lose) > 1) {
+        looseLife();
+        time_between_life_lose = current_time;
+    }
+}
+
+void Game::automaticActions()
+{
+    time_t current_time = time(NULL);
+    Map& map = maps[mapIndex]; // map active
+    if (temp == false) {
+        start = current_time;
+        temp = true;
+    }
+
+    levelManagement(start, current_time, map);
+    playerLifeManagement();
+    doorManagement(current_time, map);
+    damagePlayer(current_time, map);
+    
 }
 
 bool Game::keyboardAction(const char key)
@@ -47,220 +240,39 @@ bool Game::keyboardAction(const char key)
     return true;
 }
 
-
-void Game::automaticActions()
-{
-    time_t current_time = time(NULL);
-    Map& map = maps[mapIndex]; // modifier directement la carte active
-    if (temp == false) {
-        start = current_time;
-        temp = true;
-    }
-
-    if (mapIndex < 8) {
-        guideToPlayer();
-    }
-
-    if (map.isOnDoor(ply.getX(), ply.getY())) {
-        ply.teleportToOppositeDoor();  // TP aux bonnes coordonnées
-        switchMap();  // Change la carte
-        start = current_time;
-    }
-
-    else if (map.isOnTrap(ply.getX(), ply.getY()) && (current_time - time_between_life_lose) > 1) {
-        looseLife();
-        time_between_life_lose = current_time;
-    }
-    else if (map.isOnObjet(ply.getX(), ply.getY())) {
-        cout << "Objet récupéré !" << endl;
-        map.setSpace(ply.getX(), ply.getY()); // Remplace l'objet par un espace vide
-        itemsCollected++; // Incrémente le compteur d'objets récupérés
-    }
-
-    playerLifeManagement();
-
-    if (mapIndex == 2) {
-        map.Level1(start);
-    }
-    else if (mapIndex == 4) {
-        Level2(current_time, map);
-    }
-    else if (mapIndex == 6) {
-        Level3(start);
-    }
-    else if (mapIndex == 8){
-        guideVillage();
-    }
-    else if (mapIndex == 9) {
-        final(start, current_time, map);
-    }
-
-    if (mapIndex == 9){
-        isGameFinished();
-    }
-
-    if(getGameFinished()){
-        endGame();
-    }
-}
-
-//---------------------RESET DU JEU-----------------------
-
-void Game::reset() {
-    ply.reset();
-    srand(time(NULL));
-    mapIndex = 8;
-    itemsCollected = 0;
-    final_phase = 1;
-    temp = false;
-    nb_skull_final = 0;
-    guideExit = false;
-    bossFinalCleared = false;
-    bossColereCleared = false;
-
-    maps.clear();
-
-    int numberOfMaps = Map::getNumberOfMaps();
-    for (int i = 1; i <= numberOfMaps; ++i) {
-        maps.emplace_back(i);
-    }
-
-    last_x_ply = ply.getX();
-    last_y_ply = ply.getY();
-    guide.setX(last_x_ply);
-    guide.setY(last_y_ply);
-
-    loadDialoguesForMap(mapIndex);
-}
-
-void Game::playerLifeManagement() {
-    if (ply.getLives() <= 0 && !ply.isDeadPlayer()) {
-        ply.setIsDead(true);
-        mapIndex = 10; 
-        ply.teleportToOppositeDoor();
-    }
-
-    if (ply.isDeadPlayer() && ply.getLives() > 0) {
-
-        mapIndex = 10;
-        ply.reset();
-        ply.setIsDead(false);
-    }
-}
-
-
-//---------------------Niveau Final-----------------------
-void Game::final(time_t start, time_t current_time, Map& map){
-    
-    if (!mobPresent) {
-        guideExit = false;
-        monsterFinal1 = Mob(20, 5);
-        monsterFinal2 = Mob(10, 5);
-        monsterFinal3 = Mob(15, 15);
-        setLifeBoss(boss_final, 3);
-        nb_skull_final = final_phase;
-        guide.setX(15);
-        guide.setY(10);
-        mobPresent = true;
-    }
-
-
-    if (final_phase_added == true){
-        final_phase_added = false;
-        map.setSkullFinalAdded(false);
-        monsterFinal1.setX(20);
-        monsterFinal1.setY(5);
-        monsterFinal2.setX(10);
-        monsterFinal2.setY(5);
-        monsterFinal3.setX(15);
-        monsterFinal3.setY(15);
-    }
-
-    if (!getBossDefeated(boss_final)){
-        map.finalboss_traps(start, final_phase);
-        monsterFinal1.moveToPlayer(map, ply, monsterFinal2, monsterFinal3);
-        monsterFinal2.moveToPlayer(map, ply, monsterFinal1, monsterFinal3);
-        monsterFinal3.moveToPlayer(map, ply, monsterFinal1, monsterFinal2);
-
-        bool estTouche = false;
-        estTouche = estTouche || (monsterFinal1.getX() == ply.getX() && monsterFinal1.getY() == ply.getY());
-        if (final_phase>1){
-            estTouche = estTouche || (monsterFinal2.getX() == ply.getX() && monsterFinal2.getY() == ply.getY());
-        }
-        if (final_phase>2){
-            estTouche = estTouche || (monsterFinal3.getX() == ply.getX() && monsterFinal3.getY() == ply.getY());
-        }
-
-        if (estTouche && (current_time - time_between_life_lose) > 1) {
-            cout << "Vous avez été touché par le boss !" << endl;
-            looseLife();
-            time_between_life_lose = current_time;
-        }
-    }
-    
-    
-
-    if (map.isOnSkull(ply.getX(), ply.getY())) {
-        map.setSpace(ply.getX(), ply.getY());
-        nb_skull_final--;
-        if (nb_skull_final == 0) {
-            setLifeBoss(boss_final, getLifeBoss(boss_final) - 1);
-            cout << "Dégat restant : " << getLifeBoss(boss_final) << endl;
-            final_phase++;
-            nb_skull_final = final_phase;
-            final_phase_added = true;
-        }
-        if (getLifeBoss(boss_final) <= 0) {
-            cout << "YOU WIN" << endl;
-            setBossDefeated(boss_final);
-        }
-    }
-    if (getBossDefeated(boss_final) && !bossFinalCleared) {
-        cerr << "Nettoyage du boss final" << endl;
-        map.ClearBossFinal();
-        bossFinalCleared = true;
-        loadDialoguesForMap(10);
-    }
-}
-
-
-
-//---------------------MOUVEMENT DU GUIDE EN FCT DE LA SITUATION-----------------------
-void Game::guideToPlayer(){
-    if (last_x_ply!=ply.getX() || last_y_ply!=ply.getY()){
-        guide.setX(last_x_ply);
-        guide.setY(last_y_ply);
-        last_x_ply = ply.getX();
-        last_y_ply = ply.getY();
-    }
-}
-
-void Game::guideVillage(){
-    if(!mobPresent){
-        guide.setX(20);
-        guide.setY(18);
-        mobPresent = true;
-    }
-    
-    guide.moveToPosition(maps[mapIndex], 14, 9);
-    guide.moveToPosition(maps[mapIndex], 30, 7);
-
-    if (guide.getX() == 30) {
-        guideExit = true;
-    }
-}
-
-
-
-bool Game::getGuideExit() const {
-    return guideExit;
-}
-
 void Game::looseLife(){
     ply.decreaseLife();
 }
+void Game::switchMap() {
+    if (mapIndex < static_cast<int>(maps.size()) - 1) {
+        mapIndex++;
+        loadDialoguesForMap(mapIndex);
+        gainlife();
+        mobPresent = false;
+        cout << "mapIndex : " << mapIndex << endl;
+    }
+}
+void Game::gainlife(){
+    if (mapIndex==3 || mapIndex==5 || mapIndex==8){
+        ply.increaseLife();
+    }
+}
 
+// ========================== Gestion des monstres ==========================
 
+bool Game::checkMonsterCollision(const Mob& monster, time_t current_time) {
+    if (monster.getX() == ply.getX() && monster.getY() == ply.getY() && (current_time - time_between_life_lose) > 1) {
+        cout << "Vous avez été touché par le boss !" << endl;
+        looseLife();
+        time_between_life_lose = current_time;
+        return true;
+    }
+    return false;
+}
+
+// ========================== Gestion des levels ==========================
+
+// ========================== Labyrihte ==========================
 void Game::Level2(time_t current_time, Map& map) {
     if (!mobPresent) {
         knight = Mob(5,5);
@@ -273,11 +285,10 @@ void Game::Level2(time_t current_time, Map& map) {
     skeleton.moveAuto(map);
     monster.moveAuto(map);
     
-    // si le boss touche le joueur
-    bool estTouche = false;
-    estTouche = estTouche || (knight.getX() == ply.getX() && knight.getY() == ply.getY());
-    estTouche = estTouche || (skeleton.getX() == ply.getX() && skeleton.getY() == ply.getY());
-    estTouche = estTouche || (monster.getX() == ply.getX() && monster.getY() == ply.getY());
+    bool estTouche = checkMonsterCollision(knight, current_time);
+    estTouche = estTouche || checkMonsterCollision(skeleton, current_time);
+    estTouche = estTouche || checkMonsterCollision(monster, current_time);
+
     if (estTouche && (current_time - time_between_life_lose) > 1) {
         cout << "Vous avez été touché par le boss !" << endl;
         looseLife();
@@ -289,7 +300,7 @@ void Game::Level2(time_t current_time, Map& map) {
     }
 }
 
-//---------------------Boss Colere-----------------------
+// ========================== Boss Colere ==========================
 void Game::Level3(time_t start) {
 
     if (!mobPresent) {
@@ -323,77 +334,77 @@ void Game::Level3(time_t start) {
     }
 }
 
-//---------------------Pour charger les dialogues-----------------------
+// ========================== Niveau Final ==========================
+void Game::final(time_t start, time_t current_time, Map& map){
+    
+    if (!mobPresent) {
+        guideExit = false;
+        monsterFinal1 = Mob(20, 5);
+        monsterFinal2 = Mob(10, 5);
+        monsterFinal3 = Mob(15, 15);
+        setLifeBoss(boss_final, 3);
+        nb_skull_final = final_phase;
+        guide.setX(15);
+        guide.setY(10);
+        mobPresent = true;
+    }
 
-void Game::loadDialoguesForMap(int mapIndex) {
-    if (!dialogue.loadFromJson("assets/dialogues/dialogues.json", mapIndex)) { // Chemin corrigé
-        std::cerr << "Erreur lors du chargement des dialogues pour la map " << mapIndex << std::endl;
+
+    if (final_phase_added == true){
+        final_phase_added = false;
+        map.setSkullFinalAdded(false);
+        monsterFinal1.setX(20);
+        monsterFinal1.setY(5);
+        monsterFinal2.setX(10);
+        monsterFinal2.setY(5);
+        monsterFinal3.setX(15);
+        monsterFinal3.setY(15);
+    }
+
+    if (!getBossDefeated(boss_final)){
+        map.finalboss_traps(start, final_phase);
+        monsterFinal1.moveToPlayer(map, ply, monsterFinal2, monsterFinal3);
+        monsterFinal2.moveToPlayer(map, ply, monsterFinal1, monsterFinal3);
+        monsterFinal3.moveToPlayer(map, ply, monsterFinal1, monsterFinal2);
+
+        bool estTouche = checkMonsterCollision(monsterFinal1, current_time);
+        if (final_phase > 1) {
+            estTouche = estTouche || checkMonsterCollision(monsterFinal2, current_time);
+        }
+        if (final_phase > 2) {
+            estTouche = estTouche || checkMonsterCollision(monsterFinal3, current_time);
+        }
+    }
+    
+    if (map.isOnSkull(ply.getX(), ply.getY())) {
+        map.setSpace(ply.getX(), ply.getY());
+        nb_skull_final--;
+        if (nb_skull_final == 0) {
+            setLifeBoss(boss_final, getLifeBoss(boss_final) - 1);
+            cout << "Dégat restant : " << getLifeBoss(boss_final) << endl;
+            final_phase++;
+            nb_skull_final = final_phase;
+            final_phase_added = true;
+        }
+        if (getLifeBoss(boss_final) <= 0) {
+            cout << "YOU WIN" << endl;
+            setBossDefeated(boss_final);
+        }
+    }
+    if (getBossDefeated(boss_final) && !bossFinalCleared) {
+        cerr << "Nettoyage du boss final" << endl;
+        map.ClearBossFinal();
+        bossFinalCleared = true;
+        loadDialoguesForMap(10);
     }
 }
 
-//---------------------Switch Map-----------------------
-
-void Game::switchMap() {
-    if (mapIndex < static_cast<int>(maps.size()) - 1) {
-        mapIndex++;
-        loadDialoguesForMap(mapIndex);
-        gainlife();
-        mobPresent = false;
-        cout << "mapIndex : " << mapIndex << endl;
-    }
-}
-
-void Game::gainlife(){
-    if (mapIndex==3 || mapIndex==5 || mapIndex==8){
-        ply.increaseLife();
-    }
-}
-
-void Game::setLifeBoss(Boss& boss, int L) {
-    boss.setLife(L);
-}
-int Game::getLifeBoss(Boss& boss) const {
-    return boss.getLife();
-}
-void Game::setBossDefeated(Boss& boss) {
-    boss.setDefeated(true);
-}
-
-bool Game::getBossDefeated(const Boss& boss) const {
-    return boss.isDefeated();
-}
-
-Player& Game::getPly(){
-    return ply;
-}
-
-Map Game::getActive() const
-{
-    return maps[mapIndex];
-}
-
-bool Game::areAllDialoguesRead() const {
-    return (dialogue.getDialogueCount() == 0 && getBossDefeated(boss_final));
-}
-
-void Game::isGameFinished(){
-    if (areAllDialoguesRead()) {
-        gameFinished = true;
-    }
-}
-
-bool Game::getGameFinished() const {
-    return gameFinished;
-}
 
 void Game::endGame(){
         guideExit = true;
 }
 
-
-
-
-//---------------------TEST DE REGRESSION-----------------------
+// ========================== Test de régression ==========================
 
 void Game::testRegressionJeu() {
     cout << "=== Début des tests de régression du jeu ===" << endl;
