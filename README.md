@@ -1,4 +1,4 @@
-# ViceGameLIFAPCD
+# Vice
 
 Le joueur incarne Leonardo, un personnage qui se réveille dans un monde ravagé par un virus mystérieux : Le Vice. Pour découvrir la vérité, il devra affronter différentes incarnations des 7 péchés capitaux, chacune proposant une épreuve unique inspirée de son vice.  
 Le jeu mêle exploration, combat et résolution d’énigmes.
@@ -88,7 +88,6 @@ Pour compiler et exécuter le projet, assurez-vous d'avoir les bibliothèques et
 
 5. **Autres outils :**
    - `git` : Gestion de version (optionnel pour cloner le projet).
-   - `cmake` : Optionnel si vous souhaitez utiliser un autre système de build.
 
 ---
 
