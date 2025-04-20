@@ -97,4 +97,5 @@ Pour compiler et exécuter le projet, assurez-vous d'avoir les bibliothèques et
 Pour installer les dépendances nécessaires, exécutez les commandes suivantes dans un terminal :
 ```bash
 sudo apt update
-sudo apt install g++ make libsdl2-dev libsdl2-image-dev libsdl2-ttf-dev libsdl2-mixer-dev doxygen graphviz
+sudo apt install g++ make libsdl2-dev libsdl2-image-dev libsdl2-ttf-dev libsdl2-mixer-dev doxygen graphviz mesa-utils libgl1-mesa-dri
+
