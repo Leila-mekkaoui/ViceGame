@@ -232,6 +232,9 @@ void SDLGame::sdlDisplay()
         case 10:
             SDL_SetRenderDrawColor(renderer, 29, 25, 27, 255); // mob final
             break;
+        case 5:
+            SDL_SetRenderDrawColor(renderer, 23, 20, 36, 255); // boss final
+            break;
         default:
             SDL_SetRenderDrawColor(renderer, 114, 117, 27, 255); // herbe
             break;
