@@ -51,16 +51,21 @@
     "Et merci à vous, cher joueur, d'avoir joué à VICE."
   ],
   "11": [
-    "Tu es le dernier espoir de notre village."
+    "Tu es le dernier espoir de notre village.",
+    "Je ne comprends pas comment le vice a pu posséder le guide...",
+    "Il était si fort et si sage..."
   ],
   "12": [
-    "Prions pour l'ancienne reine Marika qui nous a aidés à sauver le village autrefois."
+    "Prions pour l'ancienne reine Marika qui nous a aidés à sauver le village autrefois.",
+    "Elle a été tuée par le vice, mais ses souvenirs sont encore présents dans le village."
   ],
   "13": [
-    "Euh, je peux pas t'aider, euh... je suis malade (le guide est bien trop fort)."
+    "Euh, je peux pas t'aider, euh... je suis malade (le guide est bien trop fort).",
+    "..."
   ],
   "14": [
-    "SAUVEZ-NOUS ! LE GUIDE EST DEVENU FOU !"
+    "SAUVEZ-NOUS ! LE GUIDE EST DEVENU FOU !",
+    "IL EST PARTI PAR LA !!"
   ]
 }
   

@@ -6,81 +6,103 @@ using namespace std;
 
 Player::Player() { reset();}
 
+// réinitialisation du joueur
 void Player::reset(){
+    // coordonnées
     x=1; 
     y=9;
+    // vies
     lives = 3;
+    // état de mort
     isDead = false;
 }
+
+// déplacement à gauche
 void Player::left(const Map &m)
 {
+    // si la position est valide
 	if (m.isPlayerPositionValid(x - 1, y))
 		x--;
 }
 
+// déplacement à droite
 void Player::right(const Map &m)
 {
+    // si la position est valide
 	if (m.isPlayerPositionValid(x + 1, y))
 		x++;
 }
 
+// déplacement vers le bas
 void Player::down(const Map &m) //c'est un tableau, c'est pour ça que augmenter fais descendre et diminuer fais monter pour y
 {
+    // si la position est valide
 	if (m.isPlayerPositionValid(x, y + 1))
 		y++;
 }
 
+// déplacement vers le haut
 void Player::up(const Map &m)
 {
+    // si la position est valide
 	if (m.isPlayerPositionValid(x, y - 1))
 		y--;
 }
 
+// téléportation à la porte opposée
 void Player::teleportToOppositeDoor() {   
-
+    // coordonnées
     int X = getX();
     int Y = getY();
 
-    
+    // Si la porte est en haut    
     if(Y == 0){
             x = X;
             y = 19;
         }
+    // Si la porte est à droite
     else {
             x = 1;
             y = Y;
         }
 }
 
+// définition des coordonnées
 void Player::setX(int nx){
     x = nx;
 }
-
 void Player::setY(int ny){
     y = ny;
 }
 
+// vérification si le joueur est mort
 bool Player::isDeadPlayer() const {
     return isDead;
 }
 
+// obtention du nombre de vies
 int Player::getLives() const {
     return lives;
 }
 
+// définition du nombre de vies
 void Player::setLives(int v) {
     lives = v;
 }
 
+// augmentation du nombre de vies
 void Player::increaseLife(){
+    // si le nombre de vies n'est pas à 3
     if (lives < 3)
     lives ++;
 }
 
+// diminution du nombre de vies
 void Player::decreaseLife(){
     lives --;
 }
 
+// définition de l'état de mort
 void Player::setIsDead(bool d) {
     isDead = d;
 }

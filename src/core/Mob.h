@@ -14,7 +14,7 @@ class Mob
 private:
     int m_x; /** @brief position x du mob*/
     int m_y; /** @brief position y du mob*/
-    int m_dir; /** @brief direction du mob*/
+    int m_dir; /** @brief direction du mob pour le deplacement automatique*/
     int m_moveCounter; /** @brief compteur de déplacement*/
     bool isThere = false; /** @brief indique si le mob est présent*/
     static const int MOVE_DELAY = 3; /** @brief délai de déplacement*/
@@ -60,6 +60,8 @@ public:
      * @brief Déplace le Mob vers le joueur
      * @param map Référence à la carte actuelle
      * @param player Référence au joueur
+     * @param m1 Référence au premier autre mob présent sur la carte
+     * @param m2 Référence au deuxième autre mob présent sur la carte
      */
     void moveToPlayer(const Map &map, const Player &player, const Mob &m1, const Mob &m2);
 
