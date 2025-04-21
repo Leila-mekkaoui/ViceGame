@@ -9,9 +9,6 @@
 #include "../../assets/external/rapidjson/istreamwrapper.h"
 using namespace std;
 
-
-
-using namespace std;
 /**
  * @class Map
  * @brief classe qui gère chaque carte.
@@ -36,14 +33,15 @@ private:
         SKULL = 'S',
         VILLAGER = 'V',
     };
-    int m_dimx = 31; //largeur de la carte
-    int m_dimy = 20; // hauteur de la carte
+    int m_dimx = 31; /** @brief largeur de la carte*/
+    int m_dimy = 20; /** @brief hauteur de la carte*/
     
     /**
      * @brief Stockage interne de la carte sous forme de grille
      */
     std::vector<std::vector<TypeCase>> m_map;
-    bool mapsInitialized = false;
+
+    bool mapsInitialized = false; /** @brief indique si les maps sont initialisées*/
     
 public:
 
@@ -58,30 +56,30 @@ public:
      */
     Map(int num);
 
-    int identifiant = 0;
-    int getIdentifiant() const;
+    int identifiant = 0; /** @brief identifiant de la carte*/
+    int getIdentifiant() const; /** @brief retourne l'identifiant de la carte*/
 
-    bool reverseLvl1 = true;
-    bool trapOnLvl1 = false;
-    int selectPatternLvl1 = 0;
-    bool patternSelectedLvl1 = false;
+    bool reverseLvl1 = true; /** @brief indique si la carte est inversée*/
+    bool trapOnLvl1 = false; /** @brief indique si les pièges sont activés*/
+    int selectPatternLvl1 = 0; /** @brief sélectionne le motif de la carte*/
+    bool patternSelectedLvl1 = false; /** @brief indique si le motif est sélectionné*/
 
-    void Level1(time_t start);
+    void Level1(time_t start); /** @brief initialise la carte de niveau 1*/
 
-    void Pattern1Lvl1(time_t start);
-    void Pattern2Lvl1(time_t start);
-    void Pattern3Lvl1(time_t start);
-    void Pattern4Lvl1(time_t start);
+    void Pattern1Lvl1(time_t start); /** @brief initialise le motif 1 de la carte de niveau 1*/
+    void Pattern2Lvl1(time_t start); /** @brief initialise le motif 2 de la carte de niveau 1*/
+    void Pattern3Lvl1(time_t start); /** @brief initialise le motif 3 de la carte de niveau 1*/
+    void Pattern4Lvl1(time_t start); /** @brief initialise le motif 4 de la carte de niveau 1*/
 
-    void finalboss_traps(time_t start, int phase);
-    int tab_traps_final[5][2];
-    bool temp_final = true;
-    void ClearBossFinal();
-    bool skullFinalAdded = false;
-    void setTrapLvl3(time_t start);
-    void ClearBossNiveau3();
+    void finalboss_traps(time_t start, int phase); /** @brief initialise les pièges du boss final*/
+    int tab_traps_final[5][2]; /** @brief tableau des pièges du boss final*/
+    bool temp_final = true; /** @brief indique si le boss final est actif*/
+    void ClearBossFinal(); /** @brief nettoie le boss final*/
+    bool skullFinalAdded = false; /** @brief indique si le dommage est ajouté*/
+    void setTrapLvl3(time_t start); /** @brief initialise les pièges du niveau 3*/
+    void ClearBossNiveau3(); /** @brief nettoie le boss du niveau 3*/
 
-    void setSkullFinalAdded(bool added);
+    void setSkullFinalAdded(bool added); /** @brief ajoute le dommage*/
 
     
     /**
@@ -215,14 +213,15 @@ public:
      */
     void setSkull(const int x, const int y);
 
-
-
-
     /**
      * @brief Applique un motif de piège prédéfini sur la carte.
      */
     void trapPattern() ;
 
+    /**
+     * @brief Retourne le nombre de cartes.
+     * @return Le nombre de cartes.
+     */
     int static getNumberOfMaps();
 
     /**

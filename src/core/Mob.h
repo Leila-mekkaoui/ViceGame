@@ -7,18 +7,18 @@
 #include <stdlib.h>
 
 /**
-@brief Un Mob = sa position 2D et sa direction
-*/
+ * @class Mob
+ * @brief Class pour gérer les mobs
+ */
 class Mob
 {
-
 private:
-    int m_x;
-    int m_y;
-    int m_dir;
-    int m_moveCounter;
-    bool isThere = false;
-    static const int MOVE_DELAY = 3;
+    int m_x; /** @brief position x du mob*/
+    int m_y; /** @brief position y du mob*/
+    int m_dir; /** @brief direction du mob*/
+    int m_moveCounter; /** @brief compteur de déplacement*/
+    bool isThere = false; /** @brief indique si le mob est présent*/
+    static const int MOVE_DELAY = 3; /** @brief délai de déplacement*/
 
 public:
     /**

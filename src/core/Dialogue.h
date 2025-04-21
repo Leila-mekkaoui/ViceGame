@@ -4,6 +4,10 @@
 #include <string>
 #include <vector>
 
+/**
+ * @class Dialogue
+ * @brief Class pour gérer les dialogues
+ */
 class Dialogue {
 private:
     std::vector<std::string> dialogues; /**< @brief Vecteur pour stocker les dialogues */

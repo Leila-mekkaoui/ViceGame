@@ -11,7 +11,7 @@
 
 /** 
  * @class Jeu
- * @brief Classe qui gère le jeu avec le joueur et les cartes.
+ * @brief Classe qui gère le jeu, le joueur et les cartes.
  */
 
 class Game

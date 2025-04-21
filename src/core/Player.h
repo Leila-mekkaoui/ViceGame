@@ -8,9 +8,9 @@
  */
 class Player {
     private:
-    int x, y; //coordonnées x et y du joueur
-    bool isDead = false; // info si le joueur est mort
-    int lives = 3;
+    int x, y; /** @brief position du joueur*/
+    bool isDead = false; /** @brief indique si le joueur est mort*/
+    int lives = 3; /** @brief nombre de vies du joueur*/
 
     public:
     /**
@@ -19,6 +19,9 @@ class Player {
      */
     Player();
 
+    /**
+     * @brief Réinitialise le joueur.
+     */
     void reset();
 
     /**
@@ -45,9 +48,18 @@ class Player {
      */
     void down(const Map &m);
 
+    /**
+     * @brief Définit la coordonnée x du joueur.
+     * @param nx La nouvelle coordonnée x.
+     */
     void setX(int nx);
-    void setY(int ny);
 
+    /**
+     * @brief Définit la coordonnée y du joueur.
+     * @param ny La nouvelle coordonnée y.
+     */
+    void setY(int ny);
+    
     /**
      * @brief Obtient la coordonnée x du joueur.
      * @return Position x actuelle du joueur (entier).

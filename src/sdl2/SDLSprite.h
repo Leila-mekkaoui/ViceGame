@@ -11,40 +11,86 @@
 #include <dirent.h> 
 #include <sys/types.h>  
 
-//! \brief Pour gérer une image avec SDL2
+/**
+ * @class SDLSprite
+ * @brief Pour gérer une image avec SDL2
+ */
 class SDLSprite
 {
 private:
-    SDL_Surface *m_surface;
-    SDL_Texture *m_texture;
-    bool m_hasChanged;
+    SDL_Surface *m_surface; /** @brief surface*/
+    SDL_Texture *m_texture; /** @brief texture*/
+    bool m_hasChanged; /** @brief booléen pour savoir si la surface a changé*/
 
     std::vector<SDL_Texture*> animationFrames;
-    size_t currentFrame;
-    Uint32 lastFrameTime = 0;
-    const Uint32 frameDelay = 100; // Délai entre les frames en millisecondes
+    size_t currentFrame; /** @brief numéro de la frame actuelle*/
+    Uint32 lastFrameTime = 0; /** @brief temps de la dernière frame*/
+    const Uint32 frameDelay = 100; /** @brief délai entre les frames en millisecondes*/
 
     bool searchFileInDirectory(const std::string &dirPath, const std::string &filename, std::string &fullPath);
 
 public:
+    /**
+     * @brief Constructeur de la classe SDLSprite.
+     */
     SDLSprite();
+    /**
+     * @brief Destructeur de la classe SDLSprite.
+     */
     ~SDLSprite();
+    /**
+     * @brief Constructeur de copie de la classe SDLSprite.
+     */
     SDLSprite(const SDLSprite &im);
+    /**
+     * @brief Opérateur d'affectation de la classe SDLSprite.
+     */
     SDLSprite &operator=(const SDLSprite &im);
 
+    /**
+     * @brief Charge une image depuis un fichier.
+     */
     void loadFromFile(const char *filename, SDL_Renderer *renderer);
+    /**
+     * @brief Charge une image depuis la surface courante.
+     */
     void loadFromCurrentSurface(SDL_Renderer *renderer);
+    /**
+     * @brief Dessine l'image.
+     */
     void draw(SDL_Renderer *renderer, int x, int y, int w = -1, int h = -1);
+    /**
+     * @brief Obtient la texture de l'image.
+     */
     SDL_Texture* getTexture() const { return m_texture; }
+    /**
+     * @brief Définit la surface de l'image.
+     */
     void setSurface(SDL_Surface *surf)  { if (m_surface!=nullptr) SDL_FreeSurface(m_surface); m_surface = surf; }
 
-    // Méthodes pour l'animation
+    /**
+     * @brief Charge une animation.
+     */
     void loadAnimation(const std::string& folderPath, SDL_Renderer* renderer);
+    /**
+     * @brief Met à jour l'animation.
+     */
     void updateAnimation();
+    /**
+     * @brief Dessine l'animation.
+     */
     void drawAnimation(SDL_Renderer* renderer, int x, int y, int w, int h);
+    /**
+     * @brief Obtient le numéro de la frame actuelle.
+     */
     size_t getCurrentFrame() const { return currentFrame; }
+    /**
+     * @brief Obtient les frames de l'animation.
+     */
     const std::vector<SDL_Texture*>& getAnimationFrames() const { return animationFrames; }
-
+    /**
+     * @brief Test de régression de la classe SDLSprite.
+     */
     void static testRegressionSprite();
 };
 

@@ -12,8 +12,9 @@
 #include <stdlib.h>
 
 /**
-@brief Un Boss
-*/
+ * @class Boss
+ * @brief Class pour gérer le Boss
+ */
 class Boss
 {
 

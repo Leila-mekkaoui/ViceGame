@@ -14,78 +14,96 @@
 #include "SDLSprite.h"
 
 /**
-    La classe gerant le jeu avec un affichage SDL
-*/
+ * @class SDLGame
+ * @brief La classe gerant le jeu avec un affichage SDL
+ */
 class SDLGame
 {
 
 private:
-    Game jeu;
+    Game jeu; /** @brief jeu*/
 
-    SDL_Window *window;
-    SDL_Renderer *renderer;
-    TTF_Font *font;
+    SDL_Window *window; 
+    SDL_Renderer *renderer; 
+    TTF_Font *font; /** @brief police d'écriture*/
 
-    SDLSprite font_im;
-    SDL_Color font_color;
+    SDLSprite font_im; /** @brief Sprite de la police*/
+    SDL_Color font_color; /** @brief couleur*/
 
-    Mix_Chunk *sound;
-    bool withSound;
+    Mix_Chunk *sound; /** @brief son*/
+    bool withSound; /** @brief booléen pour le son*/
 
-    SDLSprite im_player;
-    SDLSprite im_background;
+    SDLSprite im_player; /** @brief joueur*/
+    SDLSprite im_background; /** @brief fond*/
 
-    SDLSprite im_trap;
-    SDLSprite im_warning;
-    SDLSprite im_crane;
-    SDLSprite im_crane_r;
-    SDLSprite im_door;
-    SDLSprite im_miror;
-    SDLSprite im_piece;
-    SDLSprite im_vin;
+    SDLSprite im_trap; /** @brief piège*/
+    SDLSprite im_warning; /** @brief avertissement de piège*/
+    SDLSprite im_crane; /** @brief crane*/
+    SDLSprite im_crane_r; /** @brief crane rouge*/
+    SDLSprite im_door; /** @brief porte*/
+    SDLSprite im_miror; /** @brief miroir*/
+    SDLSprite im_piece; /** @brief pièce*/
+    SDLSprite im_vin; /** @brief vin*/
 
-    SDLSprite im_boss;
-    SDLSprite im_panda;
+    SDLSprite im_boss; /** @brief boss*/
+    SDLSprite im_panda; /** @brief panda*/
     
-    SDLSprite im_knight;
-    SDLSprite im_skeleton;
-    SDLSprite im_monster;
-    SDLSprite im_monsterFinal1;
-    SDLSprite im_monsterFinal2;
-    SDLSprite im_monsterFinal3;
-    SDLSprite im_guideb;
-    SDLSprite im_guidem;
+    SDLSprite im_knight; /** @brief chevalier*/
+    SDLSprite im_skeleton; /** @brief squelette*/
+    SDLSprite im_monster; /** @brief monstre*/
+    SDLSprite im_monsterFinal1; /** @brief monstre final 1*/
+    SDLSprite im_monsterFinal2; /** @brief monstre final 2*/
+    SDLSprite im_monsterFinal3; /** @brief monstre final 3*/
+    SDLSprite im_guideb; /** @brief guide normal*/
+    SDLSprite im_guidem; /** @brief guide méchant*/
 
-    SDLSprite im_heartp; 
-    SDLSprite im_heartd; 
-    SDLSprite im_heartb;
+    SDLSprite im_heartp; /** @brief coeur joueur*/
+    SDLSprite im_heartd; /** @brief coeur manquant*/
+    SDLSprite im_heartb; /** @brief coeur boss*/
 
-    SDLSprite im_arbalet;
-    SDLSprite im_arch;
-    SDLSprite im_cavalier;
-    SDLSprite im_farmer;
+    SDLSprite im_arbalet; /** @brief arbalètier*/
+    SDLSprite im_arch; /** @brief archer*/
+    SDLSprite im_cavalier; /** @brief cavalier*/
+    SDLSprite im_farmer; /** @brief fermier*/
 
-    bool animationsLoaded = false;
-    bool animationCreditsFinished = false;
-    SDLSprite creditSprite;
-    SDLSprite idle_pandaSprite;
+    bool animationsLoaded = false; /** @brief animations chargées*/
+    bool animationCreditsFinished = false; /** @brief animation des crédits terminée*/
+    SDLSprite creditSprite; /** @brief sprite des crédits*/
+    SDLSprite idle_pandaSprite; /** @brief sprite du panda*/
 
-    std::set<std::pair<int, int>> collectedObjects;
-    std::map<std::pair<int, int>, int> objectTypes;  
+    std::set<std::pair<int, int>> collectedObjects; /** @brief objets collectés*/
+    std::map<std::pair<int, int>, int> objectTypes; /** @brief types d'objets*/
+    std::map<std::pair<int, int>, int> villagerTypes; /** @brief types de villageois*/
 
-    std::map<std::pair<int, int>, int> villagerTypes;
-    
-
-    // bool mouse;
-    // bool key;
 
 public:
+    /**
+     * @brief Constructeur de la classe SDLGame.
+     */
     SDLGame();
+    /**
+     * @brief Destructeur de la classe SDLGame.
+     */
     ~SDLGame();
+    /**
+     * @brief Nettoyage des sprites.
+     */
     void cleanSprites();
+    /**
+     * @brief Boucle principale du jeu.
+     */
     void sdlLoop();
+    /**
+     * @brief Affichage du jeu.
+     */
     void sdlDisplay();
+    /**
+     * @brief Menu du jeu.
+     */
     void sdlMenu(); 
+    /**
+     * @brief Test de régression du jeu.
+     */
     static void testRegressionJeuSDL();
 };
 
