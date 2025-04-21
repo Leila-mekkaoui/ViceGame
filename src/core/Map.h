@@ -256,10 +256,3 @@ inline unsigned char Map::getXYasChar(const int x, const int y) const
 }
 
 #endif 
-
-
-
-
-
-
-

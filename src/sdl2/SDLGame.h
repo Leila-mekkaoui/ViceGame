@@ -1,5 +1,5 @@
-#ifndef _SDLJEU_H
-#define _SDLJEU_H
+#ifndef _SDLGAME_H
+#define _SDLGAME_H
 
 #include <SDL2/SDL.h>
 #include <SDL2/SDL_ttf.h>

@@ -1,5 +1,5 @@
-#ifndef _JEU_H
-#define _JEU_H
+#ifndef _GAME_H
+#define _GAME_H
 
 #include "Map.h"
 #include "Player.h"
@@ -10,10 +10,9 @@
 #include "Dialogue.h"
 
 /** 
- * @class Jeu
+ * @class Game
  * @brief Classe qui gère le jeu, le joueur et les cartes.
  */
-
 class Game
 {
 private:
@@ -393,11 +392,4 @@ inline const Mob &Game::getConstMonsterFinal2() const { return monsterFinal2;}
 inline const Mob &Game::getConstMonsterFinal3() const { return monsterFinal3;}
 inline int Game::getFinalPhase() const { return final_phase;}
 
-
-
 #endif
-
-
-
-
-

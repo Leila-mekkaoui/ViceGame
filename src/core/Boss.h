@@ -1,6 +1,6 @@
 /**
 @brief Module gérant un Boss
-@file BossIA.h
+@file Boss.h
 @date 2025/04/02
 */
 

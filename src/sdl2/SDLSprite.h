@@ -1,5 +1,5 @@
-#ifndef _IMAGE_H
-#define _IMAGE_H
+#ifndef _SPRITE_H
+#define _SPRITE_H
 
 #include <SDL2/SDL.h>
 #include <SDL2/SDL_ttf.h>

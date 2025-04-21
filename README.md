@@ -108,6 +108,7 @@ Pour installer les dépendances nécessaires, exécutez les commandes suivantes 
 ```bash
 sudo apt update
 sudo apt install g++ make libsdl2-dev libsdl2-image-dev libsdl2-ttf-dev libsdl2-mixer-dev doxygen graphviz mesa-utils libgl1-mesa-dri
+sudo apt-get install doxygen
 ```
 ### Installation des dépendances sous Windows pour txt
 

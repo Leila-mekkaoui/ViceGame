@@ -1,4 +1,3 @@
-// Mob.h
 #ifndef _MOB_H
 #define _MOB_H
 
