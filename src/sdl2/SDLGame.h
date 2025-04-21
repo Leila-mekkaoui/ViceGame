@@ -23,8 +23,8 @@ class SDLGame
 private:
     Game jeu; /** @brief jeu*/
 
-    SDL_Window *window; 
-    SDL_Renderer *renderer; 
+    SDL_Window *window; /** @brief fenêtre*/
+    SDL_Renderer *renderer; /** @brief renderer*/
     TTF_Font *font; /** @brief police d'écriture*/
 
     SDLSprite font_im; /** @brief Sprite de la police*/
@@ -71,9 +71,9 @@ private:
     SDLSprite creditSprite; /** @brief sprite des crédits*/
     SDLSprite idle_pandaSprite; /** @brief sprite du panda*/
 
-    std::set<std::pair<int, int>> collectedObjects; /** @brief objets collectés*/
-    std::map<std::pair<int, int>, int> objectTypes; /** @brief types d'objets*/
-    std::map<std::pair<int, int>, int> villagerTypes; /** @brief types de villageois*/
+    set<pair<int, int>> collectedObjects; /** @brief objets collectés*/
+    map<pair<int, int>, int> objectSelections; /** @brief types d'objets*/
+    map<pair<int, int>, int> villagerSelections; /** @brief types de villageois*/
 
 
 public:

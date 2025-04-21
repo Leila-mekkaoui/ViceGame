@@ -14,11 +14,13 @@ const int SPRITE_SIZE = 32;
 
 float temps()
 {
+    // Retour du temps en secondes
     return float(SDL_GetTicks()) / CLOCKS_PER_SEC; // conversion des ms en secondes en divisant par 1000
 }
 
 // taille des sprites en fonction de la fenêtre
 int calculateSpriteSize(int windowWidth, int windowHeight, int mapWidth, int mapHeight) {
+    // Calcul de la taille des sprites en fonction de la fenêtre
     int spriteSizeX = windowWidth / mapWidth;
     int spriteSizeY = windowHeight / mapHeight;
     return min(spriteSizeX, spriteSizeY);
@@ -27,7 +29,8 @@ int calculateSpriteSize(int windowWidth, int windowHeight, int mapWidth, int map
 // ============= CLASS SDLJEU =============== //
 
 // stocke les sprites des objets
-std::vector<SDLSprite> im_objets;
+vector<SDLSprite> im_objets;
+
 
 SDLGame::SDLGame() : jeu()
 {
@@ -35,6 +38,7 @@ SDLGame::SDLGame() : jeu()
     if (SDL_Init(SDL_INIT_VIDEO) < 0)
     {
         cout << "Erreur lors de l'initialisation de la SDL : " << SDL_GetError() << endl;
+        // Quitter la SDL   
         SDL_Quit();
         exit(1);
     }
@@ -42,26 +46,29 @@ SDLGame::SDLGame() : jeu()
     if (TTF_Init() != 0)
     {
         cout << "Erreur lors de l'initialisation de la SDL_ttf : " << TTF_GetError() << endl;
+        // Quitter la SDL
         SDL_Quit();
         exit(1);
     }
 
+    // Initialisation de la SDL_image
     int imgFlags = IMG_INIT_PNG | IMG_INIT_JPG;
     if (!(IMG_Init(imgFlags) & imgFlags))
     {
         cout << "SDL_image could not initialize! SDL_image Error: " << IMG_GetError() << endl;
+        // Quitter la SDL
         SDL_Quit();
         exit(1);
     }
 
-
+    // Récupération des dimensions de la carte active
     int dimx, dimy;
     dimx = jeu.getActive().getDimX();
     dimy = jeu.getActive().getDimY();
     dimx = dimx * SPRITE_SIZE;
     dimy = dimy * SPRITE_SIZE;
 
-    // Creation de la fenetre
+    // Création de la fenêtre
     window = SDL_CreateWindow("Vice", SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, 960, 640, SDL_WINDOW_SHOWN | SDL_WINDOW_RESIZABLE);
     if (window == nullptr)
     {
@@ -72,91 +79,98 @@ SDLGame::SDLGame() : jeu()
 
     renderer = SDL_CreateRenderer(window, -1, SDL_RENDERER_ACCELERATED);
 
-    // IMAGES
+    //  CHARGEMENT DES IMAGES
 
-    im_player.loadFromFile("player.png", renderer);
-    im_trap.loadFromFile("TRAP.png", renderer);
-    im_warning.loadFromFile("WARNING.png", renderer);
-    im_crane.loadFromFile("CRANE.png", renderer);
-    im_crane_r.loadFromFile("CRANER.png", renderer);
-    im_door.loadFromFile("DOOR.png", renderer);
-
-    im_miror.loadFromFile("vin.png", renderer);
-    im_piece.loadFromFile("miror.png", renderer);
-    im_vin.loadFromFile("piece.png", renderer);
-    im_knight.loadFromFile("boss1.png", renderer);
-    im_skeleton.loadFromFile("andrew.png", renderer);
-    im_monster.loadFromFile("monster.png", renderer);
-    im_monsterFinal1.loadFromFile("monster_final.png", renderer);
-    im_monsterFinal2.loadFromFile("monster_final.png", renderer);
-    im_monsterFinal3.loadFromFile("monster_final.png", renderer);
-
-    im_guideb.loadFromFile("guideb.png", renderer);
-    im_guidem.loadFromFile("guidem.png", renderer);
-
-    im_heartb.loadFromFile("heartb.png", renderer);
-    im_heartd.loadFromFile("heartd.png", renderer);
-    im_heartp.loadFromFile("heartp.png", renderer);
-
-    im_arbalet.loadFromFile("arbalet.png", renderer);
-    im_arch.loadFromFile("arch.png", renderer);
-    im_cavalier.loadFromFile("cavalier.png", renderer);
-    im_farmer.loadFromFile("farmer.png", renderer);
-
-    im_panda.loadFromFile("panda.png", renderer);
+    im_player.loadFromFile("player.png", renderer); // joueur
+    im_trap.loadFromFile("TRAP.png", renderer); // piège
+    im_warning.loadFromFile("WARNING.png", renderer); // warning
+    im_crane.loadFromFile("CRANE.png", renderer); // crane
+    im_crane_r.loadFromFile("CRANER.png", renderer); // crane rouge
+    im_door.loadFromFile("DOOR.png", renderer); // porte
 
 
-    font = TTF_OpenFont("assets/DejaVuSansCondensed.ttf", 24); // Check in assets folder
+    // Map gourmandise paresse
+    im_panda.loadFromFile("panda.png", renderer); // panda
+
+
+    // Map labyrinthe
+    im_miror.loadFromFile("vin.png", renderer); // vin
+    im_piece.loadFromFile("miror.png", renderer); // miroir
+    im_vin.loadFromFile("piece.png", renderer); // pièce
+    im_knight.loadFromFile("boss1.png", renderer); // chevalier 1
+    im_skeleton.loadFromFile("andrew.png", renderer); // chevalier doré
+    im_monster.loadFromFile("monster.png", renderer); // monstre
+
+    // Map village
+    im_arbalet.loadFromFile("arbalet.png", renderer); // arbalètier
+    im_arch.loadFromFile("arch.png", renderer); // archer
+    im_cavalier.loadFromFile("cavalier.png", renderer); // chevalier
+    im_farmer.loadFromFile("farmer.png", renderer); // fermier
+
+    // Map boss final
+    im_monsterFinal1.loadFromFile("monster_final.png", renderer); // monstre final 1
+    im_monsterFinal2.loadFromFile("monster_final.png", renderer); // monstre final 2
+    im_monsterFinal3.loadFromFile("monster_final.png", renderer); // monstre final 3
+
+    // chargement des images du guide
+    im_guideb.loadFromFile("guideb.png", renderer); // guide bon
+    im_guidem.loadFromFile("guidem.png", renderer); // guide mauvais
+
+    // Chargement des images des coeurs
+    im_heartb.loadFromFile("heartb.png", renderer); // coeur bleu
+    im_heartd.loadFromFile("heartd.png", renderer); // coeur rouge
+    im_heartp.loadFromFile("heartp.png", renderer); // coeur violet
+
+    
+    
+
+    // Chargement de la police pour les dialogues
+    font = TTF_OpenFont("assets/DejaVuSansCondensed.ttf", 24); // cherche dans le dossier assets
     if (font == nullptr) {
-        font = TTF_OpenFont("DejaVuSansCondensed.ttf", 24); // Check in root folder
+        font = TTF_OpenFont("DejaVuSansCondensed.ttf", 24); // cherche dans le dossier racine si pas trouvé dans assets
     }
+
     if (font == nullptr) {
+        //erreur si pas trouvé
         cout << "Failed to load font! SDL_TTF Error: " << TTF_GetError() << endl;
         SDL_Quit();
         exit(1);
     }
 
-
-
-
-    // // SONS
-    // if (withSound)
-    // {
-    //     sound = Mix_LoadWAV("assets/son.wav");
-    //     if (sound == nullptr)
-    //         sound = Mix_LoadWAV("../assets/son.wav");
-    //     if (sound == nullptr)
-    //     {
-    //         cout << "Failed to load son.wav! SDL_mixer Error: " << Mix_GetError() << endl;
-    //         SDL_Quit();
-    //         exit(1);
-    //     }
-    // }
 }
 
 SDLGame::~SDLGame() {
-
+    // Nettoyage des sprites
     cleanSprites(); 
 
+    // Nettoyage de la police
     if (font) {
         TTF_CloseFont(font);
         font = nullptr;
     }
+
+    // Nettoyage du renderer
     if (renderer) {
         SDL_DestroyRenderer(renderer);
         renderer = nullptr;
     }
+
+    // Nettoyage de la fenêtre
     if (window) {
         SDL_DestroyWindow(window);
         window = nullptr;
     }
 
-    TTF_Quit();
-    IMG_Quit();
-    SDL_Quit();
+    // Nettoyage
+    TTF_Quit(); // nettoyage de la police
+    IMG_Quit(); // nettoyage de SDL_image
+    SDL_Quit(); // nettoyage de SDL
 }
 
 void SDLGame::cleanSprites() {
+
+    // NETTOYAGE DES SPRITES
+
     im_player = SDLSprite();
     im_background = SDLSprite();
     creditSprite = SDLSprite();
@@ -196,7 +210,7 @@ void SDLGame::cleanSprites() {
 
 void SDLGame::sdlDisplay()
 {
-    
+    // Affichage des animations
 
     if (jeu.getGameFinished()) {
         // Charger les animations une seule fois
@@ -285,95 +299,93 @@ void SDLGame::sdlDisplay()
     // affiche l'image de fond en arrière-plan
     SDL_Rect rectBackground = { offsetX, offsetY, dimx, dimy };
 
+    // chemin de l'image de fond en fonction de la carte
     string backgroundImagePathString;
     
     if (jeu.getBossDefeated(jeu.getConstBossFinal()) && mapID == 10) {
+        // si le boss final est vaincu, on affiche l'image de la carte 10
         backgroundImagePathString = "map10_win.png";
     }
     else if (jeu.getBossDefeated(jeu.getConstBossColere()) && mapID == 7) {
+        // si le boss colère est vaincu, on affiche l'image de la carte 7
         backgroundImagePathString = "map7_win.png";
     }
     
     else {
+        // si aucun boss n'est vaincu, on affiche l'image à l'ID de la carte normalement
         backgroundImagePathString = "map" + to_string(mapID) + ".png";  
     }
 
-
+    // chemin de l'image de fond en fonction de la carte
     const char* backgroundImagePath = backgroundImagePathString.c_str();
     im_background.loadFromFile(backgroundImagePath, renderer);
-        
+    
+    // affiche l'image de fond
     SDL_RenderCopy(renderer, im_background.getTexture(), nullptr, &rectBackground);
 
-    
-    // if (!animationLoaded_idle_panda) {
-    //     idle_pandaSprite.loadAnimation("assets/idle_panda_frames", renderer);
-    //     animationLoaded_idle_panda = true;
-    // }
 
-    // idle_pandaSprite.updateAnimation();
+    // initialisation du type d'objet   
+    int currentSelection = 1;
 
-
-    // idle_pandaSprite.drawAnimation(renderer, 0, 0, 100, 100);
-
-
-    
-
-    int currentObjectType = 1;
-
+    // boucle pour afficher les objets en parcourant toutes les cases de la carte
     for (int x = 0; x < map.getDimX(); ++x){
-        for (int y = 0; y < map.getDimY(); ++y)
-            if (map.getXY(x, y) == 'X')
+        for (int y = 0; y < map.getDimY(); ++y){
+            if (map.getXY(x, y) == 'X') // si l'objet est un piège, on affiche l'image du piège
             im_trap.draw(renderer, offsetX + x * currentSpriteSize, offsetY + y * currentSpriteSize, currentSpriteSize, currentSpriteSize);
-            else if (map.getXY(x, y) == '!')
+            else if (map.getXY(x, y) == '!') // image du warning
             im_warning.draw(renderer, offsetX + x * currentSpriteSize, offsetY + y * currentSpriteSize, currentSpriteSize, currentSpriteSize);
-            else if (map.getXY(x, y) == 'S')
-                if (jeu.getIndex() <8){
+            else if (map.getXY(x, y) == 'S'){ // image du crane
+                if (jeu.getIndex() <8){ // crane normal si avant la phase 8
                     im_crane.draw(renderer, offsetX + x * currentSpriteSize, offsetY + y * currentSpriteSize, currentSpriteSize, currentSpriteSize);
                 }
-                else{
+                else{ // crane rouge sinon
                     im_crane_r.draw(renderer, offsetX + x * currentSpriteSize, offsetY + y * currentSpriteSize, currentSpriteSize, currentSpriteSize);
                 }
-            else if (map.getXY(x, y) == '|')
+            }
+            else if (map.getXY(x, y) == '|') // image de la porte
             im_door.draw(renderer, offsetX + x * currentSpriteSize, offsetY + y * currentSpriteSize, currentSpriteSize, currentSpriteSize);
-            else if (map.getXY(x, y) == 'V' && jeu.getIndex() == 2)
+            else if (map.getXY(x, y) == 'V' && jeu.getIndex() == 2) // image du panda
             im_panda.draw(renderer, offsetX + x * currentSpriteSize, offsetY + y * currentSpriteSize, currentSpriteSize, currentSpriteSize);
-            else if (map.getXY(x, y) == 'o') {
-                std::pair<int, int> position = {x, y};
-            
-                if (objectTypes.find(position) == objectTypes.end()) {
-                    objectTypes[position] = currentObjectType;
-                    currentObjectType++;
-                    if (currentObjectType > 3) currentObjectType = 1;
+            else if (map.getXY(x, y) == 'o') { // image de l'objet
+                pair<int, int> position = {x, y};
+                // si l'objet n'est pas encore pris en compte, on l'ajoute à la liste des objets
+                if (objectSelections.find(position) == objectSelections.end()) {
+                    // ajoute l'objet à la liste des objets
+                    objectSelections[position] = currentSelection;
+                    currentSelection++;
+                    if (currentSelection > 3) currentSelection = 1; // limite à 3 draw différents
                 }
+                // récupère un objet de la liste
+                int selection = objectSelections[position];
             
-                int objectType = objectTypes[position];
-            
-                switch (objectType) {
-                    case 1:
+                // affiche une image différente en fonction de l'objet
+                switch (selection) {
+                    case 1: // miroir
                         im_miror.draw(renderer, offsetX + x * currentSpriteSize, offsetY + y * currentSpriteSize, currentSpriteSize, currentSpriteSize);
                         break;
-                    case 2:
+                    case 2: // pièce
                         im_piece.draw(renderer, offsetX + x * currentSpriteSize, offsetY + y * currentSpriteSize, currentSpriteSize, currentSpriteSize);
                         break;
-                    case 3:
+                    case 3: // vin
                         im_vin.draw(renderer, offsetX + x * currentSpriteSize, offsetY + y * currentSpriteSize, currentSpriteSize, currentSpriteSize);
                         break;
                 }
-            
+                // ajoute l'objet à la liste des objets déja choisis
                 collectedObjects.insert(position);
             }
-            else if (map.getXY(x, y) == 'V') {
-                std::pair<int, int> position = {x, y};
-
-                if (villagerTypes.find(position) == villagerTypes.end()) {
-                    villagerTypes[position] = currentObjectType;
-                    currentObjectType++;
-                    if (currentObjectType > 4) currentObjectType = 1; // limite à 4 draw différents
+            else if (map.getXY(x, y) == 'V') { // image de villageois
+                pair<int, int> position = {x, y};
+                
+                // même fonctionnement que pour les objets
+                if (villagerSelections.find(position) == villagerSelections.end()) {
+                    villagerSelections[position] = currentSelection;
+                    currentSelection++;
+                    if (currentSelection > 4) currentSelection = 1; // limite à 4 draw différents
                 }
 
-                int villagerType = villagerTypes[position];
+                int selection = villagerSelections[position];
 
-                switch (villagerType) {
+                switch (selection) {
                     case 1:
                         im_arbalet.draw(renderer, offsetX + x * currentSpriteSize, offsetY + y * currentSpriteSize, currentSpriteSize, currentSpriteSize);
                         break;
@@ -394,9 +406,9 @@ void SDLGame::sdlDisplay()
                 else if (ply.getX() != x && ply.getY() != y) {
                     jeu.getDialogue().clearDialogues();}
             }
-                        
+        }                
             
-        }
+    }
                 
 
     SDL_Rect rectPlayer = { 
@@ -476,15 +488,15 @@ void SDLGame::sdlDisplay()
         SDL_SetRenderDrawColor(renderer, 0, 0, 0, 255); 
         SDL_RenderFillRect(renderer, &rectDialogue);
 
-        std::string dialogueText = jeu.getDialogue().getDialogue(0);
+        string dialogueText = jeu.getDialogue().getDialogue(0);
 
         if (font) {
             SDL_Color textColor = {255, 255, 255};
             size_t maxWidth = 75;
-            std::string line1, line2;
+            string line1, line2;
 
             size_t spacePos = dialogueText.find_last_of(' ', maxWidth);
-            if (spacePos != std::string::npos && dialogueText.size() > maxWidth) {
+            if (spacePos != string::npos && dialogueText.size() > maxWidth) {
                 line1 = dialogueText.substr(0, spacePos);
                 line2 = dialogueText.substr(spacePos + 1);
             } else {

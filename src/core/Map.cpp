@@ -5,16 +5,17 @@
 #include <cstdlib>
 #include <ctime>
 #include <cassert>
+using namespace std;
 
 
 static char m_maps[11][20][31] = {};
 
 // Initialisation de la map grace à Json
 static void initializeMaps() {
-    std::ifstream ifs("assets/maps.json"); // Verifie le chemin d'accès
+    ifstream ifs("assets/maps.json"); // Verifie le chemin d'accès
     if (!ifs.is_open()) {
-        std::cerr << "Erreur : Impossible d'ouvrir le fichier maps.json" << std::endl;
-        std::exit(EXIT_FAILURE);
+        cerr << "Erreur : Impossible d'ouvrir le fichier maps.json" << endl;
+        exit(EXIT_FAILURE);
     }
 
     rapidjson::IStreamWrapper isw(ifs);
@@ -22,21 +23,21 @@ static void initializeMaps() {
     doc.ParseStream(isw);
 
     if (!doc.IsObject()) {
-        std::cerr << "Erreur : Format JSON invalide" << std::endl;
-        std::exit(EXIT_FAILURE);
+        cerr << "Erreur : Format JSON invalide" << endl;
+        exit(EXIT_FAILURE);
     }
 
     for (int mapIndex = 0; mapIndex < 11; ++mapIndex) {
-        const std::string mapKey = std::to_string(mapIndex);
+        const string mapKey = to_string(mapIndex);
         if (!doc.HasMember(mapKey.c_str()) || !doc[mapKey.c_str()].IsArray()) {
-            std::cerr << "Erreur : Carte " << mapIndex << " manquante ou invalide dans le JSON" << std::endl;
-            std::exit(EXIT_FAILURE);
+            cerr << "Erreur : Carte " << mapIndex << " manquante ou invalide dans le JSON" << endl;
+            exit(EXIT_FAILURE);
         }
 
         const auto& mapArray = doc[mapKey.c_str()];
         for (rapidjson::SizeType row = 0; row < mapArray.Size(); ++row) {
             const auto& rowString = mapArray[row].GetString();
-            std::strncpy(m_maps[mapIndex][row], rowString, 31); // Removed .c_str()
+            strncpy(m_maps[mapIndex][row], rowString, 31); // Removed .c_str()
         }
     }
 }
@@ -471,7 +472,7 @@ void Map::finalboss_traps(time_t start, int phase) {
             do {
                 skull_x = rand() % (m_dimx - 2) + 1;
                 skull_y = rand() % (m_dimy - 2) + 1;
-            } while (skull_x > 12 && skull_y > 7 && skull_x < 18 && skull_y < 13);
+            } while ((skull_x > 12 && skull_y > 7 && skull_x < 18 && skull_y < 13) || isOnTrap(skull_x, skull_y) || isOnSkull(skull_x, skull_y) || isOnWall(skull_x, skull_y));
             setSkull(skull_x, skull_y);
         }
         skullFinalAdded = true;

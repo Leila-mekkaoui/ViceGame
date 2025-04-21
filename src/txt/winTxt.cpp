@@ -157,8 +157,11 @@ char WinTXT::getCh()
         ReadConsole(consoleI, &touche, 1, &n, NULL);
     }
 #else
+    // Si une touche a ete pressee
     if (kbhit())
+        // Récupération de la touche
         touche = fgetc(stdin);
 #endif
+    // Retour de la touche
     return touche;
 }

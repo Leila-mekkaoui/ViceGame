@@ -18,7 +18,7 @@ class Game
 private:
     // jeu en général
     Player ply; /** @brief Joueur actuel qui joue */
-    std::vector<Map> maps; /** @brief Vecteur de maps */
+    vector<Map> maps; /** @brief Vecteur de maps */
     Mob guide; /** @brief Guide */
 
     int mapIndex; /** @brief Indice de la map active */

@@ -5,6 +5,7 @@
 #include <algorithm>
 using namespace std;
 
+
 SDLSprite::SDLSprite() : m_surface(nullptr), m_texture(nullptr), m_hasChanged(false), currentFrame(0), lastFrameTime(0)
 {
 
@@ -63,7 +64,7 @@ SDLSprite &SDLSprite::operator=(const SDLSprite &im)
     return *this;
 }
 
-bool SDLSprite::searchFileInDirectory(const std::string &dirPath, const std::string &filename, std::string &fullPath)
+bool SDLSprite::searchFileInDirectory(const string &dirPath, const string &filename, string &fullPath)
 {
     DIR *dir = opendir(dirPath.c_str());
     if (!dir) {
@@ -74,8 +75,8 @@ bool SDLSprite::searchFileInDirectory(const std::string &dirPath, const std::str
     while ((entry = readdir(dir)) != nullptr) {
         if (entry->d_name[0] == '.') continue;  // Ignorer les fichiers cachés
 
-        std::string entryName = entry->d_name;
-        std::string entryPath = dirPath + "/" + entryName;
+        string entryName = entry->d_name;
+        string entryPath = dirPath + "/" + entryName;
 
         if (entry->d_type == DT_REG && entryName == filename) {
             fullPath = entryPath;
@@ -106,25 +107,25 @@ void SDLSprite::loadFromFile(const char *filename, SDL_Renderer *renderer) {
     }
 
     // Recherche dans le dossier "assets" et ses sous-dossiers
-    std::string foundPath;
+    string foundPath;
     bool found = searchFileInDirectory("assets", filename, foundPath);
 
     if (!found) {
-        std::cerr << "Erreur lors du chargement de l'image : Fichier non trouvé : " << filename << std::endl;
+        cerr << "Erreur lors du chargement de l'image : Fichier non trouvé : " << filename << endl;
         exit(EXIT_FAILURE);
     }
 
     // Charge l'image à partir du chemin trouvé
     m_surface = IMG_Load(foundPath.c_str());
     if (m_surface == nullptr) {
-        std::cerr << "Erreur lors du chargement de l'image : " << IMG_GetError() << std::endl;
+        cerr << "Erreur lors du chargement de l'image : " << IMG_GetError() << endl;
         exit(EXIT_FAILURE);
     }
 
     SDL_Surface *surfaceCorrectPixelFormat = SDL_ConvertSurfaceFormat(m_surface, SDL_PIXELFORMAT_ARGB8888, 0);
     if (surfaceCorrectPixelFormat == nullptr) {
         SDL_FreeSurface(m_surface);
-        std::cerr << "Erreur lors de la conversion du format de l'image : " << SDL_GetError() << std::endl;
+        cerr << "Erreur lors de la conversion du format de l'image : " << SDL_GetError() << endl;
         exit(EXIT_FAILURE);
     }
 
@@ -133,7 +134,7 @@ void SDLSprite::loadFromFile(const char *filename, SDL_Renderer *renderer) {
 
     m_texture = SDL_CreateTextureFromSurface(renderer, surfaceCorrectPixelFormat);
     if (m_texture == nullptr) {
-        std::cerr << "Erreur lors de la création de la texture : " << SDL_GetError() << std::endl;
+        cerr << "Erreur lors de la création de la texture : " << SDL_GetError() << endl;
         exit(EXIT_FAILURE);
     }
 }
@@ -162,8 +163,8 @@ void SDLSprite::draw(SDL_Renderer *renderer, int x, int y, int w, int h)
     SDL_RenderCopy(renderer, m_texture, nullptr, &r);
 }
 
-void SDLSprite::loadAnimation(const std::string& folderPath, SDL_Renderer* renderer) {
-    std::cout << "Tentative de chargement de l'animation depuis : " << folderPath << std::endl;
+void SDLSprite::loadAnimation(const string& folderPath, SDL_Renderer* renderer) {
+    cout << "Tentative de chargement de l'animation depuis : " << folderPath << endl;
 
     // Nettoyer les frames existantes
     for (auto frame : animationFrames) {
@@ -172,64 +173,71 @@ void SDLSprite::loadAnimation(const std::string& folderPath, SDL_Renderer* rende
         }
     }
     animationFrames.clear();
+
     currentFrame = 0;
+    
     lastFrameTime = 0;
 
     // Ouvrir le dossier
     DIR* dir = opendir(folderPath.c_str());
     if (!dir) {
-        std::cerr << "Erreur : Impossible d'ouvrir le dossier : " << folderPath << std::endl;
+        cerr << "Erreur : Impossible d'ouvrir le dossier : " << folderPath << endl;
         return;
     }
 
     // Lire les fichiers du dossier
-    std::vector<std::string> frameFiles;
+    vector<string> frameFiles;
     struct dirent* entry;
     while ((entry = readdir(dir)) != nullptr) {
-        std::string filename = entry->d_name;
+        string filename = entry->d_name;
         if (filename != "." && filename != "..") {
             frameFiles.push_back(folderPath + "/" + filename);
         }
     }
     closedir(dir);
 
+    // Si aucun fichier trouvé
     if (frameFiles.empty()) {
-        std::cerr << "Aucun fichier trouvé dans le dossier : " << folderPath << std::endl;
+        cerr << "Aucun fichier trouvé dans le dossier : " << folderPath << endl;
         return;
     }
 
     // Trier les fichiers par ordre alphabétique
-    std::sort(frameFiles.begin(), frameFiles.end());
+    sort(frameFiles.begin(), frameFiles.end());
 
     // Charger chaque frame
     for (const auto& file : frameFiles) {
+        // Charger la frame
         SDL_Surface* surface = IMG_Load(file.c_str());
         if (!surface) {
-            std::cerr << "Erreur lors du chargement de l'image : " << file << " - " << IMG_GetError() << std::endl;
+            cerr << "Erreur lors du chargement de l'image : " << file << " - " << IMG_GetError() << endl;
             continue;
         }
 
+        // Créer la texture
         SDL_Texture* texture = SDL_CreateTextureFromSurface(renderer, surface);
         SDL_FreeSurface(surface);
 
         if (!texture) {
-            std::cerr << "Erreur lors de la création de la texture : " << SDL_GetError() << std::endl;
+            cerr << "Erreur lors de la création de la texture : " << SDL_GetError() << endl;
             continue;
         }
 
+        // Ajouter la texture à la liste
         animationFrames.push_back(texture);
     }
 
+    // Si aucune frame d'animation n'a été chargée
     if (animationFrames.empty()) {
-        std::cerr << "Aucune frame d'animation n'a été chargée depuis : " << folderPath << std::endl;
+        cerr << "Aucune frame d'animation n'a été chargée depuis : " << folderPath << endl;
     } else {
-        std::cout << "Animation chargée : " << animationFrames.size() << " frames" << std::endl;
+        cout << "Animation chargée : " << animationFrames.size() << " frames" << endl;
     }
 }
 
 void SDLSprite::updateAnimation() {
     if (animationFrames.empty()) {
-        std::cout << "Aucune frame d'animation disponible" << std::endl;
+        cout << "Aucune frame d'animation disponible" << endl;
         return;
     }
 
@@ -247,7 +255,7 @@ void SDLSprite::drawAnimation(SDL_Renderer* renderer, int x, int y, int w, int h
 
     SDL_Texture* currentTexture = animationFrames[currentFrame];
     if (!currentTexture) {
-        std::cout << "Erreur : texture de la frame courante invalide" << std::endl;
+        cout << "Erreur : texture de la frame courante invalide" << endl;
         return;
     }
 

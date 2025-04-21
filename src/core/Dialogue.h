@@ -10,10 +10,10 @@
  */
 class Dialogue {
 private:
-    std::vector<std::string> dialogues; /**< @brief Vecteur pour stocker les dialogues */
+    vector<string> dialogues; /**< @brief Vecteur pour stocker les dialogues */
     int currentDialogueIndex; /**< @brief Index du dialogue actuel */
     int currentCharIndex; /**< @brief Index du caractère actuel dans le dialogue */
-    std::string currentText; /**< @brief Texte actuellement affiché */
+    string currentText; /**< @brief Texte actuellement affiché */
     bool isActive; /**< @brief Indique si un dialogue est actuellement affiché */
 
 public:
@@ -31,7 +31,7 @@ public:
      * @brief Ajoute un dialogue à la liste
      * @param text Le texte du dialogue à ajouter
      */
-    void addDialogue(const std::string &text);
+    void addDialogue(const string &text);
 
     /**
      * @brief Supprime un dialogue de la liste
@@ -44,7 +44,7 @@ public:
      * @param index L'indice du dialogue à récupérer
      * @return Le texte du dialogue à l'indice spécifié
      */
-    std::string getDialogue(int index) const;
+    string getDialogue(int index) const;
 
     /**
      * @brief Obtient le nombre total de dialogues
@@ -63,7 +63,7 @@ public:
      * @param mapIndex L'indice de la carte pour laquelle charger les dialogues
      * @return true si le chargement a réussi, false sinon
      */
-    bool loadFromJson(const std::string &filename, int mapIndex);
+    bool loadFromJson(const string &filename, int mapIndex);
 
     /**
      * @brief Marque le dialogue actuel comme lu et passe au suivant

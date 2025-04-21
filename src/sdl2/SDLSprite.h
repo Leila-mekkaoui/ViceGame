@@ -10,6 +10,8 @@
 #include <string>
 #include <dirent.h> 
 #include <sys/types.h>  
+#include <iostream>
+using namespace std;
 
 /**
  * @class SDLSprite
@@ -22,12 +24,19 @@ private:
     SDL_Texture *m_texture; /** @brief texture*/
     bool m_hasChanged; /** @brief booléen pour savoir si la surface a changé*/
 
-    std::vector<SDL_Texture*> animationFrames;
+    vector<SDL_Texture*> animationFrames;
     size_t currentFrame; /** @brief numéro de la frame actuelle*/
     Uint32 lastFrameTime = 0; /** @brief temps de la dernière frame*/
     const Uint32 frameDelay = 100; /** @brief délai entre les frames en millisecondes*/
 
-    bool searchFileInDirectory(const std::string &dirPath, const std::string &filename, std::string &fullPath);
+    /**
+     * @brief Recherche un fichier dans un dossier.
+     * @param dirPath Chemin du dossier.
+     * @param filename Nom du fichier.
+     * @param fullPath Chemin complet du fichier.
+     * @return true si le fichier est trouvé, false sinon.
+     */
+    bool searchFileInDirectory(const string &dirPath, const string &filename, string &fullPath);
 
 public:
     /**
@@ -49,45 +58,64 @@ public:
 
     /**
      * @brief Charge une image depuis un fichier.
+     * @param filename Nom du fichier.
+     * @param renderer Renderer.
      */
     void loadFromFile(const char *filename, SDL_Renderer *renderer);
     /**
      * @brief Charge une image depuis la surface courante.
+     * @param renderer Renderer.
      */
     void loadFromCurrentSurface(SDL_Renderer *renderer);
     /**
      * @brief Dessine l'image.
+     * @param renderer Renderer.
+     * @param x Position x.
+     * @param y Position y.
+     * @param w Largeur.
+     * @param h Hauteur.
      */
     void draw(SDL_Renderer *renderer, int x, int y, int w = -1, int h = -1);
     /**
      * @brief Obtient la texture de l'image.
+     * @return Texture.
      */
     SDL_Texture* getTexture() const { return m_texture; }
     /**
      * @brief Définit la surface de l'image.
+     * @param surf Surface.
      */
     void setSurface(SDL_Surface *surf)  { if (m_surface!=nullptr) SDL_FreeSurface(m_surface); m_surface = surf; }
 
     /**
      * @brief Charge une animation.
+     * @param folderPath Chemin du dossier.
+     * @param renderer Renderer.
      */
-    void loadAnimation(const std::string& folderPath, SDL_Renderer* renderer);
+    void loadAnimation(const string& folderPath, SDL_Renderer* renderer);
     /**
      * @brief Met à jour l'animation.
      */
     void updateAnimation();
     /**
      * @brief Dessine l'animation.
+     * @param renderer Renderer.
+     * @param x Position x.
+     * @param y Position y.
+     * @param w Largeur.
+     * @param h Hauteur.
      */
     void drawAnimation(SDL_Renderer* renderer, int x, int y, int w, int h);
     /**
      * @brief Obtient le numéro de la frame actuelle.
+     * @return Numéro de la frame actuelle.
      */
     size_t getCurrentFrame() const { return currentFrame; }
     /**
      * @brief Obtient les frames de l'animation.
+     * @return Frames de l'animation.
      */
-    const std::vector<SDL_Texture*>& getAnimationFrames() const { return animationFrames; }
+    const vector<SDL_Texture*>& getAnimationFrames() const { return animationFrames; }
     /**
      * @brief Test de régression de la classe SDLSprite.
      */

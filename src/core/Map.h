@@ -39,7 +39,7 @@ private:
     /**
      * @brief Stockage interne de la carte sous forme de grille
      */
-    std::vector<std::vector<TypeCase>> m_map;
+    vector<vector<TypeCase>> m_map;
 
     bool mapsInitialized = false; /** @brief indique si les maps sont initialisées*/
     
@@ -235,7 +235,7 @@ public:
      * @param mapIndex L'index de la carte à charger.
      * @return true si la carte est chargée avec succès, false sinon.
      */
-    bool loadMapFromJson(const std::string &filename, int mapIndex);
+    bool loadMapFromJson(const string &filename, int mapIndex);
 };
 
 inline int Map::getDimX() const {return m_dimx;}
