@@ -71,15 +71,29 @@ public:
     void Pattern3Lvl1(time_t start); /** @brief initialise le motif 3 de la carte de niveau 1*/
     void Pattern4Lvl1(time_t start); /** @brief initialise le motif 4 de la carte de niveau 1*/
 
-    void finalboss_traps(time_t start, int phase); /** @brief initialise les pièges du boss final*/
+    /**
+     * @brief gère les pièges et les crânes du boss final
+     * @param start temps de départ
+     * @param phase phase du boss final
+     */
+    void finalboss_traps(time_t start, int phase);
+
     int tab_traps_final[5][2]; /** @brief tableau des pièges du boss final*/
     bool temp_final = true; /** @brief indique si le boss final est actif*/
     void ClearBossFinal(); /** @brief nettoie le boss final*/
     bool skullFinalAdded = false; /** @brief indique si le dommage est ajouté*/
-    void setTrapLvl3(time_t start); /** @brief initialise les pièges du niveau 3*/
+    /**
+     * @brief gère les pièges du niveau 3
+     * @param start temps de départ
+     */
+    void setTrapLvl3(time_t start); 
     void ClearBossNiveau3(); /** @brief nettoie le boss du niveau 3*/
 
-    void setSkullFinalAdded(bool added); /** @brief ajoute le dommage*/
+    /**
+     * @brief affecte la valeur de skullFinalAdded
+     * @param added nouvelle valeur de skullFinalAdded
+     */
+    void setSkullFinalAdded(bool added); 
 
     
     /**

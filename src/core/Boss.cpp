@@ -5,31 +5,41 @@
 
 using namespace std;
 
+// constructeur de Boss par défaut
 Boss::Boss(){
     life = 0;
     maxLife = 0;
     defeated = false;
 }
 
+// constructeur de Boss avec paramètre
 Boss::Boss(int L) : life(0), maxLife(L), defeated(false) {}
 
+// change la vie du Boss
 void Boss::setLife(int L)
 {
     life = L;
 }
+
+// récupère la vie du Boss
 int Boss::getLife() const
 {
     return life;
 }
 
+// récupère la vie maximale du Boss
 int Boss::getMaxLife() const
 {
     return maxLife;
 }
+
+// vérifie si le Boss est vaincu
 bool Boss::isDefeated() const
 {
     return defeated;
 }
+
+// change le statut de défaite du Boss
 void Boss::setDefeated(bool d)
 {
     defeated = d;

@@ -7,18 +7,22 @@ using namespace std;
 
 using namespace rapidjson;
 
+// constructeur de Dialogue
 Dialogue::Dialogue() : currentDialogueIndex(0), currentCharIndex(0), isActive(false) {
     dialogues.clear();
 }
 
+// destructeur de Dialogue
 Dialogue::~Dialogue() {
     
 }
 
+// ajoute un dialogue à la liste
 void Dialogue::addDialogue(const string &text) {
     dialogues.push_back(text);
 }
 
+// supprime un dialogue de la liste
 void Dialogue::removeDialogue(int index) {
     if (index < 0 || index >= static_cast<int>(dialogues.size())) { 
         throw out_of_range("Dialogue index out of range.");
@@ -26,6 +30,7 @@ void Dialogue::removeDialogue(int index) {
     dialogues.erase(dialogues.begin() + index);
 }
 
+// récupère un dialogue par son indice
 string Dialogue::getDialogue(int index) const {
     if (index < 0 || index >= static_cast<int>(dialogues.size())) { 
         throw out_of_range("Dialogue index out of range.");
@@ -33,65 +38,70 @@ string Dialogue::getDialogue(int index) const {
     return dialogues[index];
 }
 
+// récupère le nombre de dialogues
 int Dialogue::getDialogueCount() const {
     return static_cast<int>(dialogues.size()); 
 }
 
+// efface tous les dialogues
 void Dialogue::clearDialogues() {
     dialogues.clear();
 }
 
+// charge les dialogues depuis un fichier JSON
 bool Dialogue::loadFromJson(const string &filename, int mapIndex) {
     ifstream file(filename);
-    if (!file.is_open()) {
+    if (!file.is_open()) { // si le fichier n'est pas ouvert
         cerr << "Erreur : Impossible d'ouvrir le fichier JSON " << filename << endl;
         return false;
     }
 
-    string jsonContent((istreambuf_iterator<char>(file)), istreambuf_iterator<char>());
-    Document document;
-    document.Parse(jsonContent.c_str());
-    if (document.HasParseError()) {
+    string jsonContent((istreambuf_iterator<char>(file)), istreambuf_iterator<char>()); // lit le contenu du fichier
+    Document document; // crée un document
+    document.Parse(jsonContent.c_str()); // parse le contenu du fichier
+    if (document.HasParseError()) { // si le document n'a pas été parsé correctement
         cerr << "Erreur : Impossible de parser le fichier JSON " << filename << endl;
         return false;
     }
 
-    clearDialogues(); // Efface les dialogues existants
+    clearDialogues(); // efface les dialogues existants
 
-    string key = to_string(mapIndex);
-    if (document.HasMember(key.c_str()) && document[key.c_str()].IsArray()) {
-        const auto &dialogueArray = document[key.c_str()];
-        for (SizeType i = 0; i < dialogueArray.Size(); ++i) {
-            if (dialogueArray[i].IsString()) {
-                dialogues.push_back(dialogueArray[i].GetString());
+    string key = to_string(mapIndex); // convertit l'indice de la map en chaîne
+    if (document.HasMember(key.c_str()) && document[key.c_str()].IsArray()) { // si le document a un membre avec l'indice de la map et que c'est un tableau
+        const auto &dialogueArray = document[key.c_str()]; // récupère le tableau des dialogues
+        for (SizeType i = 0; i < dialogueArray.Size(); ++i) { // parcourt le tableau
+            if (dialogueArray[i].IsString()) { // si le membre est une chaîne
+                dialogues.push_back(dialogueArray[i].GetString()); // ajoute le dialogue à la liste
             }
         }
         return true;
     } else {
-        cerr << "Erreur : Clé " << key << " introuvable dans le fichier JSON." << endl;
+        cerr << "Erreur : Clé " << key << " introuvable dans le fichier JSON." << endl; // si la clé n'est pas trouvée
         return false;
     }
 }
 
+// marque le dialogue actuel comme lu
 void Dialogue::markCurrentDialogueAsRead() {
-    if (static_cast<size_t>(currentDialogueIndex) < dialogues.size()) {
-        dialogues.erase(dialogues.begin() + currentDialogueIndex);
+    if (static_cast<size_t>(currentDialogueIndex) < dialogues.size()) { // si l'indice du dialogue est inférieur à la taille de la liste
+        dialogues.erase(dialogues.begin() + currentDialogueIndex); // supprime le dialogue de la liste
     }
 }
 
+// vérifie si tous les dialogues ont été lus
 bool Dialogue::areAllDialoguesRead() const {
-    return dialogues.empty();
+    return dialogues.empty(); // si la liste est vide
 }
 
+// met à jour le dialogue actuel
 void Dialogue::update() {
-    if (isActive && static_cast<size_t>(currentDialogueIndex) < dialogues.size()) {
-        if (static_cast<size_t>(currentCharIndex) < dialogues[currentDialogueIndex].length()) {
-            currentCharIndex++;
-            currentText = dialogues[currentDialogueIndex].substr(0, currentCharIndex);
+    if (isActive && static_cast<size_t>(currentDialogueIndex) < dialogues.size()) { // si le dialogue est actif et l'indice du dialogue est inférieur à la taille de la liste
+        if (static_cast<size_t>(currentCharIndex) < dialogues[currentDialogueIndex].length()) { // si l'indice du caractère est inférieur à la longueur du dialogue
+            currentCharIndex++; // incrémente l'indice du caractère
+            currentText = dialogues[currentDialogueIndex].substr(0, currentCharIndex); // met à jour le texte du dialogue
         } else {
-            // Le dialogue est terminé, on le marque comme lu
-            markCurrentDialogueAsRead();
-            isActive = false;
+            markCurrentDialogueAsRead(); // marque le dialogue comme lu
+            isActive = false; // désactive le dialogue
         }
     }
 }

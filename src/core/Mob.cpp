@@ -32,7 +32,7 @@ void Mob::setY(int y){
 void Mob::moveToPlayer(const Map &map, const Player &player, const Mob &m1, const Mob &m2)
 {
     // si le compteur de déplacement est inférieur à la valeur de déplacement
-    if (m_moveCounter < MOVE_DELAY)
+    while(m_moveCounter < MOVE_DELAY)
     {
         m_moveCounter++;
         return; 
@@ -93,7 +93,7 @@ void Mob::moveToPlayer(const Map &map, const Player &player, const Mob &m1, cons
 void Mob::moveToPosition(const Map &map, int x, int y)
 {
     // si le compteur de déplacement est inférieur à la valeur de déplacement
-    if (m_moveCounter < MOVE_DELAY)
+    while (m_moveCounter < MOVE_DELAY)
     {
         m_moveCounter++;
         return;
@@ -129,7 +129,7 @@ void Mob::moveToPosition(const Map &map, int x, int y)
 
 void Mob::moveAuto(const Map &map){
     // si le compteur de déplacement est inférieur à la valeur de déplacement
-    if (m_moveCounter < MOVE_DELAY)
+    while (m_moveCounter < MOVE_DELAY)
     {
         m_moveCounter++;
         return; 

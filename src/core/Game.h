@@ -348,8 +348,9 @@ public:
 /**
      * @brief Suit le niveau 3 du jeu
      * @param start Temps de début du niveau
+     * @param map Carte actuelle
      */
-    void Level3(time_t start);
+    void Level3(time_t start, Map& map);
 
     /**
     * @brief Suit le niveau final avec le Boss

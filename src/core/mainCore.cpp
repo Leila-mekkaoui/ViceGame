@@ -11,6 +11,7 @@
 using namespace std;
 
 int main(){
+    // TESTS DE REGRESSION
     Player::testRegressionPlayer();
     Map::testRegressionMap();
     Game::testRegressionJeu();

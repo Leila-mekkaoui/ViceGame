@@ -42,6 +42,7 @@ static void initializeMaps() {
     }
 }
 
+//constructeur par défaut
 Map::Map() {
     m_map.resize(m_dimx); // définit les dimensions du tableau de vecteurs
     for (int i = 0; i < m_dimx; ++i) {
@@ -49,163 +50,168 @@ Map::Map() {
     }
 }
 
+//constructeur avec paramètre
 Map::Map(int num) {
     identifiant = num;
 
+    //initialisation de la map
     if (!mapsInitialized) {
         initializeMaps();
         mapsInitialized = true;
     }
 
-    m_map.resize(m_dimx); // définit les dimensions du tableau de vecteurs
+    //définition des dimensions du tableau de vecteurs
+    m_map.resize(m_dimx);
     for (int i = 0; i < m_dimx; ++i) {
+        //définition des dimensions du tableau de vecteurs
         m_map[i].resize(m_dimy);
     }
 
-    const char (*selected_map)[31] = m_maps[num - 1]; // crée un tableau de caractères selon la map sélectionnée
+    //création d'un tableau de caractères selon la map sélectionnée
+    const char (*selected_map)[31] = m_maps[num - 1];
 
     for (int x = 0; x < m_dimx; ++x)
         for (int y = 0; y < m_dimy; ++y) {
-            switch (selected_map[y][x]) // remplit le tableau de vecteurs en fonction du caractère
+            //remplissage du tableau de vecteurs en fonction du caractère
+            switch (selected_map[y][x]) 
             {
-                case '#': m_map[x][y] = WALL; break;
-                case '.': m_map[x][y] = DOT; break;
-                case ' ': m_map[x][y] = SPACE; break;
-                case '|': m_map[x][y] = DOOR; break;
-                case '!': m_map[x][y] = WARNING; break;
-                case 'X': m_map[x][y] = TRAP; break;
-                case 'o': m_map[x][y] = OBJET; break;
-                case 'V': m_map[x][y] = VILLAGER; break;
+                case '#': m_map[x][y] = WALL; break; //mur
+                case '.': m_map[x][y] = DOT; break; //point
+                case ' ': m_map[x][y] = SPACE; break; //espace
+                case '|': m_map[x][y] = DOOR; break; //porte
+                case '!': m_map[x][y] = WARNING; break; //warning
+                case 'X': m_map[x][y] = TRAP; break; //piège
+                case 'o': m_map[x][y] = OBJET; break; //objet
+                case 'V': m_map[x][y] = VILLAGER; break; //villageois
             }
         }
 }
 
 
 
-// void Map::reset(int num) { 
-//     m_map.resize(m_dimx); //définit les dimensions du tableau de veccteurs
-//     for (int i = 0; i < m_dimx; ++i) {
-//         m_map[i].resize(m_dimy);
-//     } 
-//     const char (*selected_map)[31] = m_maps[num - 1];
-//     for (int x = 0; x < m_dimx; ++x)
-//         for (int y = 0; y < m_dimy; ++y)
-//         {
-//             switch (selected_map[y][x]) // remplit le tableau de vecteurs en fonction du caractere 
-//             {
-//                 case '#': m_map[x][y] = WALL; break;
-//                 case '.': m_map[x][y] = DOT; break;
-//                 case ' ': m_map[x][y] = SPACE; break;
-//                 case '|': m_map[x][y] = DOOR; break;
-//                 case '!':m_map[x][y] = WARNING; break;
-//                 case 'X':m_map[x][y] = TRAP; break;
-//                 case 'o': m_map[x][y] = OBJET; break;
-//                 case 'V': m_map[x][y] = VILLAGER; break;
-//             }
-//         }
-// }
-
-
+//obtention de l'identifiant
 int Map::getIdentifiant() const{
     return identifiant;
 }
 
-
+//vérification de la validité des coordonnées
 bool Map::isPlayerPositionValid(const int x, const int y) const { // teste si les coordonnées en parametre sont valides
     return ((x >= 0) && (x < m_dimx) && (y >= 0) && (y < m_dimy) && (not isOnWall(x, y))); //retourne false si c'est un mur
 }
 
-//test sur la valeur de la case
-bool Map::isOnObjet(const int x, const int y) const {
-    assert(x >= 0 && x < m_dimx);
-    assert(y >= 0 && y < m_dimy);
+//vérification de la présence d'un objet
+bool Map::isOnObjet(const int x, const int y) const {   
     return m_map[x][y] == OBJET;
 }
 
+//vérification de la présence d'une porte
 bool Map::isOnDoor(const int x, const int y) const{ // teste si les coordonnées en parametre represente une porte
     return m_map[x][y] == DOOR;
 }
 
+//vérification de la présence d'un piège
 bool Map::isOnTrap(const int x, const int y) const{
     return m_map[x][y] == TRAP;
 }
 
+//vérification de la présence d'un point
 bool Map::isOnDot(const int x, const int y) const{
     return m_map[x][y] == DOT;
 }
+
+//vérification de la présence d'un mur
 bool Map::isOnWall(const int x, const int y) const{
     return m_map[x][y] == WALL;
 }
 
+//vérification de la présence d'un warning
 bool Map::isOnWarning(const int x, const int y) const{
     return m_map[x][y] == WARNING;
 }
 
+//vérification de la présence d'un espace
 bool Map::isOnSpace(const int x, const int y) const{
     return m_map[x][y] == SPACE;
 }
 
+//vérification de la présence d'un crâne
 bool Map::isOnSkull(const int x, const int y) const {
     return m_map[x][y] == SKULL;
 }
 
+//----------------- DEFINITION DES CASES -----------------
+
+//placement d'un crâne
 void Map::setSkull(const int x, const int y) {
     m_map[x][y] = SKULL;
 }
 
-//definition des cases
-
+//placement d'un warning
 void Map::setWarning(const int x, const int y){
     m_map[x][y] = WARNING;
 }
 
+//placement d'un piège
 void Map::setTrap(const int x, const int y){
     m_map[x][y] = TRAP;
 }
 
+//placement d'un espace
 void Map::setSpace(const int x, const int y){
     m_map[x][y] = SPACE;
 }
 
+//placement d'un point
 void Map::setDot(const int x, const int y){
     m_map[x][y] = DOT;
 }
 
+//placement d'une porte
 void Map::setDoor(const int x, const int y){
     m_map[x][y] = DOOR;
 }
 
+//placement d'un mur
 void Map::setWall(const int x, const int y){
     m_map[x][y] = WALL;
 }
 
+//placement d'un objet
 void Map::setObjet(const int x, const int y){
     m_map[x][y] = OBJET;
 }
 
+//obtention du nombre de maps
 int Map::getNumberOfMaps() {
     return sizeof(m_maps) / sizeof(m_maps[0]);
 }
 
 //---------------------NIVEAU 1 (pieges)-----------------------
 
+
+
 void Map::Level1(time_t start) {
-    time_t current_time = time(NULL) - start;
+    time_t current_time = time(NULL) - start; // temps actuel
     
-    if (current_time == 20) {
+    if (current_time == 20) { // place des portes à 20 secondes
         setDoor(29, 9);
         setDoor(29, 10);
     }
 
+    //sélection du motif toutes les 9 secondes
     if (current_time % 9 == 0 && !patternSelectedLvl1) {
         srand(time(NULL));
         selectPatternLvl1 = rand()%4;
         patternSelectedLvl1 = true;
     }
+     /*remet le booléen à false 2s plus tard,
+       pour que le motif change une seule fois
+       toutes les 9 secondes*/
     else if (current_time % 9 == 2) {
         patternSelectedLvl1 = false;
     }
 
+    // active les pièges en fonction du motif sélectionné
     switch (selectPatternLvl1) {
         case 0: Pattern1Lvl1(start); break;
         case 1: Pattern2Lvl1(start); break;
@@ -214,11 +220,12 @@ void Map::Level1(time_t start) {
     }
 }
 
+// motif 1 (échiquier)
 void Map::Pattern1Lvl1(time_t start) {
     time_t current_time = time(NULL) - start;
     int time_mod = current_time % 3;
     
-    if (time_mod == 0) {
+    if (time_mod == 0) { // place les warnings toutes les 3 secondes
         for (int i = 1; i < m_dimx-2; i += 2) {
             for (int j = 8; j < m_dimy-8; j += 2) {
                 if (!reverseLvl1) {
@@ -235,7 +242,7 @@ void Map::Pattern1Lvl1(time_t start) {
             }
         }
     }
-    else if (time_mod == 1 && !trapOnLvl1) {
+    else if (time_mod == 1 && !trapOnLvl1) { // place les pièges 1 sec plus tard
         for (int i = 1; i < m_dimx-2; i += 2) {
             for (int j = 8; j < m_dimy-8; j += 2) {
                 if (!reverseLvl1) {
@@ -255,6 +262,7 @@ void Map::Pattern1Lvl1(time_t start) {
     }
 }
 
+// motif 2 (lignes)
 void Map::Pattern2Lvl1(time_t start) {
     time_t current_time = time(NULL) - start;
     int time_mod = current_time % 3;
@@ -290,7 +298,7 @@ void Map::Pattern2Lvl1(time_t start) {
     }
 }
 
-
+// motif 3 (colonnes)
 void Map::Pattern3Lvl1(time_t start) {
     time_t current_time = time(NULL) - start;
     int time_mod = current_time % 3;
@@ -327,7 +335,7 @@ void Map::Pattern3Lvl1(time_t start) {
 }
 
 
-
+// motif 4 (moitiés de terrain)
 void Map::Pattern4Lvl1(time_t start) {
     time_t current_time = time(NULL) - start;
     int time_mod = current_time % 3;
@@ -428,8 +436,9 @@ void Map::setTrapLvl3(time_t start) {
     }
 }
 
-
-void Map::ClearBossFinal() {
+// nettoyage de la map du boss colere
+void Map::ClearBossNiveau3() {
+ //si le boss est battu on clear la zone
     for (int x = 1; x < m_dimx-2; ++x) {
         for (int y = 1; y < getDimY() - 1; ++y) {
             if (!isOnSpace(x, y)) {
@@ -437,35 +446,23 @@ void Map::ClearBossFinal() {
             }
         }
     }
-}
-
-
-
-void Map::ClearBossNiveau3() {
- //si le boss ets battu on clear la zone
-        for (int x = 1; x < m_dimx-2; ++x) {
-            for (int y = 1; y < getDimY() - 1; ++y) {
-                if (!isOnSpace(x, y)) {
-                    setSpace(x, y);
-                }
-            }
-        }
-        setDoor(29, 9);
-        setDoor(29, 10);
+    setDoor(29, 9);
+    setDoor(29, 10);
 }
 
 //---------------------NIVEAU FINAL -----------------------
 
+//affecte la valeur de skullFinalAdded
 void Map::setSkullFinalAdded(bool added) {
     skullFinalAdded = added;
 }
 
-
+// placement des pièges et des crânes du boss final
 void Map::finalboss_traps(time_t start, int phase) {
     srand(time(NULL));
     time_t current_time = time(NULL) - start;
     int time_mod = current_time % 3;
-        if (!skullFinalAdded) {
+    if (!skullFinalAdded) { // place les crânes si pas encore placés
         for (int i = 0; i<phase; i++) {
             int skull_x;
             int skull_y;
@@ -477,12 +474,12 @@ void Map::finalboss_traps(time_t start, int phase) {
         }
         skullFinalAdded = true;
     }
-    if (time_mod == 0) {
-        if (temp_final) {
+    if (time_mod == 0) { // place les pièges toutes les 3 secondes
+        if (temp_final) { // si les pièges sont pas encore placés
             for (int i = 0; i < 5; i++) {
                 int x;
                 int y;
-                do {
+                do { // choisit une valeur aléatoire pour les coordonnées des pièges si valide
                     x = rand() % 28 + 1;
                     y = rand() % 17 + 2;
                 } while ((x > 12 && y > 7 && x < 18 && y < 13) || isOnTrap(x, y) || isOnSkull(x, y) || isOnWall(x, y));
@@ -491,10 +488,10 @@ void Map::finalboss_traps(time_t start, int phase) {
             }
             temp_final = false;
         }
-        for (int i = 0; i < 5; i++) {
+        for (int i = 0; i < 5; i++) { // place les warnings une fois la valeur aléatoire choisie
             setWarning(tab_traps_final[i][0], tab_traps_final[i][1]);
         }
-    } else if (time_mod == 2) {
+    } else if (time_mod == 2) {// place les pièges 2 secondes plus tard, et reinitialise temp_final
         for (int i = 0; i < 5; i++) {
             setTrap(tab_traps_final[i][0], tab_traps_final[i][1]);
             temp_final = true;
@@ -503,6 +500,16 @@ void Map::finalboss_traps(time_t start, int phase) {
 
 }
 
+// nettoyage de la map du boss final
+void Map::ClearBossFinal() {
+    for (int x = 1; x < m_dimx-2; ++x) {
+        for (int y = 1; y < getDimY() - 1; ++y) {
+            if (!isOnSpace(x, y)) {
+                setSpace(x, y);
+            }
+        }
+    }
+}
 
 //---------------------TEST DE REGRESSION-----------------------
 
