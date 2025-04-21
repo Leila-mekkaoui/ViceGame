@@ -32,6 +32,7 @@ Le jeu mêle exploration, combat et résolution d’énigmes.
   - `src/txt/` : Contient les fichiers spécifiques à la version console.
   - `src/sdl/` : Contient les fichiers spécifiques à la version graphique utilisant SDL.
 - `bin/` : Contient les exécutables générés par le make.
+- `obj/` : Contient les documents objets à compiler
 - `doc/` : Contient la documentation générée par Doxygen.
 - `assets/` : Contient les assets nécessaires au jeu.
 
@@ -50,6 +51,7 @@ Le jeu mêle exploration, combat et résolution d’énigmes.
 
 4. **Nettoyer le projet :**
    - Supprimer les fichiers temporaires et la documentation : `make clean`
+   - Pour la version txt de Windows `clean-win`
 
 5. **Générer la documentation :**
    - `make docu`
