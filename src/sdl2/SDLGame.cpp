@@ -31,6 +31,7 @@ int calculateSpriteSize(int windowWidth, int windowHeight, int mapWidth, int map
 // stocke les sprites des objets
 vector<SDLSprite> im_objets;
 
+Mix_Chunk* sound = nullptr; // Déclaration du son
 
 SDLGame::SDLGame() : jeu()
 {
@@ -57,6 +58,13 @@ SDLGame::SDLGame() : jeu()
     {
         cout << "SDL_image could not initialize! SDL_image Error: " << IMG_GetError() << endl;
         // Quitter SDL
+        SDL_Quit();
+        exit(1);
+    }
+
+    // Initialisation du système audio
+    if (Mix_OpenAudio(44100, MIX_DEFAULT_FORMAT, 2, 2048) < 0) {
+        cout << "Erreur lors de l'initialisation de SDL_mixer : " << Mix_GetError() << endl;
         SDL_Quit();
         exit(1);
     }
@@ -137,6 +145,13 @@ SDLGame::SDLGame() : jeu()
         exit(1);
     }
 
+    // Chargement du son Mort.wav
+    sound = Mix_LoadWAV("assets/son/Mort.wav");
+    if (sound == nullptr) {
+        cout << "Erreur lors du chargement du son : " << Mix_GetError() << endl;
+        SDL_Quit();
+        exit(1);
+    }
 }
 
 SDLGame::~SDLGame() {
@@ -165,6 +180,11 @@ SDLGame::~SDLGame() {
     TTF_Quit(); // nettoyage de la police
     IMG_Quit(); // nettoyage de SDL_image
     SDL_Quit(); // nettoyage de SDL
+
+    if (sound) {
+        Mix_FreeChunk(sound); // Libère le son
+        sound = nullptr;
+    }
 }
 
 void SDLGame::cleanSprites() {
@@ -637,6 +657,10 @@ void SDLGame::sdlDisplay()
     // affiche les coeurs perdus du boss
     for (int i = coreBoss; i < allCoreBoss; ++i) {
         im_heartd.draw(renderer, windowWidth - (i + 1) * (currentSpriteSize + 10) - 50, 35, currentSpriteSize, currentSpriteSize);
+    }
+
+    if (mapID == 11 && !Mix_Playing(-1)) { // Vérifie si le joueur est sur la carte 11 et si le son n'est pas déjà joué
+        Mix_PlayChannel(-1, sound, 0); // Joue le son
     }
 }
 
