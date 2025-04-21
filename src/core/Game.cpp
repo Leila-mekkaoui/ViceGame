@@ -132,7 +132,7 @@ void Game::automaticActions()
 void Game::reset() {
     ply.reset(); // réinitialisation du joueur
     srand(time(NULL)); // initialisation du générateur de nombres aléatoires
-    mapIndex = 8; // remet la map à la map 8
+    mapIndex = 0; // remet la map à la map 8
     itemsCollected = 0; // remet le compteur d'objets récupérés à 0
     final_phase = 1; // remet la phase finale à 1
     nb_skull_final = 0; // remet le compteur de crânes à 0

@@ -19,6 +19,7 @@ void txtDisplay(WinTXT &window, const Game &game, const Map &map)
     const Mob &monsterFinal1 = game.getConstMonsterFinal1();
     const Mob &monsterFinal2 = game.getConstMonsterFinal2();
     const Mob &monsterFinal3 = game.getConstMonsterFinal3();
+    const Boss &bossFinal = game.getConstBossFinal();
 
     // Nettoyage de la fenêtre
     window.clear();
@@ -39,7 +40,10 @@ void txtDisplay(WinTXT &window, const Game &game, const Map &map)
     window.print(player.getX(), player.getY()+1, 'P'); 
 
     // Affichage du guide
-    window.print(guide.getX(), guide.getY()+1, 'G'); 
+    // Affichage du guide
+    if (game.getGuideExit()==false){
+        window.print(guide.getX(), guide.getY()+1, 'G'); 
+    }
 
     // Affichage des monstres
     if (game.getIndex() == 4){
@@ -49,7 +53,7 @@ void txtDisplay(WinTXT &window, const Game &game, const Map &map)
     }
 
     // Affichage des monstres finaux
-    if (game.getIndex() == 9 && game.getBossDefeated(game.getConstBossFinal())){
+    if (game.getIndex() == 9 && !(game.getBossDefeated(bossFinal))){
         window.print(monsterFinal1.getX(), monsterFinal1.getY() + 1, 'B');
         if (game.getFinalPhase() > 1){
             window.print(monsterFinal2.getX(), monsterFinal2.getY() + 1, 'B');
