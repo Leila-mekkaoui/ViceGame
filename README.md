@@ -51,7 +51,7 @@ Le jeu mêle exploration, combat et résolution d’énigmes.
 
 4. **Nettoyer le projet :**
    - Supprimer les fichiers temporaires et la documentation : `make clean`
-   - Pour la version txt de Windows `clean-win`
+   - Pour la version txt de Windows `make clean-win`
 
 5. **Générer la documentation :**
    - `make docu`
