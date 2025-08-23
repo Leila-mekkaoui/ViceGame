@@ -1,10 +1,22 @@
 # définir le compilateur
 CC = g++
 
+# détecter le système d'exploitation pour les options de liaison
+UNAME_S := $(shell uname -s)
+
+# options de liaison spécifiques à la plateforme
+ifeq ($(UNAME_S),Linux)
+    LDFLAGSsdl = -lSDL2 -lSDL2_image -lSDL2_ttf -lSDL2_mixer
+else
+    # Windows MinGW
+    LDFLAGSsdl = -lmingw32 -lSDL2main -lSDL2 -lSDL2_image -lSDL2_ttf -lSDL2_mixer
+endif
+
+
+
 # options de compilation
 CFLAGStxt = -std=c++11 -Wall -Iinclude -Isrc/txt -Iassets/external/rapidjson/include
 CFLAGSsdl = -Wall -I/usr/include/SDL2 -D_REENTRANT -Iassets/external/rapidjson/include
-LDFLAGSsdl = -lSDL2 -lSDL2_image -lSDL2_ttf -lSDL2_mixer
 
 # fichiers sources
 SRCCore = $(wildcard src/core/*.cpp) 
@@ -34,7 +46,7 @@ $(BINtxt): $(OBJtxt) | bin
 	$(CC) $(OBJtxt) -o $(BINtxt)
 
 $(BINsdl): $(OBJsdl) | bin
-	$(CC) $(OBJsdl) -o $(BINsdl) -lmingw32 -lSDL2main $(LDFLAGSsdl)
+	$(CC) $(OBJsdl) -o $(BINsdl) $(LDFLAGSsdl)
 
 
 $(BINtest): $(OBJtest) | bin
