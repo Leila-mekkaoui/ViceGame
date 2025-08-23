@@ -153,8 +153,8 @@ void Game::reset() {
     // initialisation des variables de position pour le guide 
     last_x_ply = ply.getX();
     last_y_ply = ply.getY();
-    guide.setX(last_x_ply);
-    guide.setY(last_y_ply);
+    // guide.setX(last_x_ply);
+    // guide.setY(last_y_ply);
 
     // chargement des dialogues pour la map active
     loadDialoguesForMap(mapIndex);
@@ -269,13 +269,32 @@ void Game::final(time_t start, time_t current_time, Map& map){
 
 // déplacement du guide en fonction de la position du joueur
 void Game::guideToPlayer(){ 
-    if (last_x_ply!=ply.getX() || last_y_ply!=ply.getY()){// si la position du joueur a changé
-        guide.setX(last_x_ply); // deplacement du guide a la dernière position du joueur
-        guide.setY(last_y_ply);
-        last_x_ply = ply.getX(); // mise a jour de la dernière position du joueur
-        last_y_ply = ply.getY();
-    }
+    if (mapIndex == 0 && ply.getX() < 4) 
+        {
+            guide.setX(3); // placement du guide a la position 3, 10
+            guide.setY(9);
+        }
+        else if (ply.getX() == 1) 
+            {
+                guide.setX(1); // placement du guide a la position 1, 10
+                if (ply.getY() < 10)
+                    guide.setY(10);
+                else
+                guide.setY(9);
+            }
+                else if (last_x_ply!=ply.getX() || last_y_ply!=ply.getY()){// si la position du joueur a changé
+                    // while(guide.getX() != last_x_ply || guide.getY() != last_y_ply){
+                    //     guide.moveToPosition(maps[mapIndex], last_x_ply, last_y_ply);
+                    // } //j'azrrive pas à faire se déplacer le guide progressivement
+                    guide.setX(last_x_ply); // deplacement du guide a la dernière position du joueur
+                    guide.setY(last_y_ply);
+
+                }
+    last_x_ply = ply.getX(); // mise à jour de la dernière position du joueur
+    last_y_ply = ply.getY();
+
 }
+
 
 // déplacement du guide dans le village
 void Game::guideVillage(){

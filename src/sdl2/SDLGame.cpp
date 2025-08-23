@@ -488,7 +488,7 @@ void SDLGame::sdlDisplay()
     };
 
     // affiche le guide
-    if(jeu.getGuideExit() == false){
+    if(jeu.getGuideExit() == false){ 
         if (jeu.getIndex() < 8 || (jeu.getBossDefeated(jeu.getConstBossFinal()))) {
             SDL_RenderCopy(renderer, im_guideb.getTexture(), nullptr, &rectGuide);
         } 
