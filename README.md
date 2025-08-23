@@ -121,6 +121,30 @@ Set-ExecutionPolicy Bypass -Scope Process -Force
 iex ((New-Object System.Net.WebClient).DownloadString('https://community.chocolatey.org/install.ps1'))
 choco install make
 choco install mingw -y
+```
+
+### Installation des dépendances sous Windows SDL
+
+1. **Installer MSYS2** : https://www.msys2.org
+
+2. **Dans la console, entrer les commandes suivantes :**
+   ```bash
+   pacman -Syu
+   pacman -S mingw-w64-x86_64-toolchain
+   pacman -S mingw-w64-x86_64-SDL2 \
+             mingw-w64-x86_64-SDL2_image \
+             mingw-w64-x86_64-SDL2_ttf \
+             mingw-w64-x86_64-SDL2_mixer
+   ```
+
+3. **Ajouter le compilateur au PATH :**
+   - Appuyer sur `Win + R`
+   - Taper `sysdm.cpl`
+   - Aller dans "Paramètres système avancés"
+   - Cliquer sur "Variables d'environnement"
+   - Cliquer sur "Path"
+   - Cliquer sur "Nouveau"
+   - Ajouter : `C:\msys64\mingw64\bin`
 
 
 
