@@ -26,6 +26,14 @@ Le jeu mêle exploration, combat et résolution d’énigmes.
 
 ## Manuel d'utilisation de l'application
 
+### Commandes
+
+- **Déplacement** : `ZQSD`
+- **Tutoriel sur menu** : `T`
+- **Passer les dialogues** : `Entrée`
+- **Quitter le jeu** : `X`
+- ...
+
 ### Organisation des dossiers
 - `src/` : Contient le code source du projet.
   - `src/core/` : Contient les fichiers sources du cœur du jeu.
