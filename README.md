@@ -136,8 +136,8 @@ choco install mingw -y
 1. **Installer MSYS2** : https://www.msys2.org
 
 2. **Dans la console, entrer les commandes suivantes :**
+- `pacman -Syu` tant que la console a des mises à jours faire
    ```bash
-   pacman -Syu
    pacman -S mingw-w64-x86_64-toolchain
    pacman -S mingw-w64-x86_64-SDL2 \
              mingw-w64-x86_64-SDL2_image \
