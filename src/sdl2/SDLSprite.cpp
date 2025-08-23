@@ -64,36 +64,39 @@ SDLSprite &SDLSprite::operator=(const SDLSprite &im)
     return *this;
 }
 
-bool SDLSprite::searchFileInDirectory(const string &dirPath, const string &filename, string &fullPath)
+bool SDLSprite::searchFileInDirectory(const std::string &dirPath, const std::string &filename, std::string &fullPath)
 {
-    DIR *dir = opendir(dirPath.c_str());
-    if (!dir) {
-        return false;  // Impossible d'ouvrir le répertoire
-    }
+    DIR* dir = opendir(dirPath.c_str());
+    if (!dir) return false;
 
-    struct dirent *entry;
-    while ((entry = readdir(dir)) != nullptr) {
-        if (entry->d_name[0] == '.') continue;  // Ignorer les fichiers cachés
+    struct dirent* entry;
+    while ((entry = readdir(dir)) != nullptr)
+    {
+        std::string entryName = entry->d_name;
+        std::string path = dirPath + "/" + entryName;
 
-        string entryName = entry->d_name;
-        string entryPath = dirPath + "/" + entryName;
-
-        if (entry->d_type == DT_REG && entryName == filename) {
-            fullPath = entryPath;
-            closedir(dir);
-            return true;  // Fichier trouvé
-        }
-
-        if (entry->d_type == DT_DIR) {
-            if (searchFileInDirectory(entryPath, filename, fullPath)) {
+        struct stat st;
+        if (stat(path.c_str(), &st) == 0)
+        {
+            if (S_ISREG(st.st_mode) && entryName == filename)
+            {
+                fullPath = path;
                 closedir(dir);
-                return true;  // Trouvé dans un sous-dossier
+                return true;
+            }
+            if (S_ISDIR(st.st_mode) && entryName != "." && entryName != "..")
+            {
+                if (searchFileInDirectory(path, filename, fullPath))
+                {
+                    closedir(dir);
+                    return true;
+                }
             }
         }
     }
 
     closedir(dir);
-    return false;  // Fichier non trouvé
+    return false;
 }
 
 

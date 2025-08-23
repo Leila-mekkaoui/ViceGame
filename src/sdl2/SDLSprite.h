@@ -1,6 +1,17 @@
 #ifndef _SPRITE_H
 #define _SPRITE_H
 
+#ifdef __MINGW64__   
+#include <dirent.h>
+#ifndef DT_REG
+#define DT_REG  8
+#endif
+#ifndef DT_DIR
+#define DT_DIR  4
+#endif
+#endif
+
+
 #include <SDL2/SDL.h>
 #include <SDL2/SDL_ttf.h>
 #include <SDL2/SDL_image.h>
@@ -10,6 +21,7 @@
 #include <string>
 #include <dirent.h> 
 #include <sys/types.h>  
+#include <sys/stat.h>
 #include <iostream>
 using namespace std;
 

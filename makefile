@@ -34,7 +34,8 @@ $(BINtxt): $(OBJtxt) | bin
 	$(CC) $(OBJtxt) -o $(BINtxt)
 
 $(BINsdl): $(OBJsdl) | bin
-	$(CC) -o $(BINsdl) $(OBJsdl) $(LDFLAGSsdl)
+	$(CC) $(OBJsdl) -o $(BINsdl) -lmingw32 -lSDL2main $(LDFLAGSsdl)
+
 
 $(BINtest): $(OBJtest) | bin
 	$(CC) $(OBJtest) -o $(BINtest) $(LDFLAGSsdl)
