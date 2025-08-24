@@ -67,20 +67,40 @@ void Game::automaticActions()
         temp = true;
     }
 
-    // déplacement du guide
+    // si le joueur est sur une porte, on change de map et replace le joueur a la bonne position (priorité sur le déplacement du guide)
+    if (map.isOnDoor(ply.getX(), ply.getY())) {
+        bool guideOnDoor = true;
+        
+        ply.teleportToOppositeDoor();  // TP aux bonnes coordonnées AVANT de positionner le guide
+        switchMap();  // Change la carte
+        
+        // Si le guide était sur une porte aussi, le téléporter de manière similaire au joueur
+        if (guideOnDoor) {
+            // Téléporter le guide selon la même logique que le joueur
+            if (ply.getY() < 10) {
+                guide.setX(ply.getX());
+                guide.setY(ply.getY() + 1); // guide au-dessus du joueur
+            } else {
+                guide.setX(1);
+                guide.setY(ply.getY() - 1);
+            }
+        }
+        
+        // Mettre à jour les dernières positions
+        last_x_ply = ply.getX();
+        last_y_ply = ply.getY();
+        
+        start = current_time; // remet le temps à 0
+        return; // sortir de la fonction pour éviter les autres actions ce tour-ci
+    }
+
+    // déplacement du guide (seulement si pas de téléportation)
     if (mapIndex < 8) {
         guideToPlayer();
     }
 
-    // si le joueur est sur une porte, on change de map et replace le joueur a la bonne position
-    if (map.isOnDoor(ply.getX(), ply.getY())) {
-        ply.teleportToOppositeDoor();  // TP aux bonnes coordonnées
-        switchMap();  // Change la carte
-        start = current_time; // remet le temps à 0
-    }
-
     // si le joueur est sur un piège et qu'il n'a pas perdu de vie depuis 1 seconde, on lui retire une vie
-    else if (map.isOnTrap(ply.getX(), ply.getY()) && (current_time - time_between_life_lose) > 1) {
+    if (map.isOnTrap(ply.getX(), ply.getY()) && (current_time - time_between_life_lose) > 1) {
         looseLife();
         time_between_life_lose = current_time; // remet le timer de perte de vie à 0
     }
@@ -274,14 +294,6 @@ void Game::guideToPlayer(){
             guide.setX(3); // placement du guide a la position 3, 10
             guide.setY(9);
         }
-        else if (ply.getX() == 1) 
-            {
-                guide.setX(1); // placement du guide a la position 1, 10
-                if (ply.getY() < 10)
-                    guide.setY(10);
-                else
-                guide.setY(9);
-            }
                 else if (last_x_ply!=ply.getX() || last_y_ply!=ply.getY()){// si la position du joueur a changé
                     // while(guide.getX() != last_x_ply || guide.getY() != last_y_ply){
                     //     guide.moveToPosition(maps[mapIndex], last_x_ply, last_y_ply);
