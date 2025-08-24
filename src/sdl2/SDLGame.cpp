@@ -85,6 +85,18 @@ SDLGame::SDLGame() : jeu()
         exit(1);
     }
 
+    // Définition de l'icône de la fenêtre
+    SDL_Surface* iconSurface = IMG_Load("assets/icon.png"); // Cherche dans le dossier assets
+    if (iconSurface == nullptr) {
+        iconSurface = IMG_Load("icon.png"); // Fallback: cherche dans le dossier racine
+    }
+    if (iconSurface != nullptr) {
+        SDL_SetWindowIcon(window, iconSurface);
+        SDL_FreeSurface(iconSurface); // Libérer la surface après utilisation
+    } else {
+        cout << "Attention: Impossible de charger l'icône (cherché dans assets/ et racine) : " << IMG_GetError() << endl;
+    }
+
     renderer = SDL_CreateRenderer(window, -1, SDL_RENDERER_ACCELERATED);
 
     //  CHARGEMENT DES IMAGES
